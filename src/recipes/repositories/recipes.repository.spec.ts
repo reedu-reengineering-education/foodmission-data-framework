@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { MAX_SEARCH_CANDIDATES, RecipesRepository } from './recipes.repository';
+import { RecipesRepository } from './recipes.repository';
 import { PrismaService } from '../../database/prisma.service';
 import {
   buildRecipe,
@@ -386,7 +386,7 @@ describe('RecipesRepository', () => {
   });
 
   describe('findSearchCandidates', () => {
-    it('narrows by the stem of each word and caps the rows loaded', async () => {
+    it('narrows by the stem of each word and loads every candidate', async () => {
       mockPrismaService.recipe.findMany.mockResolvedValue([]);
 
       await repository.findSearchCandidates({ isPublic: true }, [
@@ -416,10 +416,12 @@ describe('RecipesRepository', () => {
               },
             ],
           },
-          take: MAX_SEARCH_CANDIDATES,
-          orderBy: { createdAt: 'desc' },
+          orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
         }),
       );
+      expect(
+        mockPrismaService.recipe.findMany.mock.calls[0][0],
+      ).not.toHaveProperty('take');
     });
   });
 

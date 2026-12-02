@@ -26,8 +26,6 @@ import {
   RECIPE_WITH_INGREDIENTS_INCLUDE,
 } from '../../common/types/prisma-relations';
 
-export const MAX_SEARCH_CANDIDATES = 100;
-
 export interface CreateRecipeIngredientData {
   name: string;
   measure?: string;
@@ -240,8 +238,7 @@ export class RecipesRepository implements BaseRepository<
           };
         }),
       },
-      orderBy: { createdAt: 'desc' },
-      take: MAX_SEARCH_CANDIDATES,
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       select: {
         id: true,
         title: true,
