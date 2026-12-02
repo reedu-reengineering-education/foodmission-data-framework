@@ -1,38 +1,39 @@
 {
   "meta": {
-    "locale": "nl"
+    "locale": "nl",
+    "lastImportedAt": "2026-12-02T08:14:47.528Z"
   },
   "questions": {
     "weeklyMeatConsumption": {
-      "text": "Hoeveel maaltijden met vlees eet je doorgaans per week?",
+      "text": "Hoeveel maaltijden met vlees eet je meestal in een week?",
       "options": {
         "ZERO_TO_FOUR": "0–4 maaltijden per week",
         "FIVE_TO_NINE": "5–9 maaltijden per week",
         "TEN_TO_FOURTEEN": "10–14 maaltijden per week",
-        "FIFTEEN_PLUS": "15+ maaltijden per week"
+        "FIFTEEN_PLUS": "Meer dan 15 maaltijden per week"
       }
     },
     "weeklyBeefConsumption": {
       "text": "Hoe vaak eet je rundvlees?",
       "options": {
         "NEVER": "Nooit",
-        "LESS_THAN_ONCE_PER_WEEK": "Minder dan één keer per week",
+        "LESS_THAN_ONCE_PER_WEEK": "Minder dan 1x per week",
         "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 keer per week",
-        "THREE_PLUS_TIMES_PER_WEEK": "3+ keer per week"
+        "THREE_PLUS_TIMES_PER_WEEK": "Meer dan 3x per week"
       }
     },
     "weeklyLegumeConsumption": {
       "text": "Hoe vaak eet je peulvruchten (bonen, linzen, kikkererwten, erwten)?",
       "options": {
         "NEVER": "Nooit",
-        "LESS_THAN_ONCE_PER_WEEK": "Minder dan één keer per week",
-        "ONCE_PER_WEEK": "Eén keer per week",
+        "LESS_THAN_ONCE_PER_WEEK": "Minder dan 1x per week",
+        "ONCE_PER_WEEK": "1x per week",
         "SEVERAL_TIMES_PER_WEEK": "Meerdere keren per week",
         "DAILY": "Dagelijks"
       }
     },
     "checksCountryOfOrigin": {
-      "text": "Hoe vaak kijk je naar het land van herkomst van voedingsproducten?",
+      "text": "Hoe vaak kijk je uit welk land een voedingsmiddel afkomstig is?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Zelden",
@@ -42,17 +43,17 @@
       }
     },
     "choosesSeasonalProduce": {
-      "text": "Hoe vaak kies je bewust voor groente en fruit van het seizoen?",
+      "text": "Hoe vaak kies je bewust voor seizoensfruit en -groente?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Af en toe",
-        "SOMETIMES": "Ongeveer de helft van de keren",
+        "SOMETIMES": "Ongeveer de helft van de tijd",
         "OFTEN": "Vaak",
         "ALWAYS": "Bijna altijd"
       }
     },
     "considersSustainabilityInfo": {
-      "text": "Hoe vaak houd je rekening met milieu- of duurzaamheidsinformatie voordat je voedsel koopt?",
+      "text": "Hoe vaak weeg je milieu- of duurzaamheidsinformatie mee bij de aankoop van voedingsmiddelen?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Zelden",
@@ -72,17 +73,17 @@
       }
     },
     "sustainabilityLabelFamiliarity": {
-      "text": "Hoe bekend ben je met duurzaamheidslabels en -claims?",
+      "text": "Hoe goed ben je bekend met duurzaamheidslabels en -claims?",
       "options": {
         "NOT_FAMILIAR": "Niet bekend",
-        "SLIGHTLY_FAMILIAR": "Een beetje bekend",
+        "SLIGHTLY_FAMILIAR": "Enigszins bekend",
         "MODERATELY_FAMILIAR": "Redelijk bekend",
         "FAMILIAR": "Bekend",
         "VERY_FAMILIAR": "Zeer bekend"
       }
     },
     "productionMethodsInfluence": {
-      "text": "Hoe vaak beïnvloeden productiemethoden je aankoopbeslissingen?",
+      "text": "Hoe vaak hebben productiemethoden invloed op je koopgedrag?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Zelden",
@@ -97,11 +98,11 @@
         "ZERO_TO_TWO": "0–2 keer per week",
         "THREE_TO_SIX": "3–6 keer per week",
         "SEVEN_TO_NINE": "7–9 keer per week",
-        "TEN_PLUS": "10+ keer per week"
+        "TEN_PLUS": "Meer dan 10x per week"
       }
     },
     "checksPackagingDisposal": {
-      "text": "Hoe vaak lees je de aanwijzingen op verpakkingen over recyclen, hergebruiken of weggooien?",
+      "text": "Hoe vaak kijk je naar informatie over recycling/hergebruik/afvalverwerking op de verpakking?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Zelden",
@@ -111,16 +112,16 @@
       }
     },
     "weeklyFoodWaste": {
-      "text": "Hoe vaak gooi je eetbaar voedsel weg?",
+      "text": "Hoe vaak gooi je voedsel weg dat je nog kunt eten?",
       "options": {
         "ZERO": "Nooit",
         "ONE_TO_TWO": "1–2 keer per week",
         "THREE_TO_FOUR": "3–4 keer per week",
-        "FIVE_PLUS": "5+ keer per week"
+        "FIVE_PLUS": "Meer dan 5x per week"
       }
     },
     "plansMealsBeforeShopping": {
-      "text": "Hoe vaak plan je je maaltijden voordat je boodschappen doet?",
+      "text": "Hoe vaak plan je je maaltijden voordat je boodschappen gaat doen?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Zelden",
@@ -130,7 +131,7 @@
       }
     },
     "usesLeftovers": {
-      "text": "Hoe vaak gebruik je bewust restjes voor een volgende maaltijd?",
+      "text": "Hoe vaak gebruik je bewust restjes voor een nieuwe maaltijd?",
       "options": {
         "NEVER": "Nooit",
         "RARELY": "Zelden",
@@ -140,12 +141,12 @@
       }
     },
     "weeklyUpfConsumption": {
-      "text": "Hoe vaak eet of drink je ultrabewerkte producten, zoals verpakte snacks, suikerhoudende dranken, kant-en-klaarmaaltijden of bewerkte vleeswaren?",
+      "text": "Hoe vaak eet je ultrabewerkte voedingsmiddelen zoals verpakte tussendoortjes, suikerrijke drankjes, kant-en-klaarmaaltijden of bewerkte vleesproducten?",
       "options": {
         "ZERO_TO_THREE": "0–3 keer per week",
         "FOUR_TO_NINE": "4–9 keer per week",
         "TEN_TO_FOURTEEN": "10–14 keer per week",
-        "FIFTEEN_PLUS": "15+ keer per week"
+        "FIFTEEN_PLUS": "Meer dan 15x per week"
       }
     },
     "wholeGrainFrequency": {
@@ -159,7 +160,7 @@
       }
     },
     "dailyFruitVegServings": {
-      "text": "Hoeveel porties groente en fruit eet je meestal per dag?",
+      "text": "Hoeveel porties fruit en groente eet je meestal op een dag?",
       "options": {
         "LESS_THAN_ONE": "Minder dan 1 portie per dag",
         "ONE_TO_TWO": "1–2 porties per dag",

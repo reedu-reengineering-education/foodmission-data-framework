@@ -5,7 +5,7 @@
     "code": "QUEST.DIET_CHANGES.BEGINNER.2",
     "dimensionCode": "DIET_CHANGES",
     "level": "BEGINNER",
-    "title": "Diet changes - Beginner",
+    "title": "Diet Changes - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -66,7 +66,7 @@
     "code": "QUEST.DIET_CHANGES.BEGINNER.3",
     "dimensionCode": "DIET_CHANGES",
     "level": "BEGINNER",
-    "title": "Diet changes - Beginner",
+    "title": "Diet Changes - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -117,7 +117,7 @@
     "code": "QUEST.DIET_CHANGES.BEGINNER.4",
     "dimensionCode": "DIET_CHANGES",
     "level": "BEGINNER",
-    "title": "Diet changes - Beginner",
+    "title": "Diet Changes - Beginner",
     "items": [
       {
         "contentType": "CHALLENGE",
@@ -158,7 +158,7 @@
     "code": "QUEST.DIET_CHANGES.INTERMEDIATE.1",
     "dimensionCode": "DIET_CHANGES",
     "level": "INTERMEDIATE",
-    "title": "Diet changes - Intermediate",
+    "title": "Diet Changes - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -204,7 +204,7 @@
     "code": "QUEST.DIET_CHANGES.INTERMEDIATE.2",
     "dimensionCode": "DIET_CHANGES",
     "level": "INTERMEDIATE",
-    "title": "Diet changes - Intermediate",
+    "title": "Diet Changes - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -260,7 +260,7 @@
     "code": "QUEST.DIET_CHANGES.INTERMEDIATE.3",
     "dimensionCode": "DIET_CHANGES",
     "level": "INTERMEDIATE",
-    "title": "Diet changes - Intermediate",
+    "title": "Diet Changes - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -321,7 +321,7 @@
     "code": "QUEST.DIET_CHANGES.ADVANCED.1",
     "dimensionCode": "DIET_CHANGES",
     "level": "ADVANCED",
-    "title": "Diet changes - Advanced",
+    "title": "Diet Changes - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -367,7 +367,7 @@
     "code": "QUEST.DIET_CHANGES.ADVANCED.2",
     "dimensionCode": "DIET_CHANGES",
     "level": "ADVANCED",
-    "title": "Diet changes - Advanced",
+    "title": "Diet Changes - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -418,7 +418,7 @@
     "code": "QUEST.DIET_CHANGES.ADVANCED.3",
     "dimensionCode": "DIET_CHANGES",
     "level": "ADVANCED",
-    "title": "Diet changes - Advanced",
+    "title": "Diet Changes - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -479,7 +479,7 @@
     "code": "QUEST.PRODUCT_CHOICES.BEGINNER.1",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "BEGINNER",
-    "title": "Product choices - Beginner",
+    "title": "Product Choices - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -530,7 +530,7 @@
     "code": "QUEST.PRODUCT_CHOICES.BEGINNER.2",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "BEGINNER",
-    "title": "Product choices - Beginner",
+    "title": "Product Choices - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -576,7 +576,7 @@
     "code": "QUEST.PRODUCT_CHOICES.BEGINNER.3",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "BEGINNER",
-    "title": "Product choices - Beginner",
+    "title": "Product Choices - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -622,7 +622,7 @@
     "code": "QUEST.PRODUCT_CHOICES.BEGINNER.4",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "BEGINNER",
-    "title": "Product choices - Beginner",
+    "title": "Product Choices - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -668,7 +668,7 @@
     "code": "QUEST.PRODUCT_CHOICES.BEGINNER.5",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "BEGINNER",
-    "title": "Product choices - Beginner",
+    "title": "Product Choices - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -694,7 +694,7 @@
     "code": "QUEST.PRODUCT_CHOICES.INTERMEDIATE.1",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "INTERMEDIATE",
-    "title": "Product choices - Intermediate",
+    "title": "Product Choices - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -740,7 +740,7 @@
     "code": "QUEST.PRODUCT_CHOICES.INTERMEDIATE.2",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "INTERMEDIATE",
-    "title": "Product choices - Intermediate",
+    "title": "Product Choices - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -786,7 +786,7 @@
     "code": "QUEST.PRODUCT_CHOICES.INTERMEDIATE.3",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "INTERMEDIATE",
-    "title": "Product choices - Intermediate",
+    "title": "Product Choices - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -832,7 +832,7 @@
     "code": "QUEST.PRODUCT_CHOICES.INTERMEDIATE.4",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "INTERMEDIATE",
-    "title": "Product choices - Intermediate",
+    "title": "Product Choices - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -883,7 +883,7 @@
     "code": "QUEST.PRODUCT_CHOICES.INTERMEDIATE.5",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "INTERMEDIATE",
-    "title": "Product choices - Intermediate",
+    "title": "Product Choices - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -914,7 +914,7 @@
     "code": "QUEST.PRODUCT_CHOICES.ADVANCED.1",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "ADVANCED",
-    "title": "Product choices - Advanced",
+    "title": "Product Choices - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -955,7 +955,7 @@
     "code": "QUEST.PRODUCT_CHOICES.ADVANCED.2",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "ADVANCED",
-    "title": "Product choices - Advanced",
+    "title": "Product Choices - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -1001,7 +1001,7 @@
     "code": "QUEST.PRODUCT_CHOICES.ADVANCED.3",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "ADVANCED",
-    "title": "Product choices - Advanced",
+    "title": "Product Choices - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -1047,7 +1047,7 @@
     "code": "QUEST.PRODUCT_CHOICES.ADVANCED.4",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "ADVANCED",
-    "title": "Product choices - Advanced",
+    "title": "Product Choices - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -1088,7 +1088,7 @@
     "code": "QUEST.PRODUCT_CHOICES.ADVANCED.5",
     "dimensionCode": "PRODUCT_CHOICES",
     "level": "ADVANCED",
-    "title": "Product choices - Advanced",
+    "title": "Product Choices - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -1119,7 +1119,7 @@
     "code": "QUEST.PRODUCTION_METHODS.BEGINNER.1",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "BEGINNER",
-    "title": "Production methods - Beginner",
+    "title": "Production Methods - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -1195,7 +1195,7 @@
     "code": "QUEST.PRODUCTION_METHODS.BEGINNER.2",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "BEGINNER",
-    "title": "Production methods - Beginner",
+    "title": "Production Methods - Beginner",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1231,7 +1231,7 @@
     "code": "QUEST.PRODUCTION_METHODS.BEGINNER.3",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "BEGINNER",
-    "title": "Production methods - Beginner",
+    "title": "Production Methods - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -1272,7 +1272,7 @@
     "code": "QUEST.PRODUCTION_METHODS.BEGINNER.4",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "BEGINNER",
-    "title": "Production methods - Beginner",
+    "title": "Production Methods - Beginner",
     "items": [
       {
         "contentType": "CHALLENGE",
@@ -1313,7 +1313,7 @@
     "code": "QUEST.PRODUCTION_METHODS.BEGINNER.5",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "BEGINNER",
-    "title": "Production methods - Beginner",
+    "title": "Production Methods - Beginner",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1354,7 +1354,7 @@
     "code": "QUEST.PRODUCTION_METHODS.INTERMEDIATE.1",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "INTERMEDIATE",
-    "title": "Production methods - Intermediate",
+    "title": "Production Methods - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -1397,7 +1397,7 @@
         "sortOrder": 7
       }
     ],
-    "description": "Explore the benefits and drawbacks of different processing levels. Recognizing these trade-offs helps support healthier and more sustainable choices."
+    "description": "Explore the benefits and drawbacks of different processing levels. Recognising these trade-offs helps support healthier and more sustainable choices."
   },
   {
     "id": "3.7",
@@ -1405,7 +1405,7 @@
     "code": "QUEST.PRODUCTION_METHODS.INTERMEDIATE.2",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "INTERMEDIATE",
-    "title": "Production methods - Intermediate",
+    "title": "Production Methods - Intermediate",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1446,7 +1446,7 @@
     "code": "QUEST.PRODUCTION_METHODS.INTERMEDIATE.3",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "INTERMEDIATE",
-    "title": "Production methods - Intermediate",
+    "title": "Production Methods - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -1492,7 +1492,7 @@
     "code": "QUEST.PRODUCTION_METHODS.INTERMEDIATE.4",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "INTERMEDIATE",
-    "title": "Production methods - Intermediate",
+    "title": "Production Methods - Intermediate",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1533,7 +1533,7 @@
     "code": "QUEST.PRODUCTION_METHODS.INTERMEDIATE.5",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "INTERMEDIATE",
-    "title": "Production methods - Intermediate",
+    "title": "Production Methods - Intermediate",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1569,7 +1569,7 @@
     "code": "QUEST.PRODUCTION_METHODS.INTERMEDIATE.6",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "INTERMEDIATE",
-    "title": "Production methods - Intermediate",
+    "title": "Production Methods - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -1600,7 +1600,7 @@
     "code": "QUEST.PRODUCTION_METHODS.ADVANCED.1",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "ADVANCED",
-    "title": "Production methods - Advanced",
+    "title": "Production Methods - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -1666,7 +1666,7 @@
     "code": "QUEST.PRODUCTION_METHODS.ADVANCED.2",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "ADVANCED",
-    "title": "Production methods - Advanced",
+    "title": "Production Methods - Advanced",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1697,7 +1697,7 @@
     "code": "QUEST.PRODUCTION_METHODS.ADVANCED.3",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "ADVANCED",
-    "title": "Production methods - Advanced",
+    "title": "Production Methods - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -1758,7 +1758,7 @@
     "code": "QUEST.PRODUCTION_METHODS.ADVANCED.4",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "ADVANCED",
-    "title": "Production methods - Advanced",
+    "title": "Production Methods - Advanced",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -1789,7 +1789,7 @@
     "code": "QUEST.PRODUCTION_METHODS.ADVANCED.5",
     "dimensionCode": "PRODUCTION_METHODS",
     "level": "ADVANCED",
-    "title": "Production methods - Advanced",
+    "title": "Production Methods - Advanced",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -2186,7 +2186,7 @@
     "code": "QUEST.FOOD_WASTE.BEGINNER.1",
     "dimensionCode": "FOOD_WASTE",
     "level": "BEGINNER",
-    "title": "Food waste - Beginner",
+    "title": "Food Waste - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2237,7 +2237,7 @@
     "code": "QUEST.FOOD_WASTE.BEGINNER.2",
     "dimensionCode": "FOOD_WASTE",
     "level": "BEGINNER",
-    "title": "Food waste - Beginner",
+    "title": "Food Waste - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2283,7 +2283,7 @@
     "code": "QUEST.FOOD_WASTE.BEGINNER.3",
     "dimensionCode": "FOOD_WASTE",
     "level": "BEGINNER",
-    "title": "Food waste - Beginner",
+    "title": "Food Waste - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2349,7 +2349,7 @@
     "code": "QUEST.FOOD_WASTE.BEGINNER.4",
     "dimensionCode": "FOOD_WASTE",
     "level": "BEGINNER",
-    "title": "Food waste - Beginner",
+    "title": "Food Waste - Beginner",
     "items": [
       {
         "contentType": "CHALLENGE",
@@ -2390,7 +2390,7 @@
     "code": "QUEST.FOOD_WASTE.INTERMEDIATE.1",
     "dimensionCode": "FOOD_WASTE",
     "level": "INTERMEDIATE",
-    "title": "Food waste - Intermediate",
+    "title": "Food Waste - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -2436,7 +2436,7 @@
     "code": "QUEST.FOOD_WASTE.INTERMEDIATE.2",
     "dimensionCode": "FOOD_WASTE",
     "level": "INTERMEDIATE",
-    "title": "Food waste - Intermediate",
+    "title": "Food Waste - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -2492,7 +2492,7 @@
     "code": "QUEST.FOOD_WASTE.INTERMEDIATE.3",
     "dimensionCode": "FOOD_WASTE",
     "level": "INTERMEDIATE",
-    "title": "Food waste - Intermediate",
+    "title": "Food Waste - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -2548,7 +2548,7 @@
     "code": "QUEST.FOOD_WASTE.INTERMEDIATE.4",
     "dimensionCode": "FOOD_WASTE",
     "level": "INTERMEDIATE",
-    "title": "Food waste - Intermediate",
+    "title": "Food Waste - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -2594,7 +2594,7 @@
     "code": "QUEST.FOOD_WASTE.ADVANCED.1",
     "dimensionCode": "FOOD_WASTE",
     "level": "ADVANCED",
-    "title": "Food waste - Advanced",
+    "title": "Food Waste - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -2645,7 +2645,7 @@
     "code": "QUEST.FOOD_WASTE.ADVANCED.2",
     "dimensionCode": "FOOD_WASTE",
     "level": "ADVANCED",
-    "title": "Food waste - Advanced",
+    "title": "Food Waste - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -2691,7 +2691,7 @@
     "code": "QUEST.FOOD_WASTE.ADVANCED.3",
     "dimensionCode": "FOOD_WASTE",
     "level": "ADVANCED",
-    "title": "Food waste - Advanced",
+    "title": "Food Waste - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -2732,7 +2732,7 @@
     "code": "QUEST.FOOD_WASTE.ADVANCED.4",
     "dimensionCode": "FOOD_WASTE",
     "level": "ADVANCED",
-    "title": "Food waste - Advanced",
+    "title": "Food Waste - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -2773,7 +2773,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.1",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2824,7 +2824,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.2",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2865,7 +2865,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.3",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2911,7 +2911,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.4",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "CHALLENGE",
@@ -2947,7 +2947,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.5",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -2993,7 +2993,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.6",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "MISSION",
@@ -3034,7 +3034,7 @@
     "code": "QUEST.NUTRITION_VALUES.BEGINNER.7",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "BEGINNER",
-    "title": "Nutrition values - Beginner",
+    "title": "Nutrition Values - Beginner",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -3070,7 +3070,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.1",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -3121,7 +3121,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.2",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -3167,7 +3167,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.3",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "CHALLENGE",
@@ -3208,7 +3208,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.4",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -3254,7 +3254,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.5",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "MISSION",
@@ -3305,7 +3305,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.6",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -3341,7 +3341,7 @@
     "code": "QUEST.NUTRITION_VALUES.INTERMEDIATE.7",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "INTERMEDIATE",
-    "title": "Nutrition values - Intermediate",
+    "title": "Nutrition Values - Intermediate",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -3382,7 +3382,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.1",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -3418,7 +3418,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.2",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "FOOD_FACT",
@@ -3454,7 +3454,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.3",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -3500,7 +3500,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.4",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "CHALLENGE",
@@ -3541,7 +3541,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.5",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -3582,7 +3582,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.6",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "MISSION",
@@ -3638,7 +3638,7 @@
     "code": "QUEST.NUTRITION_VALUES.ADVANCED.7",
     "dimensionCode": "NUTRITION_VALUES",
     "level": "ADVANCED",
-    "title": "Nutrition values - Advanced",
+    "title": "Nutrition Values - Advanced",
     "items": [
       {
         "contentType": "MISSION",

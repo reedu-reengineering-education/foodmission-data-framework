@@ -1,46 +1,46 @@
 {
   "meta": {
     "locale": "el",
-    "lastImportedAt": "2026-07-14T13:07:43.441Z"
+    "lastImportedAt": "2026-12-02T08:14:47.523Z"
   },
   "genders": {
-    "MALE": "Άνδρας",
+    "MALE": "Άντρας",
     "FEMALE": "Γυναίκα",
     "OTHER": "Άλλο",
     "UNSPECIFIED": "Μη καθορισμένο",
     "PREFER_NOT_TO_SAY": "Προτιμώ να μην απαντήσω"
   },
   "activityLevels": {
-    "SEDENTARY": "Καθιστική",
-    "LIGHT": "Ελαφριά",
-    "MODERATE": "Μέτρια",
-    "ACTIVE": "Έντονη",
-    "VERY_ACTIVE": "Πολύ έντονη"
+    "SEDENTARY": "Καθιστική ζωή",
+    "LIGHT": "Ελαφριά δραστηριότητα",
+    "MODERATE": "Μέτρια δραστηριότητα",
+    "ACTIVE": "Δραστήρια ζωή",
+    "VERY_ACTIVE": "Πολύ δραστήρια ζωή"
   },
   "annualIncomeLevels": {
     "BELOW_10000": "Κάτω από {max} ετησίως",
-    "FROM_10000_TO_19999": "Από {min} έως {max} ετησίως",
-    "FROM_20000_TO_34999": "Από {min} έως {max} ετησίως",
-    "FROM_35000_TO_49999": "Από {min} έως {max} ετησίως",
-    "FROM_50000_TO_74999": "Από {min} έως {max} ετησίως",
-    "FROM_75000_TO_99999": "Από {min} έως {max} ετησίως",
-    "ABOVE_100000": "{min} ή περισσότερα ετησίως"
+    "FROM_10000_TO_19999": "{min} – {max} ετησίως",
+    "FROM_20000_TO_34999": "{min} – {max} ετησίως",
+    "FROM_35000_TO_49999": "{min} – {max} ετησίως",
+    "FROM_50000_TO_74999": "{min} – {max} ετησίως",
+    "FROM_75000_TO_99999": "{min} – {max} ετησίως",
+    "ABOVE_100000": "{min} ή παραπάνω ετησίως"
   },
   "educationLevels": {
     "NO_FORMAL_EDUCATION": "Χωρίς επίσημη εκπαίδευση",
-    "PRIMARY": "Πρωτοβάθμια εκπαίδευση",
-    "SECONDARY": "Δευτεροβάθμια εκπαίδευση",
-    "VOCATIONAL": "Επαγγελματική κατάρτιση",
+    "PRIMARY": "Πρωτοβάθμια",
+    "SECONDARY": "Δευτεροβάθμια",
+    "VOCATIONAL": "Επαγγελματική",
     "BACHELORS": "Πτυχίο",
     "MASTERS": "Μεταπτυχιακό",
     "DOCTORATE": "Διδακτορικό"
   },
   "units": {
     "PIECES": "Τεμάχια",
-    "G": "γρ.",
-    "KG": "κιλά",
+    "G": "g",
+    "KG": "kg",
     "ML": "ml",
-    "L": "λ.",
+    "L": "l",
     "CUPS": "Φλιτζάνια"
   },
   "typeOfMeals": {
@@ -53,18 +53,18 @@
   },
   "mealCategories": {
     "ANIMAL_PROTEIN": "Ζωική πρωτεΐνη",
-    "SEAFOOD": "Θαλασσινά",
+    "SEAFOOD": "Ψαρικά",
     "PLANT_PROTEIN": "Φυτική πρωτεΐνη",
-    "STARCH_GRAIN": "Άμυλο και δημητριακά",
-    "VEGGIES_FRUIT": "Λαχανικά και φρούτα",
+    "STARCH_GRAIN": "Άμυλο και σιτηρά",
+    "VEGGIES_FRUIT": "Φρούτα και λαχανικά",
     "DAIRY": "Γαλακτοκομικά",
-    "MIXED_OTHER": "Μικτό ή άλλο"
+    "MIXED_OTHER": "Ανάμεικτο ή άλλο"
   },
   "mealCourses": {
-    "MAIN_DISH": "Κυρίως πιάτο",
+    "MAIN_DISH": "Κύριο πιάτο",
     "SIDE_SNACK": "Συνοδευτικό ή σνακ",
     "DESSERT": "Επιδόρπιο",
-    "BEVERAGE": "Ρόφημα",
+    "BEVERAGE": "Ποτό",
     "SAUCE_OTHER": "Σάλτσα ή άλλο"
   },
   "groupRoles": {
@@ -72,20 +72,20 @@
     "MEMBER": "Μέλος"
   },
   "dietaryPreferences": {
-    "VEGAN": "Vegan",
+    "VEGAN": "Βίγκαν",
     "VEGETARIAN": "Χορτοφάγος",
-    "PESCATARIAN": "Ψαροφαγία",
-    "GLUTEN_FREE": "Χωρίς γλουτένη",
-    "DAIRY_FREE": "Χωρίς γαλακτοκομικά",
-    "NUT_FREE": "Χωρίς ξηρούς καρπούς"
+    "PESCATARIAN": "Ψαροφάγος",
+    "GLUTEN_FREE": "Δεν τρώω γλουτένη",
+    "DAIRY_FREE": "Δεν τρώω γαλακτοκομικά",
+    "NUT_FREE": "Δεν τρώω ξηρούς καρπούς"
   },
   "shoppingResponsibilities": {
-    "NO_SPECIFIC": "Δεν υπάρχει συγκεκριμένη απάντηση",
-    "ME": "Αποκλειστικά εγώ",
-    "MOSTLY_ME": "Κυρίως εγώ",
-    "SHARED_EQUALLY": "Μοιρασμένη εξίσου",
-    "MOSTLY_SOMEONE_ELSE": "Κυρίως κάποιος άλλος",
-    "SOMEONE_ELSE": "Αποκλειστικά κάποιος άλλος"
+    "NO_SPECIFIC": "Δεν υπάρχει συγκεκριμένη",
+    "ME": "Την έχω όλη εγώ",
+    "MOSTLY_ME": "Την έχω κυρίως εγώ",
+    "SHARED_EQUALLY": "Τη μοιραζόμαστε εξίσου",
+    "MOSTLY_SOMEONE_ELSE": "Την έχει κυρίως άλλο άτομο",
+    "SOMEONE_ELSE": "Την έχει ολόκληρη άλλο άτομο"
   },
   "weeklyMeatRanges": {
     "ZERO_TO_FOUR": "0–4",
@@ -118,54 +118,54 @@
     "TEN_PLUS": "10+"
   },
   "userSegments": {
-    "BEGINNER": "Αρχάριος",
-    "INTERMEDIATE": "Μεσαίος",
-    "ADVANCED": "Προχωρημένος"
+    "BEGINNER": "Εισαγωγικό",
+    "INTERMEDIATE": "Ενδιάμεσο",
+    "ADVANCED": "Προχωρημένο"
   },
   "motivations": {
-    "SUSTAINABLE_HABITS": "Απόκτηση πιο βιώσιμων συνηθειών",
-    "PLANETARY_IMPACT": "Θετικός αντίκτυπος στον πλανήτη",
-    "SUSTAINABILITY_KNOWLEDGE": "Απόκτηση γνώσεων για τη βιωσιμότητα"
+    "SUSTAINABLE_HABITS": "Να αποκτήσω πιο βιώσιμες συνήθειες",
+    "PLANETARY_IMPACT": "Να έχω θετικό αντίκτυπο στο πλανήτη",
+    "SUSTAINABILITY_KNOWLEDGE": "Να μάθω περισσότερα για τη βιωσιμότητα"
   },
   "progressIndicatorKinds": {
-    "FOOD_CHOICES": "Επιλογές τροφίμων",
+    "FOOD_CHOICES": "Διατροφικές επιλογές",
     "FOOD_WASTE": "Σπατάλη τροφίμων",
     "HEALTH": "Υγεία",
-    "CO2_REDUCTION": "Μείωση CO₂",
-    "ENERGY_REDUCTION": "Μείωση ενέργειας",
+    "CO2_REDUCTION": "Μείωση του CO₂",
+    "ENERGY_REDUCTION": "Μείωση της ενέργειας",
     "WATER_SAVINGS": "Εξοικονόμηση νερού",
     "LAND_USE_REDUCTION": "Μείωση χρήσης γης",
     "PROTEIN": "Πρωτεΐνη",
-    "FAT": "Λίπος",
-    "SUGAR": "Ζάχαρη",
+    "FAT": "Λιπαρά",
+    "SUGAR": "Σάκχαρα",
     "SALT": "Αλάτι",
     "FIBER": "Φυτικές ίνες",
     "VITAMINS": "Βιταμίνες",
     "CALORIES": "Θερμίδες"
   },
   "progressPrecisions": {
-    "SOFT": "Απαλό",
-    "PRECISE": "Ακριβές"
+    "SOFT": "Κατά προσέγγιση",
+    "PRECISE": "Ακριβής"
   },
   "walletCurrencies": {
-    "XP": "XP",
+    "XP": "ΕΜΠ.",
     "POINTS": "Πόντοι"
   },
   "contentLevels": {
-    "BEGINNER": "Αρχάριος",
-    "INTERMEDIATE": "Μεσαίος",
-    "ADVANCED": "Προχωρημένος"
+    "BEGINNER": "Εισαγωγικό",
+    "INTERMEDIATE": "Ενδιάμεσο",
+    "ADVANCED": "Προχωρημένο"
   },
   "questContentTypes": {
-    "MISSION": "Αποστολή",
+    "MISSION": "Στόχος",
     "CHALLENGE": "Πρόκληση",
-    "FOOD_FACT": "Γεγονός για τρόφιμα",
+    "FOOD_FACT": "Πληροφορία για τα τρόφιμα",
     "QUIZ": "Κουίζ",
     "MICRO_LEARNING": "Μικρομάθηση"
   },
   "contentTags": {
     "HEALTH": "Υγεία",
-    "FOOD_CHOICE": "Επιλογή τροφίμων",
+    "FOOD_CHOICE": "Διατροφική επιλογή",
     "FOOD_WASTE": "Σπατάλη τροφίμων"
   }
 }

@@ -6,9 +6,9 @@
     "weeklyMeatConsumption": {
       "text": "How many meals containing meat do you typically eat each week?",
       "options": {
-        "ZERO_TO_FOUR": "0-4 meals per week",
-        "FIVE_TO_NINE": "5-9 meals per week",
-        "TEN_TO_FOURTEEN": "10-14 meals per week",
+        "ZERO_TO_FOUR": "0–4 meals per week",
+        "FIVE_TO_NINE": "5–9 meals per week",
+        "TEN_TO_FOURTEEN": "10–14 meals per week",
         "FIFTEEN_PLUS": "15+ meals per week"
       }
     },
@@ -17,7 +17,7 @@
       "options": {
         "NEVER": "Never",
         "LESS_THAN_ONCE_PER_WEEK": "Less than once per week",
-        "ONE_TO_TWO_TIMES_PER_WEEK": "1-2 times per week",
+        "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 times per week",
         "THREE_PLUS_TIMES_PER_WEEK": "3+ times per week"
       }
     },
@@ -32,7 +32,7 @@
       }
     },
     "checksCountryOfOrigin": {
-      "text": "How often do you check the country of origin of food products?",
+      "text": "How often do you check the country of origin on food products?",
       "options": {
         "NEVER": "Never",
         "RARELY": "Rarely",
@@ -94,9 +94,9 @@
     "weeklyReusableOrRefill": {
       "text": "How often do you use reusable containers or purchase refill products?",
       "options": {
-        "ZERO_TO_TWO": "0-2 actions per week",
-        "THREE_TO_SIX": "3-6 actions per week",
-        "SEVEN_TO_NINE": "7-9 actions per week",
+        "ZERO_TO_TWO": "0–2 actions per week",
+        "THREE_TO_SIX": "3–6 actions per week",
+        "SEVEN_TO_NINE": "7–9 actions per week",
         "TEN_PLUS": "10+ actions per week"
       }
     },
@@ -114,8 +114,8 @@
       "text": "How often do you throw away edible food?",
       "options": {
         "ZERO": "Never",
-        "ONE_TO_TWO": "1-2 times per week",
-        "THREE_TO_FOUR": "3-4 times per week",
+        "ONE_TO_TWO": "1–2 times per week",
+        "THREE_TO_FOUR": "3–4 times per week",
         "FIVE_PLUS": "5+ times per week"
       }
     },
@@ -142,9 +142,9 @@
     "weeklyUpfConsumption": {
       "text": "How often do you consume ultra-processed foods such as packaged snacks, sugary drinks, ready meals, or processed meat products?",
       "options": {
-        "ZERO_TO_THREE": "0-3 times per week",
-        "FOUR_TO_NINE": "4-9 times per week",
-        "TEN_TO_FOURTEEN": "10-14 times per week",
+        "ZERO_TO_THREE": "0–3 times per week",
+        "FOUR_TO_NINE": "4–9 times per week",
+        "TEN_TO_FOURTEEN": "10–14 times per week",
         "FIFTEEN_PLUS": "15+ times per week"
       }
     },
@@ -162,8 +162,8 @@
       "text": "How many servings of fruit and vegetables do you usually consume each day?",
       "options": {
         "LESS_THAN_ONE": "Less than 1 serving per day",
-        "ONE_TO_TWO": "1-2 servings per day",
-        "THREE_TO_FOUR": "3-4 servings per day",
+        "ONE_TO_TWO": "1–2 servings per day",
+        "THREE_TO_FOUR": "3–4 servings per day",
         "FIVE_PLUS": "5+ servings per day"
       }
     }

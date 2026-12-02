@@ -1,12 +1,13 @@
 {
   "meta": {
-    "locale": "nl"
+    "locale": "nl",
+    "lastImportedAt": "2026-12-02T08:14:47.530Z"
   },
   "likert5": {
-    "1": "Helemaal oneens",
-    "2": "Oneens",
-    "3": "Niet eens, niet oneens",
-    "4": "Eens",
-    "5": "Helemaal eens"
+    "1": "Zeer mee oneens",
+    "2": "Mee oneens",
+    "3": "Geen mening",
+    "4": "Mee eens",
+    "5": "Zeer mee eens"
   }
 }

@@ -188,7 +188,7 @@
       },
       {
         "label": "B",
-        "text": "Greek yogurt",
+        "text": "Greek yoghurt",
         "isCorrect": false
       },
       {
@@ -490,7 +490,7 @@
     "level": "INTERMEDIATE",
     "title": "Why Pulses Matter",
     "question": "Why are pulses often highlighted in sustainable diets?",
-    "explanation": "Pulses combine nutritional benefits with nitrogen fixation, reduced fertilizer requirements and lower environmental footprints.",
+    "explanation": "Pulses combine nutritional benefits with nitrogen fixation, reduced fertiliser requirements and lower environmental footprints.",
     "source": "Food and Agriculture Organization of the United Nations. (2016). Pulses: Nutritious seeds for a sustainable future. https://openknowledge.fao.org/handle/20.500.14283/i6757en",
     "health": false,
     "foodChoice": true,
@@ -503,7 +503,7 @@
       },
       {
         "label": "B",
-        "text": "They require the most fertilizer of all crops",
+        "text": "They require the most fertiliser of all crops",
         "isCorrect": false
       },
       {
@@ -593,7 +593,7 @@
     "code": "Q2.1.3",
     "topicCode": "LAND_USE",
     "level": "INTERMEDIATE",
-    "title": "Low-Land Protein Dinner",
+    "title": "Low Land Footprint Protein Dinner",
     "question": "You are planning a protein-rich dinner with the lowest possible land footprint. Which option is most likely to perform best?",
     "explanation": "Animal products generally require more land than plant-based foods. Among these options, the lentil-based meal is associated with the lowest land demand.",
     "source": "Poore, J., & Nemecek, T. (2018). Reducing food's environmental impacts through producers and consumers. Science, 360(6392), 987–992. https://doi.org/10.1126/science.aaq0216",
@@ -618,7 +618,7 @@
       },
       {
         "label": "D",
-        "text": "Beef chili",
+        "text": "Beef chilli",
         "isCorrect": false
       }
     ],
@@ -653,7 +653,7 @@
       },
       {
         "label": "D",
-        "text": "Prioritize premium-quality foods",
+        "text": "Prioritise premium-quality foods",
         "isCorrect": false
       }
     ],
@@ -840,7 +840,7 @@
     "level": "INTERMEDIATE",
     "title": "Water-Smart Meals",
     "question": "Which meal would generally be expected to have the lowest water footprint?",
-    "explanation": "Plant-based meals generally require fewer water resources than meals centred around ruminant meat.",
+    "explanation": "Plant-based meals generally require fewer water resources than meals centred around meat.",
     "source": "Aleksandrowicz, L., Green, R., Joy, E. J. M., Smith, P., & Haines, A. (2016). The impacts of dietary change on greenhouse gas emissions, land use, water use, and health: A systematic review. PLOS ONE, 11(11), e0165797. https://doi.org/10.1371/journal.pone.0165797",
     "health": false,
     "foodChoice": true,
@@ -1155,7 +1155,7 @@
     "level": "ADVANCED",
     "title": "Local Food vs. Beef",
     "question": "A person focuses only on buying local food but continues eating large amounts of beef. Which statement best reflects the evidence?",
-    "explanation": "Research consistently shows that food type—particularly beef consumption—often plays a larger role than transport distance in determining climate impact.",
+    "explanation": "Research consistently shows that food type (particularly beef consumption) often plays a larger role than transport distance in determining climate impact.",
     "source": "Aggarwal, S. (2019). Food and climate change. Jindal Global Law Review, 10(1), 121–127. https://doi.org/10.1007/s41020-019-00083-4",
     "health": false,
     "foodChoice": true,
@@ -1208,7 +1208,7 @@
       },
       {
         "label": "C",
-        "text": "Processed-meat-focused diet",
+        "text": "Processed-meat focused diet",
         "isCorrect": false
       },
       {
@@ -1278,7 +1278,7 @@
       },
       {
         "label": "C",
-        "text": "Whole grains",
+        "text": "Wholegrains",
         "isCorrect": false
       },
       {
@@ -1295,7 +1295,7 @@
     "level": "INTERMEDIATE",
     "title": "Refrigerated Transport",
     "question": "Two products travel the same distance to reach the supermarket. Which factor could cause one product to have a higher climate impact during transport?",
-    "explanation": "Food transport emissions are influenced not only by distance travelled but also by specialized logistics such as refrigeration and cold storage, which require additional energy.",
+    "explanation": "Food transport emissions are influenced not only by distance travelled but also by specialised logistics such as refrigeration and cold storage, which require additional energy.",
     "source": "European Commission. (2023). Field to fork: global food miles generate nearly 20% of all CO2 emissions from food https://environment.ec.europa.eu/news/field-fork-global-food-miles-generate-nearly-20-all-co2-emissions-food-2023-01-25_en",
     "health": false,
     "foodChoice": true,
@@ -1574,7 +1574,7 @@
     "topicCode": "COUNTRY_OF_ORIGIN",
     "level": "INTERMEDIATE",
     "title": "What \"Local\" Means",
-    "question": "A product is labelled \"local.\" What can you conclude from this information alone?",
+    "question": "A product is labelled \"local\". What can you conclude from this information alone?",
     "explanation": "Country of origin provides useful information, but sustainability depends on multiple factors including production method, transport mode, and seasonality.",
     "source": "Stein, A. J., & Santini, F. (2022). The sustainability of “local” food: A review for policy-makers. Review of Agricultural, Food and Environmental Studies, 103, 77–89. https://doi.org/10.1007/s41130-021-00148-w",
     "health": true,
@@ -1763,7 +1763,7 @@
       },
       {
         "label": "B",
-        "text": "The farm aims to minimize pesticide use by combining different pest-control methods",
+        "text": "The farm aims to minimise pesticide use by combining different pest-control methods",
         "isCorrect": true
       },
       {
@@ -1855,7 +1855,7 @@
     "level": "INTERMEDIATE",
     "title": "Organic Farming",
     "question": "Two vegetable products have similar prices. One is labelled \"Organic\". Which farming characteristic is most likely associated with the organic product?",
-    "explanation": "Organic farming relies on practices such as crop rotation, compost application, cover crops and biological pest control instead of synthetic pesticides and fertilizers.",
+    "explanation": "Organic farming relies on practices such as crop rotation, compost application, cover crops and biological pest control instead of synthetic pesticides and fertilisers.",
     "source": "Gamage, A., Gangahagedara, R., Gamage, J., Jayasinghe, N., Kodikara, N., Suraweera, P., & Merah, O. (2023). Role of organic farming for achieving sustainability in agriculture. Farming System, 1(1), 100005. https://doi.org/10.1016/j.farsys.2023.100005",
     "health": false,
     "foodChoice": true,
@@ -1898,7 +1898,7 @@
     "options": [
       {
         "label": "A",
-        "text": "Maximizing yields regardless of environmental impacts",
+        "text": "Maximising yields regardless of environmental impacts",
         "isCorrect": false
       },
       {
@@ -2113,7 +2113,7 @@
       },
       {
         "label": "B",
-        "text": "Fairer conditions farmers and workers",
+        "text": "Fairer conditions for farmers and workers",
         "isCorrect": true
       },
       {
@@ -2135,7 +2135,7 @@
     "level": "INTERMEDIATE",
     "title": "Social Sustainability",
     "question": "A consumer wants to consider both environmental and social sustainability when purchasing fruit. Which statement is most consistent with current evidence?",
-    "explanation": "Research shows that social impacts and environmental impacts are distributed differently. Labour risks may occur in producer countries even when environmental performance appears favorable.",
+    "explanation": "Research shows that social impacts and environmental impacts are distributed differently. Labour risks may occur in producer countries even when environmental performance appears favourable.",
     "source": "Mancini, L., Valente, A., Barbero Vignola, G., Sanyé Mengual, E., & Sala, S. (2023). Social footprint of European food production and consumption. Sustainable Production and Consumption, 35, 287–299. https://doi.org/10.1016/j.spc.2022.11.005",
     "health": false,
     "foodChoice": true,
@@ -2240,7 +2240,7 @@
     "level": "INTERMEDIATE",
     "title": "Ethical Food Choices",
     "question": "Which product choice is most aligned with the idea that sustainability includes ethical as well as environmental considerations?",
-    "explanation": "The European Commission's Joint Research Centre emphasizes that sustainable food systems must be environmentally sustainable, economically viable, and fair, inclusive, and ethical.",
+    "explanation": "The European Commission's Joint Research Centre emphasises that sustainable food systems must be environmentally sustainable, economically viable, and fair, inclusive, and ethical.",
     "source": "Bock, A. K., Bontoux, L., & Rudkin, J. (2022). Concepts for a sustainable EU food system (EUR 30894 EN). Publications Office of the European Union. https://doi.org/10.2760/381319",
     "health": false,
     "foodChoice": true,
@@ -2415,7 +2415,7 @@
     "level": "INTERMEDIATE",
     "title": "EU Packaging Hierarchy",
     "question": "A supermarket wants to improve packaging sustainability while maintaining food quality. Which strategy best aligns with the EU packaging hierarchy?",
-    "explanation": "The EU packaging hierarchy prioritizes reducing unnecessary packaging first, then reusing packaging whenever possible, and finally recycling materials. The goal is to protect products while minimizing resource use.",
+    "explanation": "The EU packaging hierarchy prioritises reducing unnecessary packaging first, then reusing packaging whenever possible, and finally recycling materials. The goal is to protect products while minimizing resource use.",
     "source": "European Union. (2025). Regulation (EU) 2025/40 on packaging and packaging waste (PPWR). https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng",
     "health": false,
     "foodChoice": true,
@@ -2484,7 +2484,7 @@
     "topicCode": "CAPACITY_TO_REUSE_PACKAGING",
     "level": "BEGINNER",
     "title": "Reusable Cups",
-    "question": "A coffee shop offers a reusable cup program. Which customer behavior contributes most to the environmental success of the program?",
+    "question": "A coffee shop offers a reusable cup program. Which customer behaviour contributes most to the environmental success of the program?",
     "explanation": "The environmental benefits of reusable systems depend primarily on achieving a high number of reuse cycles.",
     "source": "Miao, X., Magnier, L., & Mugge, R. (2025). How many times should I use my reusable packaging? Exploring the role of an environmental break-even point in shaping consumers' intention to reuse. Circular Economy and Sustainability, 5, 625–652. https://doi.org/10.1007/s43615-024-00437-8",
     "health": false,
@@ -2598,7 +2598,7 @@
     "options": [
       {
         "label": "A",
-        "text": "The colors used on the label",
+        "text": "The colours used on the label",
         "isCorrect": false
       },
       {
@@ -2659,7 +2659,7 @@
     "topicCode": "PLATE_WASTE",
     "level": "BEGINNER",
     "title": "Buffet Food Waste",
-    "question": "At a buffet, which behavior is most likely to reduce food waste?",
+    "question": "At a buffet, which behaviour is most likely to reduce food waste?",
     "explanation": "Research in all-you-care-to-eat settings found that many consumers take more food than they actually eat. Starting with smaller portions helps reduce over-selection.",
     "source": "Ellison, B., Savchenko, O., Nikolaus, C. J., & Duff, B. R. L. (2019). Every plate counts: Evaluation of a food waste reduction campaign in a university dining hall. Resources, Conservation and Recycling, 144, 276–284. https://doi.org/10.1016/j.resconrec.2019.01.046",
     "health": false,
@@ -2678,7 +2678,7 @@
       },
       {
         "label": "C",
-        "text": "Prioritizing expensive foods to avoid financial waste",
+        "text": "Prioritising expensive foods to avoid financial waste",
         "isCorrect": false
       },
       {
@@ -2765,7 +2765,7 @@
     "level": "ADVANCED",
     "title": "Causes of Plate Waste",
     "question": "Which factor is most likely to contribute to plate waste at restaurants and canteens?",
-    "explanation": "Standardized portion sizes often fail to account for differences in appetite and are recognized as a systemic driver of plate waste.",
+    "explanation": "Standardised portion sizes often fail to account for differences in appetite and are recognised as a systemic driver of plate waste.",
     "source": "European Commission. (2025). Food Waste. https://food.ec.europa.eu/safety/food-waste_en",
     "health": false,
     "foodChoice": false,
@@ -2778,7 +2778,7 @@
       },
       {
         "label": "B",
-        "text": "Standardized portions",
+        "text": "Standardised portions",
         "isCorrect": true
       },
       {
@@ -2833,8 +2833,8 @@
     "code": "Q5.2.2",
     "topicCode": "LEFTOVERS_WASTE",
     "level": "INTERMEDIATE",
-    "title": "Past Best-Before Yogurt",
-    "question": "You find a yogurt that is two days past its \"best before\" date. What is the most appropriate action?",
+    "title": "Past Best-Before Yoghurt",
+    "question": "You find a yoghurt that is two days past its \"best before\" date. What is the most appropriate action?",
     "explanation": "A best before date relates to food quality, whereas a use by date relates to food safety. Many foods remain edible after their best-before date if they have been stored properly.",
     "source": "European Food Information Council (EUFIC). (2021). Best before, use by and sell by dates explained. https://www.eufic.org/en/food-safety/article/best-before-use-by-and-sell-by-dates-explained",
     "health": true,
@@ -2963,7 +2963,7 @@
       },
       {
         "label": "D",
-        "text": "Prioritizing newly purchased foods over leftovers to maintain food quality",
+        "text": "Prioritising newly purchased foods over leftovers to maintain food quality",
         "isCorrect": false
       }
     ],
@@ -2974,7 +2974,7 @@
     "topicCode": "EXPIRED_FOOD",
     "level": "INTERMEDIATE",
     "title": "Best Before Dates",
-    "question": "You find a yogurt that is two days past its \"best before\" date. The packaging is unopened and it has been stored correctly in the refrigerator. What is the most appropriate action?",
+    "question": "You find a yoghurt that is two days past its \"best before\" date. The packaging is unopened and it has been stored correctly in the refrigerator. What is the most appropriate action?",
     "explanation": "Many consumers confuse \"best before\" and \"use by\" dates. \"Best before\" refers to quality, while \"use by\" refers to safety. Misunderstanding these labels contributes significantly to avoidable household food waste.",
     "source": "European Commission. (n.d.). Date marking and food waste prevention. https://food.ec.europa.eu/safety/food-waste/eu-actions-against-food-waste/date-marking-and-food-waste-prevention_en",
     "health": false,
@@ -3043,7 +3043,7 @@
     "code": "Q5.3.3",
     "topicCode": "EXPIRED_FOOD",
     "level": "BEGINNER",
-    "title": "Food Near Its Expiry Date",
+    "title": "Food Near Expiry Date",
     "question": "You are deciding what to do with food that is approaching its expiry date. Which strategy is likely to prevent the most food waste?",
     "explanation": "Meal planning and prioritising foods with shorter remaining shelf life are among the most effective household strategies to reduce food waste.",
     "source": "van Geffen, L., van Herpen, E., Sijtsema, S., & van Trijp, H. (2020). Food waste as the consequence of competing motivations, lack of opportunities, and insufficient abilities. Resources, Conservation & Recycling: X, 5, 100026. https://doi.org/10.1016/j.rcrx.2019.100026",
@@ -3254,7 +3254,7 @@
     "topicCode": "OVERCONSUMPTION",
     "level": "INTERMEDIATE",
     "title": "Wasted Fresh Food",
-    "question": "A household frequently throws away bread, fruit, and vegetables. Which underlying behavior is most likely contributing to the problem?",
+    "question": "A household frequently throws away bread, fruit, and vegetables. Which underlying behaviour is most likely contributing to the problem?",
     "explanation": "Fresh produce and bakery products are among the foods most commonly wasted because they have relatively short shelf lives and are often over-purchased.",
     "source": "European Commission. (2026). Toolkit to reduce consumer food waste. Knowledge Centre for Bioeconomy. https://knowledge4policy.ec.europa.eu/bioeconomy/reduce-food-waste_en",
     "health": false,
@@ -3325,7 +3325,7 @@
     "level": "BEGINNER",
     "title": "Sustainable Protein Intake",
     "question": "You want to increase your protein intake while reducing the environmental impact of your diet. Which weekly change is most aligned with current evidence?",
-    "explanation": "Legumes, nuts and whole grains provide protein while generally having lower environmental impacts than many animal-derived protein sources. Diversifying protein sources is beneficial for both health and sustainability.",
+    "explanation": "Legumes, nuts, and wholegrains provide protein while generally having lower environmental impacts than many animal-derived protein sources. Diversifying protein sources is beneficial for both health and sustainability.",
     "source": "Harvard T.H. Chan School of Public Health. (n.d.). Protein. https://nutritionsource.hsph.harvard.edu/what-should-you-eat/protein/",
     "health": true,
     "foodChoice": true,
@@ -3338,7 +3338,7 @@
       },
       {
         "label": "B",
-        "text": "Include more legumes, nuts and whole grains as protein sources",
+        "text": "Include more legumes, nuts, and wholegrains as protein sources",
         "isCorrect": true
       },
       {
@@ -3478,7 +3478,7 @@
       },
       {
         "label": "B",
-        "text": "Maximizing protein intake regardless of source",
+        "text": "Maximising protein intake regardless of source",
         "isCorrect": false
       },
       {
@@ -3553,7 +3553,7 @@
       },
       {
         "label": "C",
-        "text": "The lentil-based meal provides a more favorable fat profile and is generally associated with lower environmental impacts",
+        "text": "The lentil-based meal provides a more favourable fat profile and is generally associated with lower environmental impacts",
         "isCorrect": true
       },
       {
@@ -3569,7 +3569,7 @@
     "topicCode": "FAT",
     "level": "INTERMEDIATE",
     "title": "\"Low Fat\" Labels",
-    "question": "A package says \"Low Fat.\" What is the best interpretation?",
+    "question": "A package says \"Low Fat\". What is the best interpretation?",
     "explanation": "Some low-fat products compensate by adding sugars or other ingredients. Evaluating the whole nutritional profile is more useful than focusing on fat alone.",
     "source": "World Health Organization. (2023). Total fat intake for the prevention of unhealthy weight gain in adults and children: WHO guideline. https://www.who.int/publications/i/item/9789240073654",
     "health": true,
@@ -3623,7 +3623,7 @@
       },
       {
         "label": "C",
-        "text": "Grilled salmon with vegetables and whole grains",
+        "text": "Grilled salmon with vegetables and wholegrains",
         "isCorrect": true
       },
       {
@@ -3639,8 +3639,8 @@
     "topicCode": "FAT",
     "level": "ADVANCED",
     "title": "Trans Fats",
-    "question": "You want to reduce the risk associated with trans-fat intake. Which food is most likely to deserve extra attention?",
-    "explanation": "Industrially produced trans fats are commonly found in fried foods, baked goods and some packaged snacks. WHO recommends keeping trans-fat intake as low as possible because it increases cardiovascular risk and provides no known health benefit.",
+    "question": "You want to reduce the risk associated with trans fat intake. Which food is most likely to deserve extra attention?",
+    "explanation": "Industrially produced trans fats are commonly found in fried foods, baked goods and some packaged snacks. WHO recommends keeping trans fat intake as low as possible because it increases cardiovascular risk and provides no known health benefit.",
     "source": "World Health Organization. (n.d.). Trans fat. https://www.who.int/news-room/fact-sheets/detail/trans-fat",
     "health": true,
     "foodChoice": false,
@@ -3698,7 +3698,7 @@
       },
       {
         "label": "D",
-        "text": "Choose a different type of yogurt",
+        "text": "Choose a different type of yoghurt",
         "isCorrect": false
       }
     ],
@@ -3744,7 +3744,7 @@
     "topicCode": "SUGAR",
     "level": "INTERMEDIATE",
     "title": "\"No Added Sugars\" Claims",
-    "question": "You are comparing two products:\nProduct A: “No added sugars”\nProduct B: Regular version\nWhat can you conclude from the claim on Product A?",
+    "question": "You are comparing two products:\nProduct A: \"No added sugars\"\nProduct B: Regular version\nWhat can you conclude from the claim on Product A?",
     "explanation": "Products labelled \"no added sugars\" may still contain naturally occurring sugars. EU legislation requires products to state \"contains naturally occurring sugars\" when relevant.",
     "source": "European Commission (2026). Sugars and sweeteners. https://knowledge4policy.ec.europa.eu/health-promotion-knowledge-gateway/sugars-sweeteners_en",
     "health": true,
@@ -3793,12 +3793,12 @@
       },
       {
         "label": "B",
-        "text": "Plain yogurt with fruit and nuts",
+        "text": "Plain yoghurt with fruit and nuts",
         "isCorrect": true
       },
       {
         "label": "C",
-        "text": "Sweetened yogurt drink",
+        "text": "Sweetened yoghurt drink",
         "isCorrect": false
       },
       {
@@ -3828,7 +3828,7 @@
       },
       {
         "label": "B",
-        "text": "All carbohydrates should be minimized",
+        "text": "All carbohydrates should be minimised",
         "isCorrect": false
       },
       {
@@ -3919,7 +3919,7 @@
     "topicCode": "SALT",
     "level": "ADVANCED",
     "title": "\"Low Sodium\" Labels",
-    "question": "A product is labelled \"low sodium.\" What is the best interpretation?",
+    "question": "A product is labelled \"low sodium\". What is the best interpretation?",
     "explanation": "Reducing sodium is beneficial, but a healthy choice should also consider other factors such as fat, sugar, fibre, and overall food quality.",
     "source": "World Health Organization. (2025). Use of lower-sodium salt substitutes: WHO guideline. https://www.who.int/publications/i/item/9789240105591",
     "health": true,
@@ -3953,9 +3953,9 @@
     "code": "Q6.4.4",
     "topicCode": "SALT",
     "level": "INTERMEDIATE",
-    "title": "Flavor Without Salt",
-    "question": "You want to add flavor to your meals while reducing salt intake. Which strategy is most consistent with WHO advice?",
-    "explanation": "WHO recommends using herbs and spices to flavor foods instead of relying heavily on salt.",
+    "title": "Flavour Without Salt",
+    "question": "You want to add flavour to your meals while reducing salt intake. Which strategy is most consistent with WHO advice?",
+    "explanation": "WHO recommends using herbs and spices to flavour foods instead of relying heavily on salt.",
     "source": "World Health Organization. (2026). Sodium reduction. https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
     "health": true,
     "foodChoice": false,
@@ -3968,7 +3968,7 @@
       },
       {
         "label": "B",
-        "text": "Use herbs, spices, garlic, and other flavorings instead of extra salt",
+        "text": "Use herbs, spices, garlic, and other flavourings instead of extra salt",
         "isCorrect": true
       },
       {
@@ -4060,7 +4060,7 @@
     "level": "BEGINNER",
     "title": "Fibre in Pasta",
     "question": "You are choosing between two pasta products. Which option is most likely to contain more fibre?",
-    "explanation": "Whole grain products retain more of the grain's natural fibre than refined grain products. Whole wheat pasta is generally a better source of dietary fibre than refined white pasta.",
+    "explanation": "Wholegrain products retain more of the grain's natural fibre than refined grain products. Wholewheat pasta is generally a better source of dietary fibre than refined white pasta.",
     "source": "European Food Information Council (EUFIC). (2023). Q&A Whole grain. https://www.eufic.org/en/whats-in-food/article/qa-whole-grain",
     "health": true,
     "foodChoice": false,
@@ -4073,7 +4073,7 @@
       },
       {
         "label": "B",
-        "text": "Whole wheat pasta",
+        "text": "Wholewheat pasta",
         "isCorrect": true
       },
       {
@@ -4093,9 +4093,9 @@
     "code": "Q6.5.3",
     "topicCode": "FIBER",
     "level": "ADVANCED",
-    "title": "Whole Grain Labels",
-    "question": "A package claims to contain whole grains. Which information on the label would provide the strongest indication that the claim is true?",
-    "explanation": "One practical way to identify whole-grain foods is to check whether terms such as \"whole wheat,\" \"whole oats,\" or \"whole grain\" appear near the beginning of the ingredients list.",
+    "title": "Wholegrain Labels",
+    "question": "A package claims to contain wholegrain food. Which information on the label would provide the strongest indication that the claim is true?",
+    "explanation": "One practical way to identify wholegrain foods is to check whether terms such as \"wholewheat\", \"whole oats\", or \"wholegrain\" appear near the beginning of the ingredients list.",
     "source": "European Food Information Council (EUFIC). (2023). Q&A Whole grain. https://www.eufic.org/en/whats-in-food/article/qa-whole-grain",
     "health": true,
     "foodChoice": false,
@@ -4113,12 +4113,12 @@
       },
       {
         "label": "C",
-        "text": "Whole grain or whole wheat is listed among the first ingredients",
+        "text": "Wholegrain or wholewheat is listed among the first ingredients",
         "isCorrect": true
       },
       {
         "label": "D",
-        "text": "The product is advertised as high in fiber",
+        "text": "The product is advertised as high in fibre",
         "isCorrect": false
       }
     ],
@@ -4153,7 +4153,7 @@
       },
       {
         "label": "D",
-        "text": "Replace whole grains with refined grains",
+        "text": "Replace wholegrains with refined grains",
         "isCorrect": false
       }
     ],
@@ -4165,7 +4165,7 @@
     "level": "ADVANCED",
     "title": "Types of Dietary Fibre",
     "question": "Which food combination is most likely to provide a variety of different types of dietary fibre?",
-    "explanation": "Different fibre-rich foods provide different types of soluble and insoluble fibre. Eating a variety of pulses, vegetables, fruits, and whole grains supports digestive health and overall diet quality.",
+    "explanation": "Different fibre-rich foods provide different types of soluble and insoluble fibre. Eating a variety of pulses, vegetables, fruits, and wholegrains supports digestive health and overall diet quality.",
     "source": "European Food Information Council (EUFIC). (2023). Recommended daily intake of fibre and fibre-rich foods to help you achieve it. https://www.eufic.org/en/?ACT=115&path=global/pdf/recommended-daily-intake-of-fibre-and-fibre-rich-foods-to-help-you-achieve-it",
     "health": true,
     "foodChoice": false,
@@ -4183,7 +4183,7 @@
       },
       {
         "label": "C",
-        "text": "Lentils, vegetables, fruit, and whole grains",
+        "text": "Lentils, vegetables, fruit, and wholegrains",
         "isCorrect": true
       },
       {
@@ -4213,7 +4213,7 @@
       },
       {
         "label": "B",
-        "text": "Eat a wide variety of fruits and vegetables of different colors",
+        "text": "Eat a wide variety of fruits and vegetables of different colours",
         "isCorrect": true
       },
       {
@@ -4375,7 +4375,7 @@
     "level": "BEGINNER",
     "title": "Nutrient-Dense Lunches",
     "question": "Two lunches contain a similar number of calories. Which lunch is likely to be more nutrient-dense?",
-    "explanation": "Calories measure energy, but nutrient density reflects the amount of beneficial nutrients provided. A meal based on legumes, vegetables, and whole grains typically provides more fibre, vitamins, minerals, and phytochemicals than many highly processed alternatives with a similar calorie content.",
+    "explanation": "Calories measure energy, but nutrient density reflects the amount of beneficial nutrients provided. A meal based on legumes, vegetables, and wholegrains typically provides more fibre, vitamins, minerals, and phytochemicals than many highly processed alternatives with a similar calorie content.",
     "source": "World Health Organization. (2020). Healthy diet: Keys to eating well. https://www.who.int/news-room/questions-and-answers/item/healthy-diet-keys-to-eating-well",
     "health": true,
     "foodChoice": false,
@@ -4383,12 +4383,12 @@
     "options": [
       {
         "label": "A",
-        "text": "Lentils, vegetables, and whole grains rather than a burger and fries",
+        "text": "Lentils, vegetables, and wholegrains rather than a burger and fries",
         "isCorrect": true
       },
       {
         "label": "B",
-        "text": "A burger and fries rather than lentils, vegetables, and whole grains",
+        "text": "A burger and fries rather than lentils, vegetables, and wholegrains",
         "isCorrect": false
       },
       {
@@ -4493,12 +4493,12 @@
       },
       {
         "label": "B",
-        "text": "Maximizing calorie intake from any food source",
+        "text": "Maximising calorie intake from any food source",
         "isCorrect": false
       },
       {
         "label": "C",
-        "text": "Matching calorie intake to individual needs while prioritizing nutrient-rich foods",
+        "text": "Matching calorie intake to individual needs while prioritising nutrient-rich foods",
         "isCorrect": true
       },
       {
