@@ -1,7 +1,7 @@
 {
   "meta": {
     "locale": "nl",
-    "lastImportedAt": "2026-07-14T13:07:43.441Z"
+    "lastImportedAt": "2026-12-02T08:14:47.523Z"
   },
   "genders": {
     "MALE": "Man",
@@ -19,53 +19,53 @@
   },
   "annualIncomeLevels": {
     "BELOW_10000": "Minder dan {max} per jaar",
-    "FROM_10000_TO_19999": "Van {min} tot {max} per jaar",
-    "FROM_20000_TO_34999": "Van {min} tot {max} per jaar",
-    "FROM_35000_TO_49999": "Van {min} tot {max} per jaar",
-    "FROM_50000_TO_74999": "Van {min} tot {max} per jaar",
-    "FROM_75000_TO_99999": "Van {min} tot {max} per jaar",
+    "FROM_10000_TO_19999": "{min} – {max} per jaar",
+    "FROM_20000_TO_34999": "{min} – {max} per jaar",
+    "FROM_35000_TO_49999": "{min} – {max} per jaar",
+    "FROM_50000_TO_74999": "{min} – {max} per jaar",
+    "FROM_75000_TO_99999": "{min} – {max} per jaar",
     "ABOVE_100000": "{min} of meer per jaar"
   },
   "educationLevels": {
     "NO_FORMAL_EDUCATION": "Geen formele opleiding",
     "PRIMARY": "Basisonderwijs",
     "SECONDARY": "Voortgezet onderwijs",
-    "VOCATIONAL": "Middelbaar beroepsonderwijs (MBO)",
-    "BACHELORS": "Bachelor (HBO/WO)",
+    "VOCATIONAL": "Middelbaar beroepsonderwijs (mbo)",
+    "BACHELORS": "Bachelor (hbo/wo)",
     "MASTERS": "Master",
-    "DOCTORATE": "Doctoraat (PhD)"
+    "DOCTORATE": "Doctoraat"
   },
   "units": {
     "PIECES": "Stuks",
-    "G": "g",
+    "G": "gr",
     "KG": "kg",
     "ML": "ml",
     "L": "l",
-    "CUPS": "Koppen"
+    "CUPS": "Cups"
   },
   "typeOfMeals": {
     "BREAKFAST": "Ontbijt",
     "LUNCH": "Lunch",
     "DINNER": "Avondeten",
-    "SNACK": "Snack / Tussendoortje",
-    "DRINKS": "Drankjes",
+    "SNACK": "Tussendoortje",
+    "DRINKS": "Drinken",
     "OTHER": "Anders"
   },
   "mealCategories": {
     "ANIMAL_PROTEIN": "Dierlijke eiwitten",
-    "SEAFOOD": "Vis en schaaldieren",
+    "SEAFOOD": "Vis en zeevruchten",
     "PLANT_PROTEIN": "Plantaardige eiwitten",
     "STARCH_GRAIN": "Zetmeel en granen",
-    "VEGGIES_FRUIT": "Groenten en fruit",
+    "VEGGIES_FRUIT": "Groente en fruit",
     "DAIRY": "Zuivel",
-    "MIXED_OTHER": "Gemengd of anders"
+    "MIXED_OTHER": "Gemengd of overig"
   },
   "mealCourses": {
     "MAIN_DISH": "Hoofdgerecht",
-    "SIDE_SNACK": "Bijgerecht of snack",
-    "DESSERT": "Nagerecht / Dessert",
-    "BEVERAGE": "Drankje",
-    "SAUCE_OTHER": "Saus of anders"
+    "SIDE_SNACK": "Bijgerecht of tussendoortje",
+    "DESSERT": "Dessert",
+    "BEVERAGE": "Drinken",
+    "SAUCE_OTHER": "Saus of overig"
   },
   "groupRoles": {
     "ADMIN": "Beheerder",
@@ -81,11 +81,11 @@
   },
   "shoppingResponsibilities": {
     "NO_SPECIFIC": "Geen specifiek antwoord",
-    "ME": "Helemaal ik",
-    "MOSTLY_ME": "Meestal ik",
-    "SHARED_EQUALLY": "Gelijkmatig verdeeld",
-    "MOSTLY_SOMEONE_ELSE": "Meestal iemand anders",
-    "SOMEONE_ELSE": "Helemaal iemand anders"
+    "ME": "Alleen ik",
+    "MOSTLY_ME": "Voornamelijk ik",
+    "SHARED_EQUALLY": "Gelijk verdeeld",
+    "MOSTLY_SOMEONE_ELSE": "Voornamelijk iemand anders",
+    "SOMEONE_ELSE": "Alleen iemand anders"
   },
   "weeklyMeatRanges": {
     "ZERO_TO_FOUR": "0–4",
@@ -95,15 +95,15 @@
   },
   "weeklyBeefFrequencies": {
     "NEVER": "Nooit",
-    "LESS_THAN_ONCE_PER_WEEK": "Minder dan één keer per week",
+    "LESS_THAN_ONCE_PER_WEEK": "Minder dan 1x per week",
     "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 keer per week",
-    "THREE_PLUS_TIMES_PER_WEEK": "3+ keer per week"
+    "THREE_PLUS_TIMES_PER_WEEK": "Meer dan 3x per week"
   },
   "weeklyFoodWasteRanges": {
     "ZERO": "0",
     "ONE_TO_TWO": "1–2",
     "THREE_TO_FOUR": "3–4",
-    "FIVE_PLUS": "5+"
+    "FIVE_PLUS": "Meer dan 5"
   },
   "weeklyUpfRanges": {
     "ZERO_TO_THREE": "0–3",
@@ -119,24 +119,24 @@
   },
   "userSegments": {
     "BEGINNER": "Beginner",
-    "INTERMEDIATE": "Gevorderd",
-    "ADVANCED": "Expert"
+    "INTERMEDIATE": "Gemiddeld",
+    "ADVANCED": "Gevorderd"
   },
   "motivations": {
     "SUSTAINABLE_HABITS": "Duurzamere gewoonten ontwikkelen",
-    "PLANETARY_IMPACT": "Een positieve impact op de planeet hebben",
-    "SUSTAINABILITY_KNOWLEDGE": "Kennis over duurzaamheid opdoen"
+    "PLANETARY_IMPACT": "Een positieve impact hebben op de planeet",
+    "SUSTAINABILITY_KNOWLEDGE": "Meer te weten komen over duurzaamheid"
   },
   "progressIndicatorKinds": {
-    "FOOD_CHOICES": "Voedselkeuzes",
+    "FOOD_CHOICES": "Voedingskeuzes",
     "FOOD_WASTE": "Voedselverspilling",
     "HEALTH": "Gezondheid",
     "CO2_REDUCTION": "CO₂-reductie",
     "ENERGY_REDUCTION": "Energiebesparing",
     "WATER_SAVINGS": "Waterbesparing",
-    "LAND_USE_REDUCTION": "Vermindering van landgebruik",
-    "PROTEIN": "Eiwit",
-    "FAT": "Vet",
+    "LAND_USE_REDUCTION": "Minder landgebruik",
+    "PROTEIN": "Eiwitten",
+    "FAT": "Vetten",
     "SUGAR": "Suiker",
     "SALT": "Zout",
     "FIBER": "Vezels",
@@ -144,7 +144,7 @@
     "CALORIES": "Calorieën"
   },
   "progressPrecisions": {
-    "SOFT": "Zacht",
+    "SOFT": "Bij benadering",
     "PRECISE": "Precies"
   },
   "walletCurrencies": {
@@ -153,19 +153,19 @@
   },
   "contentLevels": {
     "BEGINNER": "Beginner",
-    "INTERMEDIATE": "Gevorderd",
-    "ADVANCED": "Expert"
+    "INTERMEDIATE": "Gemiddeld",
+    "ADVANCED": "Gevorderd"
   },
   "questContentTypes": {
     "MISSION": "Missie",
     "CHALLENGE": "Uitdaging",
-    "FOOD_FACT": "Voedselfeit",
+    "FOOD_FACT": "Voedselweetje",
     "QUIZ": "Quiz",
     "MICRO_LEARNING": "Microlearning"
   },
   "contentTags": {
     "HEALTH": "Gezondheid",
-    "FOOD_CHOICE": "Voedselkeuze",
+    "FOOD_CHOICE": "Voedingskeuze",
     "FOOD_WASTE": "Voedselverspilling"
   }
 }

@@ -57,11 +57,11 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
       field: 'weeklyMeatConsumption',
       text: 'How many meals containing meat do you typically eat each week?',
       options: [
-        { value: WeeklyMeatRange.ZERO_TO_FOUR, label: '0-4 meals per week' },
-        { value: WeeklyMeatRange.FIVE_TO_NINE, label: '5-9 meals per week' },
+        { value: WeeklyMeatRange.ZERO_TO_FOUR, label: '0–4 meals per week' },
+        { value: WeeklyMeatRange.FIVE_TO_NINE, label: '5–9 meals per week' },
         {
           value: WeeklyMeatRange.TEN_TO_FOURTEEN,
-          label: '10-14 meals per week',
+          label: '10–14 meals per week',
         },
         { value: WeeklyMeatRange.FIFTEEN_PLUS, label: '15+ meals per week' },
       ],
@@ -77,7 +77,7 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
         },
         {
           value: WeeklyBeefFrequency.ONE_TO_TWO_TIMES_PER_WEEK,
-          label: '1-2 times per week',
+          label: '1–2 times per week',
         },
         {
           value: WeeklyBeefFrequency.THREE_PLUS_TIMES_PER_WEEK,
@@ -105,7 +105,7 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
     // Product choices considering environmental impact
     {
       field: 'checksCountryOfOrigin',
-      text: 'How often do you check the country of origin of food products?',
+      text: 'How often do you check the country of origin on food products?',
       options: habitOptions([
         'Never',
         'Rarely',
@@ -165,15 +165,15 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
       options: [
         {
           value: WeeklyReusableRange.ZERO_TO_TWO,
-          label: '0-2 actions per week',
+          label: '0–2 actions per week',
         },
         {
           value: WeeklyReusableRange.THREE_TO_SIX,
-          label: '3-6 actions per week',
+          label: '3–6 actions per week',
         },
         {
           value: WeeklyReusableRange.SEVEN_TO_NINE,
-          label: '7-9 actions per week',
+          label: '7–9 actions per week',
         },
         {
           value: WeeklyReusableRange.TEN_PLUS,
@@ -194,11 +194,11 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
         { value: WeeklyFoodWasteRange.ZERO, label: 'Never' },
         {
           value: WeeklyFoodWasteRange.ONE_TO_TWO,
-          label: '1-2 times per week',
+          label: '1–2 times per week',
         },
         {
           value: WeeklyFoodWasteRange.THREE_TO_FOUR,
-          label: '3-4 times per week',
+          label: '3–4 times per week',
         },
         {
           value: WeeklyFoodWasteRange.FIVE_PLUS,
@@ -235,12 +235,12 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
       options: [
         {
           value: WeeklyUpfRange.ZERO_TO_THREE,
-          label: '0-3 times per week',
+          label: '0–3 times per week',
         },
-        { value: WeeklyUpfRange.FOUR_TO_NINE, label: '4-9 times per week' },
+        { value: WeeklyUpfRange.FOUR_TO_NINE, label: '4–9 times per week' },
         {
           value: WeeklyUpfRange.TEN_TO_FOURTEEN,
-          label: '10-14 times per week',
+          label: '10–14 times per week',
         },
         { value: WeeklyUpfRange.FIFTEEN_PLUS, label: '15+ times per week' },
       ],
@@ -260,11 +260,11 @@ export const ONBOARDING_SURVEY_QUESTIONS: readonly OnboardingSurveyQuestion[] =
         },
         {
           value: DailyFruitVegServings.ONE_TO_TWO,
-          label: '1-2 servings per day',
+          label: '1–2 servings per day',
         },
         {
           value: DailyFruitVegServings.THREE_TO_FOUR,
-          label: '3-4 servings per day',
+          label: '3–4 servings per day',
         },
         {
           value: DailyFruitVegServings.FIVE_PLUS,

@@ -1,60 +1,60 @@
 {
   "meta": {
     "locale": "no",
-    "lastImportedAt": "2026-07-14T13:07:43.441Z"
+    "lastImportedAt": "2026-12-02T08:14:47.522Z"
   },
   "genders": {
     "MALE": "Mann",
     "FEMALE": "Kvinne",
     "OTHER": "Annet",
     "UNSPECIFIED": "Uspesifisert",
-    "PREFER_NOT_TO_SAY": "Ønsker ikke å oppgi"
+    "PREFER_NOT_TO_SAY": "Ønsker ikke å svare"
   },
   "activityLevels": {
     "SEDENTARY": "Stillesittende",
     "LIGHT": "Litt aktiv",
-    "MODERATE": "Moderat aktiv",
+    "MODERATE": "Noenlunde aktiv",
     "ACTIVE": "Aktiv",
-    "VERY_ACTIVE": "Svært aktiv"
+    "VERY_ACTIVE": "Veldig aktiv"
   },
   "annualIncomeLevels": {
-    "BELOW_10000": "Under {max} per år",
-    "FROM_10000_TO_19999": "Fra {min} til {max} per år",
-    "FROM_20000_TO_34999": "Fra {min} til {max} per år",
-    "FROM_35000_TO_49999": "Fra {min} til {max} per år",
-    "FROM_50000_TO_74999": "Fra {min} til {max} per år",
-    "FROM_75000_TO_99999": "Fra {min} til {max} per år",
-    "ABOVE_100000": "{min} eller mer per år"
+    "BELOW_10000": "Under {max} i året",
+    "FROM_10000_TO_19999": "{min}–{max} i året",
+    "FROM_20000_TO_34999": "{min}–{max} i året",
+    "FROM_35000_TO_49999": "{min}–{max} i året",
+    "FROM_50000_TO_74999": "{min}–{max} i året",
+    "FROM_75000_TO_99999": "{min}–{max} i året",
+    "ABOVE_100000": "{min} eller mer i året"
   },
   "educationLevels": {
-    "NO_FORMAL_EDUCATION": "Ingen formell utdanning",
+    "NO_FORMAL_EDUCATION": "Ingen formell utdannelse",
     "PRIMARY": "Grunnskole",
     "SECONDARY": "Videregående skole",
-    "VOCATIONAL": "Yrkesfaglig utdanning",
+    "VOCATIONAL": "Yrkesskole",
     "BACHELORS": "Bachelorgrad",
     "MASTERS": "Mastergrad",
     "DOCTORATE": "Doktorgrad"
   },
   "units": {
-    "PIECES": "Stykker",
+    "PIECES": "Biter",
     "G": "g",
     "KG": "kg",
     "ML": "ml",
     "L": "l",
-    "CUPS": "Kopper"
+    "CUPS": "Cups"
   },
   "typeOfMeals": {
     "BREAKFAST": "Frokost",
     "LUNCH": "Lunsj",
     "DINNER": "Middag",
-    "SNACK": "Mellommåltid / Snack",
+    "SNACK": "Matbit",
     "DRINKS": "Drikke",
     "OTHER": "Annet"
   },
   "mealCategories": {
     "ANIMAL_PROTEIN": "Animalsk protein",
     "SEAFOOD": "Sjømat",
-    "PLANT_PROTEIN": "Plante-protein",
+    "PLANT_PROTEIN": "Planteprotein",
     "STARCH_GRAIN": "Stivelse og korn",
     "VEGGIES_FRUIT": "Grønnsaker og frukt",
     "DAIRY": "Meieriprodukter",
@@ -62,30 +62,30 @@
   },
   "mealCourses": {
     "MAIN_DISH": "Hovedrett",
-    "SIDE_SNACK": "Tilbehør eller snack",
+    "SIDE_SNACK": "Tilbehør eller matbiter",
     "DESSERT": "Dessert",
-    "BEVERAGE": "Drikkevare",
+    "BEVERAGE": "Drikke",
     "SAUCE_OTHER": "Saus eller annet"
   },
   "groupRoles": {
-    "ADMIN": "Administrator",
+    "ADMIN": "Admin",
     "MEMBER": "Medlem"
   },
   "dietaryPreferences": {
     "VEGAN": "Vegansk",
     "VEGETARIAN": "Vegetarisk",
     "PESCATARIAN": "Pescetarisk",
-    "GLUTEN_FREE": "Glutenfri",
-    "DAIRY_FREE": "Laktosefri / Melkefri",
-    "NUT_FREE": "Nøttefri"
+    "GLUTEN_FREE": "Glutenfritt",
+    "DAIRY_FREE": "Uten meieriprodukter",
+    "NUT_FREE": "Uten nøtter"
   },
   "shoppingResponsibilities": {
     "NO_SPECIFIC": "Ikke noe spesifikt svar",
-    "ME": "Helt meg",
-    "MOSTLY_ME": "Stort sett meg",
+    "ME": "Meg alene",
+    "MOSTLY_ME": "For det meste meg",
     "SHARED_EQUALLY": "Delt likt",
-    "MOSTLY_SOMEONE_ELSE": "Stort sett noen andre",
-    "SOMEONE_ELSE": "Helt noen andre"
+    "MOSTLY_SOMEONE_ELSE": "For det meste noen andre",
+    "SOMEONE_ELSE": "Noen andre alene"
   },
   "weeklyMeatRanges": {
     "ZERO_TO_FOUR": "0–4",
@@ -95,9 +95,9 @@
   },
   "weeklyBeefFrequencies": {
     "NEVER": "Aldri",
-    "LESS_THAN_ONCE_PER_WEEK": "Mindre enn én gang per uke",
-    "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 ganger per uke",
-    "THREE_PLUS_TIMES_PER_WEEK": "3+ ganger per uke"
+    "LESS_THAN_ONCE_PER_WEEK": "Mindre enn én gang i uken",
+    "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 ganger i uken",
+    "THREE_PLUS_TIMES_PER_WEEK": "3+ ganger i uken"
   },
   "weeklyFoodWasteRanges": {
     "ZERO": "0",
@@ -119,12 +119,12 @@
   },
   "userSegments": {
     "BEGINNER": "Nybegynner",
-    "INTERMEDIATE": "Middels",
-    "ADVANCED": "Avansert"
+    "INTERMEDIATE": "Viderekommen",
+    "ADVANCED": "Erfaren"
   },
   "motivations": {
     "SUSTAINABLE_HABITS": "Få mer bærekraftige vaner",
-    "PLANETARY_IMPACT": "Påvirke planeten på en positiv måte",
+    "PLANETARY_IMPACT": "Bidra positivt til planeten",
     "SUSTAINABILITY_KNOWLEDGE": "Få kunnskap om bærekraft"
   },
   "progressIndicatorKinds": {
@@ -133,8 +133,8 @@
     "HEALTH": "Helse",
     "CO2_REDUCTION": "CO₂-reduksjon",
     "ENERGY_REDUCTION": "Energireduksjon",
-    "WATER_SAVINGS": "Vannbesparelse",
-    "LAND_USE_REDUCTION": "Reduksjon i arealbruk",
+    "WATER_SAVINGS": "Vannsparing",
+    "LAND_USE_REDUCTION": "Reduksjon av arealbruk",
     "PROTEIN": "Protein",
     "FAT": "Fett",
     "SUGAR": "Sukker",
@@ -144,8 +144,8 @@
     "CALORIES": "Kalorier"
   },
   "progressPrecisions": {
-    "SOFT": "Myk",
-    "PRECISE": "Presis"
+    "SOFT": "Omtrentlig",
+    "PRECISE": "Nøyaktig"
   },
   "walletCurrencies": {
     "XP": "XP",
@@ -153,15 +153,15 @@
   },
   "contentLevels": {
     "BEGINNER": "Nybegynner",
-    "INTERMEDIATE": "Middels",
-    "ADVANCED": "Avansert"
+    "INTERMEDIATE": "Viderekommen",
+    "ADVANCED": "Erfaren"
   },
   "questContentTypes": {
     "MISSION": "Oppdrag",
     "CHALLENGE": "Utfordring",
     "FOOD_FACT": "Matfakta",
     "QUIZ": "Quiz",
-    "MICRO_LEARNING": "Mikroæring"
+    "MICRO_LEARNING": "Mikrolæring"
   },
   "contentTags": {
     "HEALTH": "Helse",

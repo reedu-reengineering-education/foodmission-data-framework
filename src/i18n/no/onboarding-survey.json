@@ -1,10 +1,11 @@
 {
   "meta": {
-    "locale": "no"
+    "locale": "no",
+    "lastImportedAt": "2026-12-02T08:14:47.528Z"
   },
   "questions": {
     "weeklyMeatConsumption": {
-      "text": "Hvor mange måltider med kjøtt spiser du vanligvis i løpet av en uke?",
+      "text": "Hvor mange måltider med kjøtt spiser du vanligvis i uken?",
       "options": {
         "ZERO_TO_FOUR": "0–4 måltider per uke",
         "FIVE_TO_NINE": "5–9 måltider per uke",
@@ -16,23 +17,23 @@
       "text": "Hvor ofte spiser du storfekjøtt?",
       "options": {
         "NEVER": "Aldri",
-        "LESS_THAN_ONCE_PER_WEEK": "Mindre enn én gang per uke",
-        "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 ganger per uke",
-        "THREE_PLUS_TIMES_PER_WEEK": "3+ ganger per uke"
+        "LESS_THAN_ONCE_PER_WEEK": "Mindre enn én gang i uken",
+        "ONE_TO_TWO_TIMES_PER_WEEK": "1–2 ganger i uken",
+        "THREE_PLUS_TIMES_PER_WEEK": "3+ ganger i uken"
       }
     },
     "weeklyLegumeConsumption": {
       "text": "Hvor ofte spiser du belgfrukter (bønner, linser, kikerter, erter)?",
       "options": {
         "NEVER": "Aldri",
-        "LESS_THAN_ONCE_PER_WEEK": "Mindre enn én gang per uke",
-        "ONCE_PER_WEEK": "Én gang per uke",
-        "SEVERAL_TIMES_PER_WEEK": "Flere ganger per uke",
+        "LESS_THAN_ONCE_PER_WEEK": "Mindre enn én gang i uken",
+        "ONCE_PER_WEEK": "Én gang i uken",
+        "SEVERAL_TIMES_PER_WEEK": "Flere ganger i uken",
         "DAILY": "Daglig"
       }
     },
     "checksCountryOfOrigin": {
-      "text": "Hvor ofte sjekker du opprinnelseslandet til matvarer?",
+      "text": "Hvor ofte sjekker du hvilket land en matvare kommer fra?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -46,13 +47,13 @@
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Av og til",
-        "SOMETIMES": "Omtrent halvparten av gangene",
+        "SOMETIMES": "Omtrent 50/50",
         "OFTEN": "Ofte",
         "ALWAYS": "Nesten alltid"
       }
     },
     "considersSustainabilityInfo": {
-      "text": "Hvor ofte tar du hensyn til miljø- eller bærekraftsinformasjon før du kjøper mat?",
+      "text": "Hvor ofte tar du hensyn til informasjon om miljø eller bærekraft før du kjøper mat?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -62,7 +63,7 @@
       }
     },
     "readsIngredientLists": {
-      "text": "Hvor ofte leser du ingredienslisten før du kjøper ferdigpakket mat?",
+      "text": "Hvor ofte leser du ingredienslisten før du kjøper fabrikkpakket mat?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -72,17 +73,17 @@
       }
     },
     "sustainabilityLabelFamiliarity": {
-      "text": "Hvor kjent er du med merkeordninger og påstander knyttet til bærekraft?",
+      "text": "Hvor godt kjent er du med bærekraftsmerker og påstander?",
       "options": {
         "NOT_FAMILIAR": "Ikke kjent",
         "SLIGHTLY_FAMILIAR": "Litt kjent",
-        "MODERATELY_FAMILIAR": "Middels kjent",
+        "MODERATELY_FAMILIAR": "Ganske kjent",
         "FAMILIAR": "Kjent",
         "VERY_FAMILIAR": "Svært kjent"
       }
     },
     "productionMethodsInfluence": {
-      "text": "Hvor ofte påvirker produksjonsmetoder kjøpsbeslutningene dine?",
+      "text": "Hvor ofte tar du hensyn til produksjonsmetoder når du handler mat?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -92,7 +93,7 @@
       }
     },
     "weeklyReusableOrRefill": {
-      "text": "Hvor ofte bruker du gjenbrukbare beholdere eller kjøper påfyllingsprodukter?",
+      "text": "Hvor ofte kjøper du refillprodukter eller bruker du gjenbruksbeholdere?",
       "options": {
         "ZERO_TO_TWO": "0–2 ganger per uke",
         "THREE_TO_SIX": "3–6 ganger per uke",
@@ -101,7 +102,7 @@
       }
     },
     "checksPackagingDisposal": {
-      "text": "Hvor ofte sjekker du emballasjen for anvisninger om resirkulering, gjenbruk eller avfallssortering?",
+      "text": "Hvor ofte sjekker du anvisninger for resirkulering/gjenbruk/kasting på emballasjen?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -111,16 +112,16 @@
       }
     },
     "weeklyFoodWaste": {
-      "text": "Hvor ofte kaster du mat som fortsatt kunne vært spist?",
+      "text": "Hvor ofte kaster du spiselig mat?",
       "options": {
         "ZERO": "Aldri",
-        "ONE_TO_TWO": "1–2 ganger per uke",
+        "ONE_TO_TWO": "1–2 ganger i uken",
         "THREE_TO_FOUR": "3–4 ganger per uke",
         "FIVE_PLUS": "5+ ganger per uke"
       }
     },
     "plansMealsBeforeShopping": {
-      "text": "Hvor ofte planlegger du måltidene før du handler?",
+      "text": "Hvor ofte planlegger du måltider før du handler?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -130,7 +131,7 @@
       }
     },
     "usesLeftovers": {
-      "text": "Hvor ofte bruker du bevisst rester til et nytt måltid?",
+      "text": "Hvor ofte bruker du bevisst matrester i nye måltider?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -140,7 +141,7 @@
       }
     },
     "weeklyUpfConsumption": {
-      "text": "Hvor ofte spiser eller drikker du ultrabearbeidede produkter, for eksempel pakket snacks, sukkerholdige drikker, ferdigretter eller bearbeidede kjøttprodukter?",
+      "text": "Hvor ofte spiser du ultraprosessert mat, slik som fabrikkpakkede matbiter, sukkerholdig drikke, ferdigmåltider eller prosesserte kjøttprodukter?",
       "options": {
         "ZERO_TO_THREE": "0–3 ganger per uke",
         "FOUR_TO_NINE": "4–9 ganger per uke",
@@ -149,7 +150,7 @@
       }
     },
     "wholeGrainFrequency": {
-      "text": "Hvor ofte velger du fullkornsprodukter?",
+      "text": "Hvor ofte velger du fullkornprodukter?",
       "options": {
         "NEVER": "Aldri",
         "RARELY": "Sjelden",
@@ -159,9 +160,9 @@
       }
     },
     "dailyFruitVegServings": {
-      "text": "Hvor mange porsjoner frukt og grønnsaker spiser du vanligvis per dag?",
+      "text": "Hvor mange porsjoner av frukt og grønnsaker spiser du vanligvis om dagen?",
       "options": {
-        "LESS_THAN_ONE": "Mindre enn 1 porsjon per dag",
+        "LESS_THAN_ONE": "Under 1 porsjon per dag",
         "ONE_TO_TWO": "1–2 porsjoner per dag",
         "THREE_TO_FOUR": "3–4 porsjoner per dag",
         "FIVE_PLUS": "5+ porsjoner per dag"
