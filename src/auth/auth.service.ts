@@ -333,7 +333,7 @@ export class AuthService {
     params.append('username', dto.username);
     params.append('password', dto.password);
     // request openid/profile/email scopes so Keycloak returns an access_token
-    params.append('scope', 'openid profile email');
+    params.append('scope', 'openid profile email offline_access');
 
     const tokenResp = await firstValueFrom(
       this.httpService.post(this.tokenEndpoint(), params.toString(), {
