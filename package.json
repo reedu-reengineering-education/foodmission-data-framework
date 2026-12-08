@@ -65,6 +65,8 @@
     "db:clean:meal-logs": "ts-node scripts/dev/clean-meal-logs.ts",
     "db:clean:shopping-lists": "ts-node scripts/dev/clean-shopping-lists.ts",
     "db:clean:analytics": "ts-node scripts/dev/clean-analytics.ts",
+    "db:seed:engagement-demo": "ts-node scripts/dev/seed-engagement-demo.ts seed",
+    "db:clean:engagement-demo": "ts-node scripts/dev/seed-engagement-demo.ts clean",
     "db:backup": "./scripts/db-backup.sh",
     "db:backup:full": "./scripts/db-backup.sh full",
     "db:backup:data": "./scripts/db-backup.sh data",
