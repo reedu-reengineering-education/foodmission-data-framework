@@ -18,6 +18,11 @@ import {
 import { InsightRunner } from './shared/insight-runner.service';
 import { UsersRepository } from '../users/repositories/users.repository';
 import { AnalyticsBatchCoordinator } from './analytics-batch-coordinator.service';
+import { EngagementAnalyticsController } from './engagement/engagement-analytics.controller';
+import { EngagementAnalyticsService } from './engagement/engagement-analytics.service';
+import { EngagementAggregator } from './engagement/engagement.aggregator';
+import { EngagementBatchRepository } from './engagement/engagement-batch.repository';
+import { UserWeekFactService } from './engagement/user-week-fact.service';
 
 @Module({
   imports: [ScheduleModule.forRoot()],
@@ -28,6 +33,7 @@ import { AnalyticsBatchCoordinator } from './analytics-batch-coordinator.service
     AdminUsageController,
     AdminLearningController,
     AnalyticsCatalogController,
+    EngagementAnalyticsController,
   ],
   providers: [
     MealLogAnalyticsService,
@@ -40,6 +46,10 @@ import { AnalyticsBatchCoordinator } from './analytics-batch-coordinator.service
     AnalyticsCatalogService,
     UsersRepository,
     AnalyticsBatchCoordinator,
+    EngagementAnalyticsService,
+    EngagementAggregator,
+    EngagementBatchRepository,
+    UserWeekFactService,
   ],
   exports: [MealLogAnalyticsService, ShoppingListAnalyticsService],
 })
