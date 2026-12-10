@@ -321,6 +321,82 @@ describeWithDb('Engagement analytics (integration)', () => {
     expect(at('event.activeRate', '-3')).toBeUndefined();
   });
 
+  // Snapshot week 7; drop-outs are decided up to week 5 (2 weeks before).
+  // XE users 6–11 were last active in week 1, users 0–5 are still active.
+  it('publishes drop-out with the 2-week rule', async () => {
+    const res = await service.getPublicSeries(
+      'dropout.weekly,dropout.rate,dropout.survival,dropout.lifetime,dropout.neverStarted,dropout.returned,dropout.lastWeek',
+      'country',
+    );
+    const xe = (metric: string, x: string, series = '') =>
+      row(res, { metric, x, series, country: 'XE' })?.values;
+
+    expect(xe('dropout.weekly', '2025-01-13')).toEqual({ value: 6, nUsers: 6 });
+    expect(xe('dropout.rate', '2025-01-13')).toEqual({
+      value: 0.5,
+      nUsers: 12,
+    });
+    // Undecided weeks are not published.
+    expect(xe('dropout.rate', '2025-02-17')).toBeUndefined();
+
+    expect(xe('dropout.survival', '0')).toEqual({ value: 1, nUsers: 12 });
+    expect(xe('dropout.survival', '2')).toEqual({ value: 0.5, nUsers: 12 });
+    expect(xe('dropout.survival', '6')).toEqual({ value: 0.5, nUsers: 12 });
+    expect(xe('dropout.survival', '7')).toBeUndefined();
+
+    // Only users 6–11 dropped out, all after week 1.
+    expect(xe('dropout.lifetime', '1')).toEqual({ value: 1, nUsers: 6 });
+    expect(xe('dropout.neverStarted', '2025-01-06')).toEqual({
+      value: 0,
+      nUsers: 12,
+    });
+    // Lapsed (2+ inactive weeks) from week 4 on, and never back.
+    expect(xe('dropout.returned', '2025-01-27')).toBeUndefined();
+    expect(xe('dropout.returned', '2025-02-03')).toEqual({
+      value: 0,
+      nUsers: 6,
+    });
+
+    // Last weeks: no content. Other decided active weeks: 6 quests in 42.
+    expect(xe('dropout.lastWeek', 'content', 'dropped')).toEqual({
+      value: 0,
+      nUsers: 6,
+    });
+    expect(xe('dropout.lastWeek', 'content', 'retained')).toEqual({
+      value: 0.1429,
+      nUsers: 12,
+    });
+  });
+
+  // All XE users registered in week 0; users 0–5 complete a quest in week 2.
+  it('publishes everything by week since registration', async () => {
+    const res = await service.getPublicSeries(
+      'life.activeRate,life.sessions,life.activated,life.cumulativeContent,life.content,life.dropoutRisk,life.foodWasteActions',
+      'country',
+    );
+    const xe = (metric: string, x: string, series = '') =>
+      row(res, { metric, x, series, country: 'XE' })?.values;
+
+    expect(xe('life.activeRate', '0')).toEqual({ value: 1, nUsers: 12 });
+    expect(xe('life.activeRate', '2')).toEqual({ value: 0.5, nUsers: 12 });
+    expect(xe('life.sessions', '0')).toEqual({ value: 1, nUsers: 12 });
+    expect(xe('life.activated', '1')).toEqual({ value: 0, nUsers: 12 });
+    expect(xe('life.activated', '2')).toEqual({ value: 0.5, nUsers: 12 });
+    expect(xe('life.cumulativeContent', '3')).toEqual({
+      value: 0.5,
+      nUsers: 12,
+    });
+    expect(xe('life.content', '2', 'quest')).toEqual({
+      value: 0.5,
+      nUsers: 12,
+    });
+    // Week 1 is the last active week of users 6–11; decided up to week 5.
+    expect(xe('life.dropoutRisk', '1')).toEqual({ value: 0.5, nUsers: 12 });
+    expect(xe('life.dropoutRisk', '2')).toEqual({ value: 0, nUsers: 6 });
+    expect(xe('life.dropoutRisk', '6')).toBeUndefined();
+    expect(xe('life.foodWasteActions', '2')).toEqual({ value: 2, nUsers: 6 });
+  });
+
   it('describes the published batch in the catalog', async () => {
     const catalog = await service.getPublicCatalog();
     expect(catalog.batch?.asOfWeek).toBe('2025-02-24');

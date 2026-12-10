@@ -204,7 +204,7 @@ Update `docs/event-emission-guide.md` and `src/events/event-types.ts` together w
 - [ ] Refactor `datasets/`: one generic batch table (dataset, period, status, audit) plus one fact table; Postgres `GROUPING SETS` instead of JS grouping; unique period and transactional supersede; filter by row date.
 - [ ] Decide on the public `records` microdata and on complementary suppression; align `DATA_ANONYMIZATION_PROCESS.md`.
 - [ ] Fix vegetarian/vegan classification (reuse derive-meal-flags), unit scaling, quick logs.
-- [ ] In-depth behaviour and food-consumption analytics on top of `MEAL_*` / `SWAP_*` / `NUTRITION_*` events.
+- [x] In-depth behaviour analytics: the engagement vs. content snapshot batch (section 10).
 
 ## 7. Open questions
 
@@ -249,3 +249,17 @@ Deviations from the plan:
 - Group-size rule applies when a breakdown is set or the rollup selects a `userGroupColumns` column (`sessions` by `platform`/`appVersion`); the row's population value is used (`usersValue`, e.g. `totalUsers` for `weekly-activity`). Complementary suppression on top (`shared/privacy.ts`). NULL group values (missing event metadata) come back as `null`.
 - Labels: rows carry codes; the catalog returns English labels for every code (dimensions, topics, quests, missions, challenges, quizzes, food facts, badges), ~38 KB.
 - Q1 taken as proposed (both `dimension-focus` and `dimension-levels`).
+
+## 10. Engagement vs. content batch (2026-11)
+
+Admin-only, approval-gated dataset relating engagement and behaviour over time to the content users consumed (`src/analytics/engagement/`). It follows the Phase 4 shape: one batch table plus one long-format fact table.
+
+- **Internal facts:** `user_week_facts`, one row per user and ISO week with any event, built as a temp table inside the generation transaction (dropped at commit, never stored). Built set-based from `user_events` (seed excluded) by `UserWeekFactService`: engagement from client events (`CLIENT_EVENT_SQL`), content from `*_COMPLETED` / `QUIZ_ANSWERED` / `LEARNING_FACT_READ` with dimensions from the catalog, behaviour from client `MEAL_*` / `FOOD_WASTE_*` / `SWAP_*` / `NUTRITION_*` / `PACKAGING_*` / `PROCESSING_*` / `SHOPPING_LIST_CREATED`. Never exposed.
+- **Batch:** `engagement_analytics_batches` + `engagement_analytics_facts` (`metric`, `xAxis`, `x`, `series`, `breakdownKey`, `breakdownValue`, `value`, `nUsers`). Each batch is a full snapshot "as of" the last complete ISO week; publishing supersedes the published one in the same transaction. Metrics are listed in `engagement.metrics.ts`.
+- **Privacy:** k = 5 on `nUsers` for every row, with complementary suppression across breakdown values (and across series / buckets that partition users). One breakdown at a time: country, age group, gender, segment, language, education level, motivation. No region, no cross-breakdowns, no survey data.
+- **Schedule:** the daily coordinator stages a snapshot once a week has closed (skipped if one exists for that week). Generation runs under a pg advisory lock. `POST /analytics/engagement/batches/generate?periodStart&periodEnd` stages one for any range; the facts always come from the whole ledger, so there is nothing to backfill.
+- **Routes (all admin only):** `/analytics/engagement/batches*` (same lifecycle as the other datasets); `GET /analytics/engagement/catalog` and `GET /analytics/engagement/series?metric=a,b&breakdown=` read the latest published batch.
+- **Drop-out (`dropout.*`):** a user has dropped out when their last active week is followed by `DROPOUT_WEEKS` (2) inactive weeks up to the snapshot; users active in the last 2 weeks are undecided and never counted. Metrics: drop-outs per week and rate, survival since signup, drop-out week since signup (buckets), never started (no activity in the first 2 weeks), came back after 2+ inactive weeks, and content / failed missions in the last active week vs. other active weeks. All from the existing ledger; no extra events.
+- **By week since registration (`life.*`):** every signup cohort inside the period together, week 0 = registration week: active share, sessions and active days per active user, drop-out risk (share last active in week N among users not yet dropped), content per user by type, content so far, share who completed anything, quiz correct rate, and the behaviour measures. Week N only includes users registered at least N weeks before the snapshot.
+- **Limits:** associations only (users self-select); quest switches are not recorded, so dropped missions/challenges are not visible; demographics are the current profile values; admin/test accounts are not excluded (Q3).
+- **UI:** `/engagement/{overview,content,content-vs-behaviour,since-registration,dropout}` in `foodmission-data-ui`; the engagement source on `/batches`.

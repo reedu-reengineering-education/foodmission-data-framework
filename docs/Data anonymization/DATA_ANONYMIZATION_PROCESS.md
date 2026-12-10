@@ -238,6 +238,10 @@ dataset, and differs from the meal-log and shopping-list batches in four ways:
   education level or motivation, never two together and never region. Values
   come from the user's current profile. Survey answers are not used.
 
+Drop-out metrics follow the same rules: a user counts as dropped out after 2
+inactive weeks following their last activity, and only weeks at least 2 weeks
+before the snapshot are published, so recent behaviour is never classified.
+
 The same STAGING → APPROVED → PUBLISHED review applies, including for the
 nightly batch, which is staged once a week has closed.
 

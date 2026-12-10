@@ -1,9 +1,12 @@
 import { BadRequestException } from '@nestjs/common';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { EngagementAggregator } from './engagement.aggregator';
 import { EngagementAnalyticsService } from './engagement-analytics.service';
 import {
   DIMENSION_MATCH,
   ENGAGEMENT_BREAKDOWNS,
+  ENGAGEMENT_LABELS,
   ENGAGEMENT_METRICS,
 } from './engagement.metrics';
 import { addWeeks, toIsoDate, weekStartOf } from './user-week-fact.service';
@@ -59,6 +62,27 @@ describe('engagement metric catalog', () => {
 
   it('never splits public data by region', () => {
     expect(ENGAGEMENT_BREAKDOWNS).not.toContain('region');
+  });
+
+  it('computes every drop-out metric in the aggregator', () => {
+    const sql = readFileSync(
+      join(__dirname, 'engagement.aggregator.ts'),
+      'utf8',
+    );
+    for (const metric of ENGAGEMENT_METRICS.filter(
+      (m) => m.family === 'dropout',
+    )) {
+      expect(sql).toContain(`'${metric.id}'`);
+    }
+  });
+
+  it('has labels for every series and x namespace', () => {
+    for (const metric of ENGAGEMENT_METRICS) {
+      for (const namespace of [metric.series, metric.xLabels]) {
+        if (!namespace || ['cohort', 'dimension'].includes(namespace)) continue;
+        expect(ENGAGEMENT_LABELS[namespace]).toBeDefined();
+      }
+    }
   });
 });
 
