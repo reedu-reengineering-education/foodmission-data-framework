@@ -21,6 +21,7 @@ model UserEvent {
   user          User          @relation("UserEvents", fields: [userId], references: [id], onDelete: Cascade)
   group         UserGroup?    @relation("GroupUserEvents", fields: [groupId], references: [id], onDelete: SetNull)
   walletEntries WalletEntry[]
+  notification  Notification? @relation("EventNotification")
 
   @@index([userId, createdAt])
   @@index([groupId, createdAt])

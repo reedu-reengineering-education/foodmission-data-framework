@@ -3,13 +3,14 @@ import { DatabaseModule } from '../database/database.module';
 import { UserEventService } from './services/user-event.service';
 import { USER_EVENT_RECORDER } from './user-event-recorder.types';
 import { RulesModule } from '../rules/rules.module';
+import { NotificationsCoreModule } from '../notifications/notifications-core.module';
 
 /**
  * Shared ledger writer only — safe to import from Auth/Gamification without
  * mounting HTTP controllers (avoids pulling ThrottlerGuard into lean e2e apps).
  */
 @Module({
-  imports: [DatabaseModule, RulesModule],
+  imports: [DatabaseModule, RulesModule, NotificationsCoreModule],
   providers: [
     UserEventService,
     // Token alias, so RulesService can record events without importing this

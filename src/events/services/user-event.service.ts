@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { Prisma, UserEvent } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -23,6 +23,7 @@ import {
   UserEventRecorder,
 } from '../user-event-recorder.types';
 import { describeError } from '../../common/utils/error.utils';
+import { NotificationWriterService } from '../../notifications/services/notification-writer.service';
 
 // Re-exported so existing importers keep working; the canonical home is now the
 // leaf types module, which RulesService can import without closing a cycle.
@@ -40,6 +41,10 @@ export class UserEventService implements UserEventRecorder {
     private readonly prisma: PrismaService,
     private readonly rulesService: RulesService,
     private readonly moduleRef: ModuleRef,
+    // Optional so hand-built recorders in tests need not supply it; the app
+    // always has it through EventsModule.
+    @Optional()
+    private readonly notificationWriter?: NotificationWriterService,
   ) {}
 
   /**
@@ -159,6 +164,9 @@ export class UserEventService implements UserEventRecorder {
       source: event.source,
     });
 
+    // Only on a fresh write, like everything below: a replay already notified.
+    await this.writeNotification(event, tx);
+
     if (this.shouldEvaluateDerivedProgress(event.eventType)) {
       if (tx) {
         await this.runDerivedProgressEvaluation(
@@ -236,6 +244,38 @@ export class UserEventService implements UserEventRecorder {
       }
       this.countReplay(input);
       return { event: existing, replayed: true };
+    }
+  }
+
+  /**
+   * Inside a transaction the notification commits or rolls back with the
+   * event, and an error propagates: the transaction is aborted by then anyway.
+   * Without one the event is already stored, so a failure is logged and
+   * swallowed — throwing would make the caller retry into a replay, which
+   * never notifies.
+   */
+  private async writeNotification(
+    event: UserEvent,
+    tx?: Prisma.TransactionClient,
+  ): Promise<void> {
+    if (!this.notificationWriter) {
+      return;
+    }
+    if (tx) {
+      await this.notificationWriter.createForEvent(event, tx);
+      return;
+    }
+    try {
+      await this.notificationWriter.createForEvent(event);
+    } catch (error) {
+      userEventEvaluationFailuresTotal.inc({
+        stage: 'notifications',
+        event_type: event.eventType,
+      });
+      this.logger.error(
+        `Notification write failed for ${event.eventType} and user ${event.userId}`,
+        error instanceof Error ? error.stack : error,
+      );
     }
   }
 

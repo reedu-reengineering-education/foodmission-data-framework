@@ -35,6 +35,14 @@ flowchart TD
   wallet -->|"creates or links event"| eventSvc
 ```
 
+## Notifications
+
+`UserEventService.record` also writes an in-app notification for a **fresh** event whose type is in `NOTIFIABLE_EVENT_TYPES` ([`src/notifications/notification-types.ts`](../src/notifications/notification-types.ts)): mission/challenge completed or failed, quest completed, badge earned, dimension level-up. One row per event (unique `eventId`), so replays never notify twice. Inside a transaction the notification commits or rolls back with the event; without one a failed write is logged and counted (`user_event_evaluation_failures_total{stage="notifications"}`), not thrown. `data` copies only allowlisted metadata keys (ids and codes); the client translates.
+
+Emitters do nothing extra: recording a notifiable type through `record` is enough. To notify on a new type, add it to the set (and any new metadata keys to the allowlist).
+
+Clients poll `GET /notifications/summary` (`unreadCount`, `latestCreatedAt`), fetch `GET /notifications` when it changes, and mark rows with `POST /notifications/:id/read` or `POST /notifications/read-all` (`upTo`). Read rows are deleted after 90 days, unread after a year.
+
 ## Best practices
 
 1. **Emit as a side effect of a domain write**  
