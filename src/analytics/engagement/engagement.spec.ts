@@ -122,4 +122,11 @@ describe('EngagementAnalyticsService input validation', () => {
       ),
     ).rejects.toThrow('complete ISO week');
   });
+
+  it('refuses a periodEnd in a future week', async () => {
+    const nextWeek = addWeeks(weekStartOf(new Date()), 1);
+    await expect(
+      service.generateBatch(d('2025-01-06T00:00:00Z'), nextWeek),
+    ).rejects.toThrow('future week');
+  });
 });

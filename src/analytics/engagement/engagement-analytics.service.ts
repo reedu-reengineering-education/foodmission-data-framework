@@ -74,6 +74,11 @@ export class EngagementAnalyticsService extends BaseAnalyticsService<EngagementA
         'The period must contain at least one complete ISO week (Monday to Sunday).',
       );
     }
+    // Weeks after the current one have not happened: counting them as
+    // complete would report everyone as inactive and dropped out.
+    if (weekStartOf(periodEnd) > weekStartOf(new Date())) {
+      throw new BadRequestException('periodEnd must not be in a future week.');
+    }
     return this.withLock((tx) => this.stage(tx, periodStart, periodEnd));
   }
 
@@ -154,7 +159,16 @@ export class EngagementAnalyticsService extends BaseAnalyticsService<EngagementA
         `Batch is ${batch.status}, can only publish APPROVED batches`,
       );
     }
-    return this.repository.publishAndSupersede(batchId, adminUserId);
+    const published = await this.repository.publishAndSupersede(
+      batchId,
+      adminUserId,
+    );
+    if (!published) {
+      throw new BadRequestException(
+        'Batch is no longer APPROVED, it may have been published concurrently',
+      );
+    }
+    return published;
   }
 
   // ============================================================

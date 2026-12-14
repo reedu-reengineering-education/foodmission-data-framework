@@ -11,6 +11,11 @@ import { EngagementFactRow } from './engagement.aggregator';
 type Db = Prisma.TransactionClient | PrismaService;
 
 const INSERT_CHUNK = 5000;
+/**
+ * Serialises publishes. Kept apart from the staging lock so a long-running
+ * batch generation does not block publishing.
+ */
+const PUBLISH_LOCK_KEY = 'analytics:engagement:publish';
 
 @Injectable()
 export class EngagementBatchRepository {
@@ -138,12 +143,21 @@ export class EngagementBatchRepository {
   /**
    * Publishes a batch and supersedes every other published one in the same
    * transaction: each batch is a full snapshot, so exactly one is published.
+   * An advisory lock serialises concurrent publishes, and the batch must
+   * still be APPROVED once the lock is held. Returns null when it is not.
    */
   async publishAndSupersede(
     id: string,
     userId: string,
-  ): Promise<EngagementAnalyticsBatch> {
+  ): Promise<EngagementAnalyticsBatch | null> {
     return this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${PUBLISH_LOCK_KEY}, 0))`;
+      const current = await tx.engagementAnalyticsBatch.findUnique({
+        where: { id },
+        select: { status: true },
+      });
+      if (current?.status !== AnalyticsBatchStatus.APPROVED) return null;
+
       await tx.engagementAnalyticsBatch.updateMany({
         where: { id: { not: id }, status: AnalyticsBatchStatus.PUBLISHED },
         data: { status: AnalyticsBatchStatus.SUPERSEDED },
