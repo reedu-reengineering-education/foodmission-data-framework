@@ -7,6 +7,7 @@ import { CompletionRewardAwarder } from '../gamification/completion-reward.types
 import { ProgressStatus } from '../common/progress-status';
 import { BadgeRulesDoc } from './badge-rule-schema';
 import { BadgeRulesService } from './badge-rules.service';
+import { NotificationWriterService } from '../notifications/services/notification-writer.service';
 
 /** Two badges: one counts recipe views, one counts a single shopping list. */
 const RULES = {
@@ -102,21 +103,29 @@ describe('BadgeRulesService', () => {
   let prisma: MockDb;
   let recorder: jest.Mocked<UserEventRecorder>;
   let awarder: jest.Mocked<CompletionRewardAwarder>;
+  let notificationWriter: { notifyForEvent: jest.Mock };
   let service: BadgeRulesService;
+  const earnedEvent = { id: 'evt-badge', userId: 'u1' };
 
   beforeEach(() => {
     prisma = buildDb();
     recorder = {
-      record: jest.fn().mockResolvedValue({ event: {}, replayed: false }),
+      record: jest
+        .fn()
+        .mockResolvedValue({ event: earnedEvent, replayed: false }),
     };
     awarder = {
       awardCompletion: jest.fn().mockResolvedValue({ xp: null, points: null }),
+    };
+    notificationWriter = {
+      notifyForEvent: jest.fn().mockResolvedValue(undefined),
     };
     service = new BadgeRulesService(
       prisma as unknown as PrismaService,
       new AfterCommitQueue(),
       recorder,
       awarder,
+      notificationWriter as unknown as NotificationWriterService,
     );
     jest.spyOn(service, 'load').mockReturnValue(RULES);
   });
@@ -208,6 +217,8 @@ describe('BadgeRulesService', () => {
       expect.objectContaining({
         eventType: EventType.BADGE_EARNED,
         idempotencyKey: 'badge-earned:u1:badge-chef',
+        // Notified below, once the badge is actually the user's.
+        notify: false,
       }),
     );
     expect(awarder.awardCompletion).toHaveBeenCalledWith(
@@ -225,6 +236,11 @@ describe('BadgeRulesService', () => {
     expect(awarder.awardCompletion.mock.invocationCallOrder[0]).toBeLessThan(
       earnedAt,
     );
+    // Notified after it is earned, never before.
+    expect(notificationWriter.notifyForEvent).toHaveBeenCalledWith(earnedEvent);
+    expect(
+      notificationWriter.notifyForEvent.mock.invocationCallOrder[0],
+    ).toBeGreaterThan(earnedAt);
   });
 
   it('scores under a per-user advisory lock', async () => {
@@ -258,6 +274,9 @@ describe('BadgeRulesService', () => {
     );
 
     expect(prisma.userEarnedBadge.upsert).not.toHaveBeenCalled();
+    // The BADGE_EARNED event is already in the ledger, but the user must not
+    // be told about a badge they do not have.
+    expect(notificationWriter.notifyForEvent).not.toHaveBeenCalled();
   });
 
   it('skips a badge the user already earned', async () => {
@@ -289,6 +308,21 @@ describe('BadgeRulesService', () => {
     // Nothing moved, so no progress write — but the earlier grant was lost.
     expect(prisma.badgeProgress.upsert).not.toHaveBeenCalled();
     expect(prisma.userEarnedBadge.upsert).toHaveBeenCalledTimes(1);
+  });
+
+  it('notifies on a retried grant whose BADGE_EARNED event is a replay', async () => {
+    prisma.userEvent.findMany.mockResolvedValue(recipeViews(5));
+    recorder.record.mockResolvedValue({
+      event: earnedEvent as never,
+      replayed: true,
+    });
+
+    await service.evaluateUserEvent(
+      trigger(EventType.LEARNING_RECIPE_EXPLORED),
+    );
+
+    // The failed attempt recorded the event but never notified.
+    expect(notificationWriter.notifyForEvent).toHaveBeenCalledWith(earnedEvent);
   });
 
   it('rescores every badge on login, even though no rule counts it', async () => {

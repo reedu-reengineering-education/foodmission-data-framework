@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { Prisma, UserEvent } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -23,6 +23,7 @@ import {
   UserEventRecorder,
 } from '../user-event-recorder.types';
 import { describeError } from '../../common/utils/error.utils';
+import { NotificationWriterService } from '../../notifications/services/notification-writer.service';
 
 // Re-exported so existing importers keep working; the canonical home is now the
 // leaf types module, which RulesService can import without closing a cycle.
@@ -40,6 +41,10 @@ export class UserEventService implements UserEventRecorder {
     private readonly prisma: PrismaService,
     private readonly rulesService: RulesService,
     private readonly moduleRef: ModuleRef,
+    // Optional so hand-built recorders in tests need not supply it; the app
+    // always has it through EventsModule.
+    @Optional()
+    private readonly notificationWriter?: NotificationWriterService,
   ) {}
 
   /**
@@ -158,6 +163,12 @@ export class UserEventService implements UserEventRecorder {
       event_type: event.eventType,
       source: event.source,
     });
+
+    // Only on a fresh write, like everything below: a replay already notified.
+    // Best-effort and, inside a transaction, deferred until it commits.
+    if (input.notify !== false) {
+      await this.notificationWriter?.notifyForEvent(event, tx);
+    }
 
     if (this.shouldEvaluateDerivedProgress(event.eventType)) {
       if (tx) {

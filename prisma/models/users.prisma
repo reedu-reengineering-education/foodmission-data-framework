@@ -195,6 +195,7 @@ model User {
   earnedBadges       UserEarnedBadge[]
   progressIndicators ProgressIndicator[]     @relation("UserProgressIndicators")
   userEvents         UserEvent[]             @relation("UserEvents")
+  notifications      Notification[]          @relation("UserNotifications")
   walletEntries      WalletEntry[]
   foodyItems         UserFoodyItem[]
   recipeRatings      RecipeRating[]

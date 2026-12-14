@@ -35,9 +35,10 @@ export const userEventsRecordFailuresTotal = getOrCreateCounter({
 });
 
 /**
- * Derived-progress (`rules`) or badge (`badges`) evaluations that threw after
- * the event was written. The event is kept but the user's progress lags until
- * a later event re-evaluates it.
+ * Derived-progress (`rules`), badge (`badges`) or notification
+ * (`notifications`) work that threw after the event was written. The event is
+ * kept; progress lags until a later event re-evaluates it, and a missed
+ * notification is not retried.
  */
 export const userEventEvaluationFailuresTotal = getOrCreateCounter({
   name: 'user_event_evaluation_failures_total',

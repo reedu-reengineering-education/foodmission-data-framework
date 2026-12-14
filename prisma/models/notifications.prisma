@@ -1,0 +1,25 @@
+// ============================================================
+// In-app notifications (polled by the frontend)
+// ============================================================
+// One row per user and thing worth telling them about. Rows derived from the
+// event ledger carry `eventId` (unique, so a replayed event cannot notify
+// twice); `type` is then the event type. `data` is what the frontend renders
+// from — ids and codes, no prose, so the client translates.
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  type      String
+  data      Json      @default("{}")
+  eventId   String?   @unique
+  createdAt DateTime  @default(now())
+  readAt    DateTime?
+
+  user  User       @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
+  event UserEvent? @relation("EventNotification", fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@index([readAt])
+  @@map("notifications")
+}

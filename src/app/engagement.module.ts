@@ -8,6 +8,7 @@ import { SurveysModule } from '../surveys/surveys.module';
 import { GamificationModule } from '../gamification/gamification.module';
 import { LearningModule } from '../learning/learning.module';
 import { QuestsModule } from '../quests/quests.module';
+import { NotificationsModule } from '../notifications/notifications.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { QuestsModule } from '../quests/quests.module';
     FoodyModule,
     LearningModule,
     QuestsModule,
+    NotificationsModule,
   ],
 })
 export class EngagementModule {}

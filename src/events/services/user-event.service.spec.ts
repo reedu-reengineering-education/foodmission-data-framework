@@ -12,6 +12,7 @@ import {
   userEventsReplayedTotal,
 } from '../user-event.metrics';
 import { metricValue as counterValue } from '../../common/metrics/metric-value.testing';
+import { NotificationWriterService } from '../../notifications/services/notification-writer.service';
 
 describe('UserEventService', () => {
   let service: UserEventService;
@@ -23,6 +24,7 @@ describe('UserEventService', () => {
     evaluateUserEvent: jest.Mock;
   };
   let questRecomputer: { onCompletionEvent: jest.Mock };
+  let notificationWriter: { notifyForEvent: jest.Mock };
 
   beforeEach(async () => {
     prisma = {
@@ -36,6 +38,9 @@ describe('UserEventService', () => {
       evaluateUserEvent: jest.fn().mockResolvedValue(undefined),
     };
     questRecomputer = { onCompletionEvent: jest.fn() };
+    notificationWriter = {
+      notifyForEvent: jest.fn().mockResolvedValue(undefined),
+    };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -43,6 +48,7 @@ describe('UserEventService', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: RulesService, useValue: rulesService },
         { provide: QUEST_PROGRESS_RECOMPUTER, useValue: questRecomputer },
+        { provide: NotificationWriterService, useValue: notificationWriter },
       ],
     }).compile();
 
@@ -391,5 +397,68 @@ describe('UserEventService', () => {
       EventType.ONBOARDING_COMPLETED,
       tx,
     );
+  });
+
+  describe('notifications', () => {
+    const completed = {
+      id: 'evt-q',
+      userId: 'u1',
+      eventType: EventType.QUEST_COMPLETED,
+      source: EventSource.QUEST,
+      metadata: { questId: 'q1' },
+    };
+    const input = {
+      userId: 'u1',
+      eventType: EventType.QUEST_COMPLETED,
+      source: EventSource.QUEST,
+      metadata: { questId: 'q1' },
+      idempotencyKey: 'quest-completed:u1:q1',
+    };
+
+    it('hands a fresh event to the notification writer', async () => {
+      prisma.userEvent.findUnique.mockResolvedValue(null);
+      prisma.userEvent.create.mockResolvedValue(completed);
+
+      await service.record(input);
+
+      expect(notificationWriter.notifyForEvent).toHaveBeenCalledWith(
+        completed,
+        undefined,
+      );
+    });
+
+    it('passes the caller transaction through, for the writer to defer', async () => {
+      const tx = {
+        $executeRaw: jest.fn().mockResolvedValue(0),
+        userEvent: {
+          findUnique: jest.fn().mockResolvedValue(null),
+          create: jest.fn().mockResolvedValue(completed),
+        },
+      } as unknown as Prisma.TransactionClient;
+
+      await service.record(input, tx);
+
+      expect(notificationWriter.notifyForEvent).toHaveBeenCalledWith(
+        completed,
+        tx,
+      );
+    });
+
+    it('does not notify again for a replayed event', async () => {
+      prisma.userEvent.findUnique.mockResolvedValue(completed);
+
+      await service.record(input);
+
+      expect(notificationWriter.notifyForEvent).not.toHaveBeenCalled();
+    });
+
+    it('leaves notifying to the caller when asked to', async () => {
+      prisma.userEvent.findUnique.mockResolvedValue(null);
+      prisma.userEvent.create.mockResolvedValue(completed);
+
+      await service.record({ ...input, notify: false });
+
+      expect(notificationWriter.notifyForEvent).not.toHaveBeenCalled();
+    });
   });
 });

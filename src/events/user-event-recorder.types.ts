@@ -19,6 +19,13 @@ export interface RecordUserEventInput {
   subject?: EventSubject;
   /** When the event happened; defaults to now. */
   createdAt?: Date;
+  /**
+   * Set to false when the outcome is only true once a later write of the
+   * caller's succeeds (a badge counts as earned only after it is paid). The
+   * caller then calls `NotificationWriterService.notifyForEvent` itself after
+   * that write. Defaults to true; ignored for types that never notify.
+   */
+  notify?: boolean;
 }
 
 export interface UserEventRecorder {

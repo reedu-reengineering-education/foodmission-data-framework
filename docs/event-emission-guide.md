@@ -35,6 +35,14 @@ flowchart TD
   wallet -->|"creates or links event"| eventSvc
 ```
 
+## Notifications
+
+`UserEventService.record` also writes an in-app notification for a **fresh** event whose type is in `NOTIFIABLE_EVENT_TYPES` ([`src/notifications/notification-types.ts`](../src/notifications/notification-types.ts)): mission/challenge completed or failed, quest completed, badge earned, dimension level-up. One row per event (unique `eventId`), so replays never notify twice. The write is best-effort: a failure is logged and counted (`user_event_evaluation_failures_total{stage="notifications"}`), never thrown. Inside a transaction it is deferred to the `AfterCommitQueue` and runs once the event is visible (skipped on rollback), so it can neither abort the caller's transaction nor get a `createdAt` older than the moment it became visible — which is what keeps the `upTo` cutoff of `read-all` honest. Like every after-commit task it is lost if the process dies in between. `data` copies only allowlisted metadata keys (ids and codes); the client translates.
+
+Emitters do nothing extra: recording a notifiable type through `record` is enough. The exception is an outcome that only becomes true after a later write of the emitter's: `BadgeRulesService` records `BADGE_EARNED` with `notify: false` and calls `NotificationWriterService.notifyForEvent` once the badge is paid and marked earned. To notify on a new type, add it to the set (and any new metadata keys to the allowlist).
+
+Clients poll `GET /notifications/summary` (`unreadCount`, `latestCreatedAt`), fetch `GET /notifications` when it changes, and mark rows with `POST /notifications/:id/read` or `POST /notifications/read-all` (`upTo`). Read rows are deleted after 90 days, unread after a year.
+
 ## Best practices
 
 1. **Emit as a side effect of a domain write**  
