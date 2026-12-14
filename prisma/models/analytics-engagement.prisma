@@ -1,0 +1,66 @@
+// ============================================================
+// Analytics - Engagement vs. content (src/analytics/engagement)
+// ============================================================
+
+enum EngagementXAxis {
+  CALENDAR_WEEK
+  WEEKS_SINCE_REG
+  WEEKS_FROM_FIRST_COMPLETION
+  CONTENT_BUCKET
+}
+
+/// A full snapshot "as of week W". Publishing one supersedes the previously
+/// published batch, so readers always use exactly one batch.
+model EngagementAnalyticsBatch {
+  id              String               @id @default(uuid())
+  /// First week covered (Monday, UTC).
+  periodStart     DateTime
+  /// Exclusive end: the Monday after asOfWeek.
+  periodEnd       DateTime
+  /// Last complete ISO week in the snapshot (Monday, UTC).
+  asOfWeek        DateTime             @db.Date
+  status          AnalyticsBatchStatus @default(STAGING)
+  generatedAt     DateTime             @default(now())
+  publishedAt     DateTime?
+  publishedBy     String?
+  rejectedAt      DateTime?
+  rejectedBy      String?
+  rejectionReason String?
+  recordCount     Int                  @default(0)
+  metadata        Json?
+
+  facts EngagementAnalyticsFact[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([asOfWeek])
+  @@index([periodStart, periodEnd])
+  @@map("engagement_analytics_batches")
+}
+
+/// Long format: one aggregated value per metric, x, series and breakdown
+/// group. Rows under the minimum group size are not stored.
+model EngagementAnalyticsFact {
+  id             String                   @id @default(uuid())
+  batchId        String
+  batch          EngagementAnalyticsBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  metric         String
+  xAxis          EngagementXAxis
+  /// Week (YYYY-MM-DD), relative week number, or content bucket label.
+  x              String
+  /// Sort key for x.
+  xIndex         Int
+  /// Cohort month, content type, bucket, dimension, … ('' when unused).
+  series         String                   @default("")
+  /// Breakdown key ('' for everyone together) and its value ('' likewise).
+  breakdownKey   String                   @default("")
+  breakdownValue String                   @default("")
+  value          Float?
+  /// Distinct users the value is computed from.
+  nUsers         Int
+
+  @@index([batchId, metric, breakdownKey])
+  @@map("engagement_analytics_facts")
+}

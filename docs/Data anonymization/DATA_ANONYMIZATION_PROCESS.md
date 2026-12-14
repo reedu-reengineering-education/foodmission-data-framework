@@ -213,6 +213,38 @@ to represent groups of ≥ K users.
 | **Statistical outputs**   | Aggregates + anonymized meal-level rows | No direct identifiers are present in public analytics rows  |
 | **Temporal aggregation**  | Grouped by date (day-level)            | Cannot pinpoint exact meal timestamps                        |
 
+## Engagement vs. content dataset
+
+A second dataset (`src/analytics/engagement/`), readable by admins only, describes how engagement and
+behaviour change over time and how they relate to the learning content users
+completed. Its published batch is served by `GET /analytics/engagement/catalog`
+and `/series`, which require the admin role. It is still anonymised like a public
+dataset, and differs from the meal-log and shopping-list batches in four ways:
+
+- **No stored per-user table.** Batch generation builds `user_week_facts` (one
+  row per user and ISO week) from the event ledger as a temporary table inside
+  its transaction; it is dropped at commit, so per-user data is never stored
+  or exposed.
+- **Snapshots.** A batch covers every week up to its last complete ISO week.
+  Publishing a batch supersedes the previously published one in the same
+  transaction, so exactly one engagement batch is published and nothing is counted
+  twice.
+- **K=5 on every row, with complementary suppression.** Each published value
+  carries `nUsers`; rows with fewer than 5 users are not stored, and further rows
+  are hidden where a hidden one could otherwise be recovered by subtraction
+  (across breakdown values, and across series or buckets that split users into
+  disjoint groups).
+- **One breakdown at a time.** Country, age group, gender, segment, language,
+  education level or motivation, never two together and never region. Values
+  come from the user's current profile. Survey answers are not used.
+
+Drop-out metrics follow the same rules: a user counts as dropped out after 2
+inactive weeks following their last activity, and only weeks at least 2 weeks
+before the snapshot are published, so recent behaviour is never classified.
+
+The same STAGING → APPROVED → PUBLISHED review applies, including for the
+nightly batch, which is staged once a week has closed.
+
 ## k-Anonymity Explained
 
 **k-anonymity** ensures every combination of quasi-identifiers (attributes that could

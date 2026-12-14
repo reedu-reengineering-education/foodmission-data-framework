@@ -3,6 +3,7 @@ import { Cron, CronExpression } from '@nestjs/schedule';
 import { trackCronJob } from '../common/metrics/cron-job.metrics';
 import { MealLogAnalyticsService } from './meal-log/services/meal-log-analytics.service';
 import { ShoppingListAnalyticsService } from './shopping-list/services/shopping-list-analytics.service';
+import { EngagementAnalyticsService } from './engagement/engagement-analytics.service';
 
 /**
  * Central cron coordinator for all analytics data types.
@@ -23,6 +24,7 @@ export class AnalyticsBatchCoordinator {
   constructor(
     private readonly mealLogService: MealLogAnalyticsService,
     private readonly shoppingListService: ShoppingListAnalyticsService,
+    private readonly engagementService: EngagementAnalyticsService,
   ) {}
 
   async generateForAll(
@@ -83,6 +85,8 @@ export class AnalyticsBatchCoordinator {
     }> = [
       { name: 'meal-log', service: this.mealLogService },
       { name: 'shopping-list', service: this.shoppingListService },
+      // Stages a snapshot once a week closes.
+      { name: 'engagement', service: this.engagementService },
     ];
 
     for (const { name, service } of domains) {
