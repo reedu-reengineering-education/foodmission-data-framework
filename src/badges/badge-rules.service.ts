@@ -1,10 +1,17 @@
-import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  Logger,
+  OnModuleInit,
+  Optional,
+} from '@nestjs/common';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import yaml from 'js-yaml';
 import { Prisma, RewardSourceType } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service';
 import { AfterCommitQueue } from '../common/after-commit/after-commit.queue';
+import { NotificationWriterService } from '../notifications/services/notification-writer.service';
 import { ProgressStatus } from '../common/progress-status';
 import {
   EventSource,
@@ -108,6 +115,9 @@ export class BadgeRulesService implements OnModuleInit, BadgeRuleEvaluator {
     private readonly recorder: UserEventRecorder,
     @Inject(COMPLETION_REWARD_AWARDER)
     private readonly awarder: CompletionRewardAwarder,
+    // Optional so hand-built services in tests need not supply it.
+    @Optional()
+    private readonly notificationWriter?: NotificationWriterService,
   ) {}
 
   onModuleInit(): void {
@@ -411,7 +421,8 @@ export class BadgeRulesService implements OnModuleInit, BadgeRuleEvaluator {
    * is idempotent on its own, and the earned row is what stops re-evaluation,
    * so a failure anywhere before it leaves the badge unearned and the next
    * evaluation repeats the whole grant — replaying whatever already happened
-   * instead of double-paying.
+   * instead of double-paying. The user is notified last, once the badge is
+   * theirs.
    */
   private async grantBadge(award: BadgeAward): Promise<void> {
     // user_earned_badges has a foreign key to the wallet as well as to the
@@ -424,7 +435,9 @@ export class BadgeRulesService implements OnModuleInit, BadgeRuleEvaluator {
 
     const reward = await this.loadReward(award.badgeId);
 
-    await this.recorder.record({
+    // Not notified here: until the earned row below is written the badge is
+    // not the user's, and a failed payment stops before it.
+    const { event } = await this.recorder.record({
       userId: award.userId,
       eventType: EventType.BADGE_EARNED,
       source: EventSource.GAME,
@@ -435,6 +448,7 @@ export class BadgeRulesService implements OnModuleInit, BadgeRuleEvaluator {
       },
       subject: { type: EventSubjectType.BADGE, id: award.badgeId },
       idempotencyKey: `badge-earned:${award.userId}:${award.badgeId}`,
+      notify: false,
     });
 
     // Optional: only badges with a Reward pointing at them pay XP or points.
@@ -465,6 +479,10 @@ export class BadgeRulesService implements OnModuleInit, BadgeRuleEvaluator {
       },
       update: {},
     });
+
+    // On a retry `event` is the replayed row from the failed attempt, which
+    // never notified; the unique eventId keeps this to one notification.
+    await this.notificationWriter?.notifyForEvent(event);
   }
 
   /**

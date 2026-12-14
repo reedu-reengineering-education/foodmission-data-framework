@@ -165,7 +165,10 @@ export class UserEventService implements UserEventRecorder {
     });
 
     // Only on a fresh write, like everything below: a replay already notified.
-    await this.writeNotification(event, tx);
+    // Best-effort and, inside a transaction, deferred until it commits.
+    if (input.notify !== false) {
+      await this.notificationWriter?.notifyForEvent(event, tx);
+    }
 
     if (this.shouldEvaluateDerivedProgress(event.eventType)) {
       if (tx) {
@@ -244,38 +247,6 @@ export class UserEventService implements UserEventRecorder {
       }
       this.countReplay(input);
       return { event: existing, replayed: true };
-    }
-  }
-
-  /**
-   * Inside a transaction the notification commits or rolls back with the
-   * event, and an error propagates: the transaction is aborted by then anyway.
-   * Without one the event is already stored, so a failure is logged and
-   * swallowed — throwing would make the caller retry into a replay, which
-   * never notifies.
-   */
-  private async writeNotification(
-    event: UserEvent,
-    tx?: Prisma.TransactionClient,
-  ): Promise<void> {
-    if (!this.notificationWriter) {
-      return;
-    }
-    if (tx) {
-      await this.notificationWriter.createForEvent(event, tx);
-      return;
-    }
-    try {
-      await this.notificationWriter.createForEvent(event);
-    } catch (error) {
-      userEventEvaluationFailuresTotal.inc({
-        stage: 'notifications',
-        event_type: event.eventType,
-      });
-      this.logger.error(
-        `Notification write failed for ${event.eventType} and user ${event.userId}`,
-        error instanceof Error ? error.stack : error,
-      );
     }
   }
 

@@ -24,7 +24,7 @@ describe('UserEventService', () => {
     evaluateUserEvent: jest.Mock;
   };
   let questRecomputer: { onCompletionEvent: jest.Mock };
-  let notificationWriter: { createForEvent: jest.Mock };
+  let notificationWriter: { notifyForEvent: jest.Mock };
 
   beforeEach(async () => {
     prisma = {
@@ -39,7 +39,7 @@ describe('UserEventService', () => {
     };
     questRecomputer = { onCompletionEvent: jest.fn() };
     notificationWriter = {
-      createForEvent: jest.fn().mockResolvedValue(true),
+      notifyForEvent: jest.fn().mockResolvedValue(undefined),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -421,39 +421,13 @@ describe('UserEventService', () => {
 
       await service.record(input);
 
-      expect(notificationWriter.createForEvent).toHaveBeenCalledWith(completed);
+      expect(notificationWriter.notifyForEvent).toHaveBeenCalledWith(
+        completed,
+        undefined,
+      );
     });
 
-    it('does not notify again for a replayed event', async () => {
-      prisma.userEvent.findUnique.mockResolvedValue(completed);
-
-      await service.record(input);
-
-      expect(notificationWriter.createForEvent).not.toHaveBeenCalled();
-    });
-
-    it('keeps the event when the notification write fails outside a transaction', async () => {
-      prisma.userEvent.findUnique.mockResolvedValue(null);
-      prisma.userEvent.create.mockResolvedValue(completed);
-      notificationWriter.createForEvent.mockRejectedValue(new Error('boom'));
-      const before = await counterValue(userEventEvaluationFailuresTotal, {
-        stage: 'notifications',
-        event_type: EventType.QUEST_COMPLETED,
-      });
-
-      await expect(service.record(input)).resolves.toEqual({
-        event: completed,
-        replayed: false,
-      });
-      expect(
-        await counterValue(userEventEvaluationFailuresTotal, {
-          stage: 'notifications',
-          event_type: EventType.QUEST_COMPLETED,
-        }),
-      ).toBe(before + 1);
-    });
-
-    it('writes on the caller transaction and lets its errors propagate', async () => {
+    it('passes the caller transaction through, for the writer to defer', async () => {
       const tx = {
         $executeRaw: jest.fn().mockResolvedValue(0),
         userEvent: {
@@ -461,13 +435,30 @@ describe('UserEventService', () => {
           create: jest.fn().mockResolvedValue(completed),
         },
       } as unknown as Prisma.TransactionClient;
-      notificationWriter.createForEvent.mockRejectedValue(new Error('boom'));
 
-      await expect(service.record(input, tx)).rejects.toThrow('boom');
-      expect(notificationWriter.createForEvent).toHaveBeenCalledWith(
+      await service.record(input, tx);
+
+      expect(notificationWriter.notifyForEvent).toHaveBeenCalledWith(
         completed,
         tx,
       );
+    });
+
+    it('does not notify again for a replayed event', async () => {
+      prisma.userEvent.findUnique.mockResolvedValue(completed);
+
+      await service.record(input);
+
+      expect(notificationWriter.notifyForEvent).not.toHaveBeenCalled();
+    });
+
+    it('leaves notifying to the caller when asked to', async () => {
+      prisma.userEvent.findUnique.mockResolvedValue(null);
+      prisma.userEvent.create.mockResolvedValue(completed);
+
+      await service.record({ ...input, notify: false });
+
+      expect(notificationWriter.notifyForEvent).not.toHaveBeenCalled();
     });
   });
 });

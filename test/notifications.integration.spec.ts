@@ -9,6 +9,7 @@ import { RulesService } from '../src/rules/rules.service';
 import { NotificationWriterService } from '../src/notifications/services/notification-writer.service';
 import { NotificationsService } from '../src/notifications/services/notifications.service';
 import { NotificationCleanupScheduler } from '../src/notifications/services/notification-cleanup.scheduler';
+import { AfterCommitQueue } from '../src/common/after-commit/after-commit.queue';
 
 const testDbUrl = process.env.TEST_DATABASE_URL;
 const describeWithDb = testDbUrl ? describe : describe.skip;
@@ -18,6 +19,7 @@ const P = 'NOTIF';
 describeWithDb('notifications (integration)', () => {
   let prisma: PrismaClient;
   let recorder: UserEventService;
+  let queue: AfterCommitQueue;
   let notifications: NotificationsService;
   let cleanup: NotificationCleanupScheduler;
   let userCount = 0;
@@ -60,11 +62,12 @@ describeWithDb('notifications (integration)', () => {
         throw new Error('not mounted');
       },
     } as unknown as ModuleRef;
+    queue = new AfterCommitQueue();
     recorder = new UserEventService(
       db,
       { evaluateUserEvent: () => Promise.resolve() } as unknown as RulesService,
       absent,
-      new NotificationWriterService(db),
+      new NotificationWriterService(db, queue),
     );
     notifications = new NotificationsService(db);
     cleanup = new NotificationCleanupScheduler(db);
@@ -101,24 +104,29 @@ describeWithDb('notifications (integration)', () => {
     expect(await prisma.notification.count({ where: { userId } })).toBe(0);
   });
 
-  it('commits and rolls back with the caller transaction', async () => {
+  // The rolled-back task is only skipped once the queue's confirm backoff
+  // (about 4 s) runs out.
+  it('writes after the caller transaction commits, and not on rollback', async () => {
     const userId = await newUser();
 
-    await prisma.$transaction((tx) =>
-      recorder.record(completeQuest(userId, 'q-ok'), tx),
-    );
+    await prisma.$transaction(async (tx) => {
+      await recorder.record(completeQuest(userId, 'q-ok'), tx);
+      // Nothing on the caller's transaction.
+      expect(await tx.notification.count({ where: { userId } })).toBe(0);
+    });
     await expect(
       prisma.$transaction(async (tx) => {
         await recorder.record(completeQuest(userId, 'q-rollback'), tx);
         throw new Error('caller failed');
       }),
     ).rejects.toThrow('caller failed');
+    await queue.awaitIdle();
 
     const rows = await prisma.notification.findMany({ where: { userId } });
     expect(rows.map((r) => (r.data as { questId: string }).questId)).toEqual([
       'q-ok',
     ]);
-  });
+  }, 15_000);
 
   it('tracks read state per user through the service', async () => {
     const userId = await newUser();
@@ -152,10 +160,7 @@ describeWithDb('notifications (integration)', () => {
     expect(unread.data.map((n) => n.id)).toEqual([data[1].id]);
 
     // A cutoff before everything marks nothing.
-    const none = await notifications.markAllRead(
-      userId,
-      new Date(0).toISOString(),
-    );
+    const none = await notifications.markAllRead(userId, new Date(0));
     expect(none.unreadCount).toBe(1);
     const all = await notifications.markAllRead(userId);
     expect(all.unreadCount).toBe(0);

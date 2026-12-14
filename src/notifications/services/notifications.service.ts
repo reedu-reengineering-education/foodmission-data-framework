@@ -80,13 +80,13 @@ export class NotificationsService {
 
   async markAllRead(
     userId: string,
-    upTo?: string,
+    upTo?: Date,
   ): Promise<NotificationSummaryDto> {
     await this.prisma.notification.updateMany({
       where: {
         userId,
         readAt: null,
-        ...(upTo ? { createdAt: { lte: new Date(upTo) } } : {}),
+        ...(upTo ? { createdAt: { lte: upTo } } : {}),
       },
       data: { readAt: new Date() },
     });

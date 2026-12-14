@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AfterCommitModule } from '../common/after-commit/after-commit.module';
 import { DatabaseModule } from '../database/database.module';
 import { NotificationWriterService } from './services/notification-writer.service';
 
@@ -7,7 +8,7 @@ import { NotificationWriterService } from './services/notification-writer.servic
  * for Auth/Gamification and the e2e apps to import.
  */
 @Module({
-  imports: [DatabaseModule],
+  imports: [DatabaseModule, AfterCommitModule],
   providers: [NotificationWriterService],
   exports: [NotificationWriterService],
 })

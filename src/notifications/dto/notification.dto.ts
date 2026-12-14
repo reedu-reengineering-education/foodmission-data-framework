@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
-  IsDateString,
+  IsDate,
   IsInt,
   IsOptional,
   Max,
@@ -104,6 +104,7 @@ export class MarkAllReadDto {
     example: '2026-12-14T10:00:00.000Z',
   })
   @IsOptional()
-  @IsDateString()
-  upTo?: string;
+  @Type(() => Date)
+  @IsDate()
+  upTo?: Date;
 }

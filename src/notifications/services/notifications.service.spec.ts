@@ -116,7 +116,7 @@ describe('NotificationsService', () => {
   });
 
   it('marks all unread up to the given time', async () => {
-    await service.markAllRead('u1', '2026-12-14T09:00:00.000Z');
+    await service.markAllRead('u1', new Date('2026-12-14T09:00:00.000Z'));
     expect(prisma.notification.updateMany).toHaveBeenCalledWith({
       where: {
         userId: 'u1',
