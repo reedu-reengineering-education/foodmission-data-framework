@@ -519,10 +519,10 @@ export class UserProfilesService {
   async deleteUserByKeycloakId(keycloakId: string): Promise<void> {
     const user = await this.usersRepository.findByKeycloakId(keycloakId);
     if (!user) {
-      // User not found locally - may have already been deleted or never created
-      throw new NotFoundException(
-        'User not found for Keycloak ID: ' + keycloakId,
-      );
+      // Already deleted locally (e.g. via deleteUserById, which removes the
+      // local row before deleting in Keycloak) or never created. Treat as
+      // success so Keycloak's webhook sender does not retry.
+      return;
     }
 
     const userId = user.id;
