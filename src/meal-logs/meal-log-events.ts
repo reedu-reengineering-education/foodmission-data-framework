@@ -8,12 +8,13 @@ import {
 /**
  * Facts a reported flag implies beyond itself: stating a meal was vegan also
  * states it was meat-free, and missions counting `MEAL_MEAT_FREE` should see it.
- * Flags with nothing to imply are absent.
+ * Likewise legumes are a plant protein. Flags with nothing to imply are absent.
  */
 const IMPLIED_FLAG_EVENTS: Partial<
   Record<MealFlagEventType, readonly MealFlagEventType[]>
 > = {
   [EventType.MEAL_VEGAN]: [EventType.MEAL_MEAT_FREE],
+  [EventType.MEAL_LEGUME_CONSUMED]: [EventType.MEAL_PLANT_PROTEIN_CONSUMED],
 };
 
 /** Flags asserting the meal contained no meat or fish. */

@@ -355,6 +355,7 @@ describe('MealLogsService', () => {
         EventType.MEAL_VEGAN,
         EventType.MEAL_MEAT_FREE,
         EventType.MEAL_LEGUME_CONSUMED,
+        EventType.MEAL_PLANT_PROTEIN_CONSUMED,
         EventType.SWAP_BEEF_TO_LEGUMES,
       ]);
 
@@ -547,6 +548,8 @@ describe('MealLogsService', () => {
         [EventType.MEAL_MEAT_FREE, 'derived'],
         [EventType.MEAL_VEGAN, 'derived'],
         [EventType.MEAL_LEGUME_CONSUMED, 'derived'],
+        // Implied by the derived MEAL_LEGUME_CONSUMED.
+        [EventType.MEAL_PLANT_PROTEIN_CONSUMED, 'derived'],
       ]);
     });
 
@@ -867,6 +870,7 @@ describe('MealLogsService', () => {
           [
             EventType.MEAL_LOGGED,
             EventType.MEAL_LEGUME_CONSUMED,
+            EventType.MEAL_PLANT_PROTEIN_CONSUMED,
             EventType.MEAL_LOCAL_PRODUCE,
           ].sort(),
         );
@@ -877,6 +881,7 @@ describe('MealLogsService', () => {
             }
           )?.flagSource;
         expect(source(EventType.MEAL_LEGUME_CONSUMED)).toBe('both');
+        expect(source(EventType.MEAL_PLANT_PROTEIN_CONSUMED)).toBe('both');
         expect(source(EventType.MEAL_LOCAL_PRODUCE)).toBe('user');
         for (const event of events) {
           expect(event.createdAt).toEqual(draft.timestamp);

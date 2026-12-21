@@ -12,6 +12,7 @@ When a log has a `mealId`, the server also derives flags from the meal's items: 
 | `MEAL_MEAT_FREE` | every item, and no item is meat | `vegetarian = true` | vegetarian per `ingredients_analysis_tags` (`en:vegetarian`) or the `en:vegetarian` label. Uses the stored `isVegetarian` if the tags don't say. Unknown or "maybe" blocks the flag. |
 | `MEAL_VEGAN` | every item, and no item is meat | `vegan = true` | the same with `en:vegan` / `isVegan`. Unknown or "maybe" blocks the flag. |
 | `MEAL_LEGUME_CONSUMED` | any item | `legume = true` | a legume category: `en:legumes`, `en:pulses`, `en:beans`, `en:lentils`, `en:chickpeas`, `en:peas`, `en:green-beans`, `en:broad-beans`, `en:peanuts`, `en:peanut-butters`, `en:tofu`, `en:tempeh`, `en:hummus`, `en:falafels`, … Soy drinks, desserts, yoghurts and sauce don't count. |
+| `MEAL_PLANT_PROTEIN_CONSUMED` | any item, unless `MEAL_LEGUME_CONSUMED` is derived (which records it anyway) | seitan (1458), mycoprotein (2030, 2031), only if `vegan = true` (today only seitan: NEVO's mycoprotein foods contain egg) | `en:seitan`, `en:seitan-patties`, `en:plant-based-sausage-with-wheat-or-seitan`, `en:meat-analogues-from-mycoproteins`, only if vegan (as for `MEAL_VEGAN`) |
 | `MEAL_ANCIENT_GRAIN` | any item | a fixed list of NEVO codes: quinoa (3153, 3154), millet (847, 2159), buckwheat (208, 1019), spelt (5576, 5577, 5582) | `en:quinoa`, `en:spelt`, `en:buckwheat`, `en:millet`, `en:amaranth`, `en:teff`, `en:sorghum` (plus flour and groat variants) |
 | `MEAL_CERTIFIED_PRODUCT` | any item | — (NEVO has no label data) | a certification label (see below) |
 
@@ -45,6 +46,7 @@ NEVO and OFF use the same definitions, so a meal gets the same flags whichever s
   - dishes built on pulses (chili, dahl, pea soup)
 
   It doesn't cover oils, soy drinks, soy sauce, miso, bean sprouts, or foods where peanuts are a minor ingredient (sweets, biscuits).
+- **Plant protein** means legumes (above) plus vegan seitan and mycoprotein (Quorn). Nuts, seeds, eggs and dairy don't count, nor does mycoprotein made with egg. `MEAL_LEGUME_CONSUMED` is a narrower fact, kept for the legume missions; M.A1.2 (Plant Protein Majority) counts `MEAL_PLANT_PROTEIN_CONSUMED`.
 - **Unknown:** an item with no linked food, or an OFF item whose diet status is unknown, counts as unknown. That blocks meat-free and vegan.
 
 The NEVO flags are stored on `GenericFood` (`vegan`, `vegetarian`, `meatOrFish`, `legume`) and seeded from `prisma/seeds/data/nevo/nevo_diet_flags.csv`. They were set for all 2328 NEVO foods from three sources:
@@ -58,7 +60,7 @@ The client wins:
 - A derived flag that contradicts a client flag is dropped. Derived `MEAL_MEAT_CONSUMED` is dropped against client `MEAL_MEAT_FREE` or `MEAL_VEGAN`, and the reverse.
 - Contradictions within the client's own flags are still rejected with `400`.
 
-The merged flags are stored on the meal log (`MealLog.flags`), and each one is recorded once as an event. `MEAL_VEGAN` still also records `MEAL_MEAT_FREE`.
+The merged flags are stored on the meal log (`MealLog.flags`), and each one is recorded once as an event. `MEAL_VEGAN` still also records `MEAL_MEAT_FREE`, and `MEAL_LEGUME_CONSUMED` also records `MEAL_PLANT_PROTEIN_CONSUMED`.
 
 Each flag event's metadata has a `flagSource`:
 

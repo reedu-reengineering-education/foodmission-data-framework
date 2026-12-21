@@ -44,7 +44,9 @@ missions:
         days: 7
       counters:
         plantProteinMeals:
-          event: MEAL_LEGUME_CONSUMED
+          anyOf:
+            - MEAL_PLANT_PROTEIN_CONSUMED
+            - MEAL_LEGUME_CONSUMED
           distinctBy: metadata.mealLogId
         meatMeals:
           event: MEAL_MEAT_CONSUMED
@@ -53,8 +55,8 @@ missions:
       resolveAt: window_end
       progress: 'min(plantProteinMeals / max(plantProteinMeals + meatMeals, 1), 1)'
       notes:
-        - 'Proxy for non-meat protein majority using currently available event types'
-        - 'May need additional non-meat protein events beyond legumes'
+        - 'Plant protein = MEAL_PLANT_PROTEIN_CONSUMED (legumes, soy foods, seitan, mycoprotein); MEAL_LEGUME_CONSUMED still counts so legume events recorded before the plant-protein flag existed (or sent on their own) are not lost'
+        - 'A meal log with both events counts once (distinctBy metadata.mealLogId)'
         - 'The majority is judged over the whole week (resolveAt window_end): it completes or fails at the end, since later meat meals can still tip it'
         - 'Counts meal logs (metadata.mealLogId), so a saved meal eaten twice counts twice'
   - code: M.A1.3
@@ -66,10 +68,11 @@ missions:
       counters:
         legumeMeals:
           event: MEAL_LEGUME_CONSUMED
-          distinctBy: metadata.mealId
+          distinctBy: metadata.mealLogId
       target: 'legumeMeals >= 5'
       progress: 'min(legumeMeals / 5, 1)'
       notes:
+        - 'Counts meal logs (metadata.mealLogId), so a saved meal eaten twice counts twice'
         - 'Direct mapping from mission goal'
   - code: M.A1.4
     shape: count_at_least
@@ -80,10 +83,11 @@ missions:
       counters:
         alternativeStapleMeals:
           event: MEAL_ALTERNATIVE_STAPLE
-          distinctBy: metadata.mealId
+          distinctBy: metadata.mealLogId
       target: 'alternativeStapleMeals >= 5'
       progress: 'min(alternativeStapleMeals / 5, 1)'
       notes:
+        - 'Counts meal logs (metadata.mealLogId), so a saved meal eaten twice counts twice'
         - 'Direct mapping from mission goal'
   - code: M.A1.5
     shape: count_at_least
@@ -94,10 +98,11 @@ missions:
       counters:
         sustainablePlateMeals:
           event: MEAL_SUSTAINABLE_PLATE
-          distinctBy: metadata.mealId
+          distinctBy: metadata.mealLogId
       target: 'sustainablePlateMeals >= 10'
       progress: 'min(sustainablePlateMeals / 10, 1)'
       notes:
+        - 'Counts meal logs (metadata.mealLogId), so a saved meal eaten twice counts twice'
         - 'Depends on consistent emission of MEAL_SUSTAINABLE_PLATE'
   - code: M.A2.1
     shape: count_at_least
@@ -1128,10 +1133,11 @@ missions:
       counters:
         legumeMeals:
           event: MEAL_LEGUME_CONSUMED
-          distinctBy: metadata.mealId
+          distinctBy: metadata.mealLogId
       target: 'legumeMeals >= 4'
       progress: 'min(legumeMeals / 4, 1)'
       notes:
+        - 'Counts meal logs (metadata.mealLogId), so a saved meal eaten twice counts twice'
         - 'Direct mapping from mission goal (intermediate step towards M.A1.3)'
   - code: M.I1.5
     shape: count_at_least
@@ -1439,7 +1445,7 @@ missions:
         - 'Cannot verify the leftovers were eaten before preparing a new meal; self-attested'
         - 'Same rule as M.I5.5 and M.B5.2; M.I5.5 is in no quest and M.B5.2 is at a different level'
   - code: M.I5.3
-    shape: composite_threshold
+    shape: count_at_least
     rule:
       window:
         type: since_start
@@ -1447,15 +1453,10 @@ missions:
       counters:
         fridgeChecks:
           event: FOOD_WASTE_FRIDGE_PANTRY_CHECKED
-        expiredConsumed:
-          event: FOOD_WASTE_EXPIRED_CONSUMED
-        fullPlateSaves:
-          event: FOOD_WASTE_FULL_PLATE_SAVED
-      target: 'fridgeChecks >= 1 && (expiredConsumed >= 3 || fullPlateSaves >= 3)'
-      progress: '(min(fridgeChecks, 1) + max(min(expiredConsumed / 3, 1), min(fullPlateSaves / 3, 1))) / 2'
+      target: 'fridgeChecks >= 1'
+      progress: 'min(fridgeChecks, 1)'
       notes:
-        - 'Requires one fridge/pantry check plus the tracking component (3 Expired Consumed OR 3 Full Plate Saved)'
-        - 'Tracking actions are not mixed: 2 expired + 1 full plate does not complete it'
+        - 'One fridge/pantry check completes it'
         - 'Cannot verify the check happened before a main shopping trip; self-attested'
   - code: M.I5.4
     shape: count_at_least

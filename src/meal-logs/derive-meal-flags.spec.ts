@@ -145,6 +145,43 @@ describe('deriveMealFlags', () => {
     ]);
   });
 
+  it('derives plant protein from vegan seitan and mycoprotein, not from nuts', () => {
+    // NEVO seitan (1458) is vegan.
+    expect(deriveMealFlags([nevo({ nevoCode: 1458 })])).toContain(
+      EventType.MEAL_PLANT_PROTEIN_CONSUMED,
+    );
+    // NEVO mycoprotein mince (2030) contains egg.
+    expect(
+      deriveMealFlags([nevo({ nevoCode: 2030, vegan: false })]),
+    ).not.toContain(EventType.MEAL_PLANT_PROTEIN_CONSUMED);
+    const quorn = (isVegan: boolean | null) =>
+      off({
+        categories: ['en:meat-analogues-from-mycoproteins'],
+        isVegan,
+      });
+    expect(deriveMealFlags([quorn(true)])).toContain(
+      EventType.MEAL_PLANT_PROTEIN_CONSUMED,
+    );
+    expect(deriveMealFlags([quorn(false)])).not.toContain(
+      EventType.MEAL_PLANT_PROTEIN_CONSUMED,
+    );
+    expect(deriveMealFlags([quorn(null)])).not.toContain(
+      EventType.MEAL_PLANT_PROTEIN_CONSUMED,
+    );
+    expect(
+      deriveMealFlags([off({ categories: ['en:nuts', 'en:almonds'] })]),
+    ).not.toContain(EventType.MEAL_PLANT_PROTEIN_CONSUMED);
+  });
+
+  it('leaves plant protein to the legume flag when a legume is in the meal', () => {
+    const tofu = off({ categories: ['en:legumes', 'en:tofu'] });
+    const seitan = nevo({ nevoCode: 1458 });
+
+    const flags = deriveMealFlags([tofu, seitan]);
+    expect(flags).toContain(EventType.MEAL_LEGUME_CONSUMED);
+    expect(flags).not.toContain(EventType.MEAL_PLANT_PROTEIN_CONSUMED);
+  });
+
   it('derives nothing for a meal without items or with unlinked items', () => {
     expect(deriveMealFlags([])).toEqual([]);
     expect(deriveMealFlags([{ genericFood: null, foodProduct: null }])).toEqual(
@@ -186,6 +223,8 @@ describe('mergeDerivedFlags', () => {
       // Implied by the client's MEAL_VEGAN and derived from the items.
       [EventType.MEAL_MEAT_FREE]: 'both',
       [EventType.MEAL_LEGUME_CONSUMED]: 'derived',
+      // Implied by the derived MEAL_LEGUME_CONSUMED.
+      [EventType.MEAL_PLANT_PROTEIN_CONSUMED]: 'derived',
     });
   });
 });
