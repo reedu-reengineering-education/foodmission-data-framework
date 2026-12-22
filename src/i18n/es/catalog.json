@@ -1,7 +1,7 @@
 {
   "meta": {
     "locale": "es",
-    "lastImportedAt": "2026-07-14T13:07:43.441Z"
+    "lastImportedAt": "2026-12-22T11:41:53.717Z"
   },
   "genders": {
     "MALE": "Masculino",
@@ -31,8 +31,8 @@
     "PRIMARY": "Primaria",
     "SECONDARY": "Secundaria",
     "VOCATIONAL": "Formación profesional",
-    "BACHELORS": "Licenciatura o grado",
-    "MASTERS": "Maestría o máster",
+    "BACHELORS": "Grado universitario",
+    "MASTERS": "Máster",
     "DOCTORATE": "Doctorado"
   },
   "units": {
@@ -45,9 +45,9 @@
   },
   "typeOfMeals": {
     "BREAKFAST": "Desayuno",
-    "LUNCH": "Almuerzo",
+    "LUNCH": "Comida",
     "DINNER": "Cena",
-    "SNACK": "Merienda o snack",
+    "SNACK": "Merienda o tentempié",
     "DRINKS": "Bebidas",
     "OTHER": "Otro"
   },
@@ -144,7 +144,7 @@
     "CALORIES": "Calorías"
   },
   "progressPrecisions": {
-    "SOFT": "Suave",
+    "SOFT": "Estimado",
     "PRECISE": "Preciso"
   },
   "walletCurrencies": {
@@ -160,7 +160,7 @@
     "MISSION": "Misión",
     "CHALLENGE": "Desafío",
     "FOOD_FACT": "Dato alimentario",
-    "QUIZ": "Cuestionario",
+    "QUIZ": "Quiz",
     "MICRO_LEARNING": "Microaprendizaje"
   },
   "contentTags": {

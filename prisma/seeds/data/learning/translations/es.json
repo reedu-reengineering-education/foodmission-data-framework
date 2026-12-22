@@ -3,7 +3,7 @@
     "DIET_CHANGES": "Cambios en la alimentación hacia un sistema más sostenible",
     "PRODUCT_CHOICES": "Elección de productos teniendo en cuenta el impacto medioambiental",
     "PRODUCTION_METHODS": "Métodos de producción",
-    "PACKAGING": "Embalaje",
+    "PACKAGING": "Envases",
     "FOOD_WASTE": "Desperdicio de alimentos",
     "NUTRITION_VALUES": "Valores nutricionales"
   },
@@ -15,13 +15,13 @@
     "WATER_USE": "Consumo de agua",
     "ENERGY_CONSUMPTION": "Consumo energético",
     "CARBON_FOOTPRINT": "Huella de carbono",
-    "TRAVEL_DISTANCES": "Distancias de viaje",
-    "LEVEL_OF_PROCESSING": "Nivel de tratamiento",
+    "TRAVEL_DISTANCES": "Distancias de transporte",
+    "LEVEL_OF_PROCESSING": "Grado de procesamiento",
     "COUNTRY_OF_ORIGIN": "País de origen",
     "FARMING_PRODUCTION_METHODS": "Métodos de producción agrícola",
     "BREEDING_METHODS": "Métodos de cría",
     "FAIR_TRADE_LABOUR": "Comercio justo/condiciones laborales",
-    "SUSTAINABILITY_OF_PACKAGING_MATERIALS": "Sostenibilidad de los materiales de embalaje",
+    "SUSTAINABILITY_OF_PACKAGING_MATERIALS": "Sostenibilidad de los materiales de envasado",
     "CAPACITY_TO_REUSE_PACKAGING": "Capacidad para reutilizar los envases",
     "PLATE_WASTE": "Residuos de platos (directamente a la papelera)",
     "LEFTOVERS_WASTE": "Desperdicio de sobras (almacenamiento inadecuado o reutilización incorrecta)",
@@ -273,8 +273,8 @@
       "body": "La protección de los bosques evita las grandes emisiones de carbono derivadas de la reconversión de los terrenos."
     },
     "FF2.3.10": {
-      "title": "Rotaciones con leguminosas",
-      "body": "Las rotaciones de cultivos con leguminosas pueden reducir la huella de carbono de la producción agrícola."
+      "title": "Rotaciones con legumbres",
+      "body": "Las rotaciones de cultivos con legumbres pueden reducir la huella de carbono de la producción agrícola."
     },
     "FF2.4.1": {
       "title": "Emisiones del transporte de alimentos",
@@ -530,7 +530,7 @@
     },
     "FF4.1.4": {
       "title": "Impacto del alimento frente al envase",
-      "body": "El impacto medioambiental de la producción de alimentos suele ser mucho mayor que el del embalaje que se utiliza para protegerlos."
+      "body": "El impacto medioambiental de la producción de alimentos suele ser mucho mayor que el del envase que se utiliza para protegerlos."
     },
     "FF4.1.5": {
       "title": "Envases contra el desperdicio",
@@ -538,7 +538,7 @@
     },
     "FF4.1.6": {
       "title": "No existe el envase perfecto",
-      "body": "No existe un único material de embalaje que sea «el más sostenible»; el impacto medioambiental depende del ciclo de vida completo del producto."
+      "body": "No existe un único material de envase que sea «el más sostenible»; el impacto medioambiental depende del ciclo de vida completo del producto."
     },
     "FF4.1.7": {
       "title": "Envases comestibles",
@@ -593,8 +593,8 @@
       "body": "Los sistemas de envasado mejorados pueden contribuir a reducir el desperdicio de alimentos al prolongar su vida útil."
     },
     "FF4.2.10": {
-      "title": "Embalajes de transporte duraderos",
-      "body": "Los embalajes de transporte reutilizables suelen estar diseñados para permanecer en circulación durante muchos años."
+      "title": "Envases de transporte duraderos",
+      "body": "Los envases de transporte reutilizables suelen estar diseñados para permanecer en circulación durante muchos años."
     },
     "FF5.1.1": {
       "title": "Los hogares, los que más desperdician",
@@ -698,7 +698,7 @@
     },
     "FF5.3.6": {
       "title": "Confusión con las fechas",
-      "body": "La confusión en torno a las etiquetas «consumir preferentemente antes de» y «consumir antes de» contribuye de manera significativa al desperdicio innecesario de alimentos."
+      "body": "La confusión en torno a las etiquetas «consumir preferentemente antes de» y «fecha de caducidad» contribuye de manera significativa al desperdicio innecesario de alimentos."
     },
     "FF5.3.7": {
       "title": "Apto tras el consumo preferente",
@@ -1658,7 +1658,7 @@
       "question": "Te encuentras con un producto alimenticio que se comercializa como procedente de una variedad de cultivo resistente al cambio climático, desarrollada mediante técnicas modernas de mejora genética. ¿Cuál es la principal ventaja en materia de sostenibilidad que se atribuye a estas tecnologías?",
       "explanation": "Las tecnologías modernas de mejora genética tienen como objetivo desarrollar variedades de cultivos que puedan rendir mejor en condiciones ambientales cambiantes y que contribuyan a mantener la producción alimentaria en el futuro.",
       "options": {
-        "A": "Menores requisitos de embalaje",
+        "A": "Menores requisitos de envase",
         "B": "Mayor resistencia a las agresiones ambientales",
         "C": "Certificación ecológica garantizada",
         "D": "Eliminación de los impactos medioambientales de la agricultura"
@@ -1757,8 +1757,8 @@
       "question": "Un consumidor quiere reducir el impacto medioambiental de los envases alimentarios. ¿Qué afirmación se ajusta más a los datos disponibles actualmente?",
       "explanation": "El impacto medioambiental de la producción de alimentos suele ser mucho mayor que el del propio envase. Los envases que evitan eficazmente el deterioro y el desperdicio de alimentos pueden aportar beneficios medioambientales generales, aunque utilicen materiales adicionales.",
       "options": {
-        "A": "Siempre que sea posible, se debe prescindir del embalaje.",
-        "B": "El embalaje más sostenible es siempre el que está hecho de papel",
+        "A": "Siempre que sea posible, se debe prescindir del envase.",
+        "B": "El envase más sostenible es siempre el que está hecho de papel",
         "C": "El envase debe evaluarse teniendo en cuenta su capacidad para evitar el desperdicio de alimentos.",
         "D": "El material de envasado es más importante que los alimentos que protege"
       }
@@ -1787,11 +1787,11 @@
     },
     "Q4.1.4": {
       "title": "Materiales de envasado",
-      "question": "¿Cuál de las siguientes afirmaciones sobre los materiales de embalaje es la más correcta?",
-      "explanation": "Ningún material de embalaje es, por sí mismo, el más sostenible. El impacto medioambiental depende de la extracción, la producción, el transporte, las posibilidades de reutilización y reciclaje, y del producto alimenticio que se protege.",
+      "question": "¿Cuál de las siguientes afirmaciones sobre los materiales de envase es la más correcta?",
+      "explanation": "Ningún material de envase es, por sí mismo, el más sostenible. El impacto medioambiental depende de la extracción, la producción, el transporte, las posibilidades de reutilización y reciclaje, y del producto alimenticio que se protege.",
       "options": {
         "A": "El vidrio es siempre el material de envase más sostenible",
-        "B": "El plástico es siempre el material de embalaje menos sostenible.",
+        "B": "El plástico es siempre el material de envase menos sostenible.",
         "C": "El impacto medioambiental de los envases depende de todo su ciclo de vida",
         "D": "El aluminio es neutro desde el punto de vista medioambiental, ya que se puede reciclar."
       }
@@ -1858,7 +1858,7 @@
       "options": {
         "A": "Los colores utilizados en la etiqueta",
         "B": "La cuantía del presupuesto de marketing de la marca",
-        "C": "Información sobre la frecuencia con la que se suele reutilizar el embalaje",
+        "C": "Información sobre la frecuencia con la que se suele reutilizar el envase",
         "D": "El número de productos vendidos por la empresa"
       }
     },
@@ -1975,7 +1975,7 @@
     "Q5.3.1": {
       "title": "Fecha de consumo preferente",
       "question": "Encuentras un yogur cuya fecha de «consumo preferente» ha caducado hace dos días. El envase no está abierto y se ha conservado correctamente en la nevera. ¿Cuál es la medida más adecuada?",
-      "explanation": "Muchos consumidores confunden las fechas de «consumir preferentemente antes de» y «consumir antes de». La primera se refiere a la calidad, mientras que la segunda se refiere a la seguridad. La interpretación errónea de estas etiquetas contribuye de manera significativa al desperdicio evitable de alimentos en los hogares.",
+      "explanation": "Muchos consumidores confunden las fechas de «consumir preferentemente antes de» y «fecha de caducidad». La primera se refiere a la calidad, mientras que la segunda se refiere a la seguridad. La interpretación errónea de estas etiquetas contribuye de manera significativa al desperdicio evitable de alimentos en los hogares.",
       "options": {
         "A": "Tíralo inmediatamente, ya que todas las etiquetas de fecha indican un riesgo para la seguridad.",
         "B": "Comprueba su estado y ten en cuenta que la fecha de «consumo preferente» se refiere principalmente a la calidad.",
@@ -2471,7 +2471,7 @@
   "missions": {
     "M.A1.1": {
       "title": "Quédate en la Zona Verde",
-      "goal": "No superes las cuatro comidas con carne a la semana.",
+      "goal": "Haz como máximo tres comidas con carne o pescado a la semana.",
       "whyItMatters": "Las dietas flexitarianas pueden reducir considerablemente el impacto sobre el clima."
     },
     "M.A1.2": {
@@ -2505,12 +2505,12 @@
       "whyItMatters": "Las distintas etiquetas transmiten diferentes aspectos de la sostenibilidad."
     },
     "M.A2.3": {
-      "title": "Comprador con múltiples intereses",
+      "title": "Comprador multiimpacto",
       "goal": "Al tomar al menos tres decisiones de compra, ten en cuenta dos aspectos medioambientales distintos antes de elegir un producto. Ejemplos:\nUso del suelo + huella de carbono\nHuella de carbono + distancia de transporte\nConsumo de agua + método de producción",
       "whyItMatters": "La sostenibilidad alimentaria es un fenómeno multidimensional."
     },
     "M.A2.4": {
-      "title": "Responsable de decisiones estacionales",
+      "title": "Elige con la temporada",
       "goal": "Incluye productos de temporada en al menos cuatro comidas y piensa en una razón por la que los has elegido.",
       "whyItMatters": "La estacionalidad influye en las necesidades de transporte, almacenamiento y energía."
     },
@@ -2541,27 +2541,27 @@
     },
     "M.A3.5": {
       "title": "Hábito orientado a la producción",
-      "goal": "Utiliza al menos un indicador relacionado con la producción en cinco decisiones de compra. Utiliza el embalaje, la clasificación NOVA, el Green-Score o Open Food Facts.",
+      "goal": "Utiliza al menos un indicador relacionado con la producción en cinco decisiones de compra. Consulta el envase, la clasificación NOVA, el Green-Score u Open Food Facts.",
       "whyItMatters": "Para fomentar la concienciación sobre la sostenibilidad a largo plazo, es necesario integrar la información sobre la producción en las decisiones cotidianas."
     },
     "M.A4.1": {
-      "title": "Decisiones sobre embalaje basadas en criterios múltiples",
-      "goal": "Al menos en tres compras, ten en cuenta tanto el material de embalaje como las opciones al final de su vida útil antes de tomar una decisión. Fíjate en la composición del material, las instrucciones de reciclaje y la información sobre la reutilización.",
+      "title": "Decisiones sobre envases basadas en criterios múltiples",
+      "goal": "Al menos en tres compras, ten en cuenta tanto el material de envase como las opciones al final de su vida útil antes de tomar una decisión. Fíjate en la composición del material, las instrucciones de reciclaje y la información sobre la reutilización.",
       "whyItMatters": "Para elegir el envase más sostenible, hay que tener en cuenta todo su ciclo de vida."
     },
     "M.A4.2": {
-      "title": "Herramienta para fomentar el hábito de la reutilización",
+      "title": "Crea el hábito de reutilizar",
       "goal": "Utiliza sistemas de envases reutilizables o recargables al menos en cinco ocasiones. Busca productos que se vendan mediante sistemas de depósito-devolución o de recarga.",
       "whyItMatters": "Los envases reutilizables solo resultan beneficiosos para el medio ambiente si se utilizan repetidamente. Los envases reutilizables deben alcanzar un umbral de rentabilidad antes de que su rendimiento supere al de los envases de un solo uso."
     },
     "M.A4.3": {
-      "title": "Observatorio de las decisiones de equilibrio en el sector del embalaje",
-      "goal": "Analiza las ventajas e inconvenientes del embalaje de al menos cinco productos. Fíjate en el tamaño del embalaje, los materiales y las funciones protectoras.",
+      "title": "Observador de pros y contras del envase",
+      "goal": "Analiza las ventajas e inconvenientes del envase de al menos cinco productos. Fíjate en el tamaño del envase, los materiales y las funciones protectoras.",
       "whyItMatters": "Utilizar menos envases no siempre es la opción más sostenible. Los envases que evitan que los alimentos se echen a perder pueden aportar mayores beneficios medioambientales que prescindir por completo de ellos."
     },
     "M.A4.4": {
       "title": "Explorador de envases inteligentes",
-      "goal": "Identifica innovaciones en el embalaje de al menos dos productos. Busca indicadores de frescura, códigos QR, elementos de trazabilidad o sistemas de control de temperatura.",
+      "goal": "Identifica innovaciones en el envase de al menos dos productos. Busca indicadores de frescura, códigos QR, elementos de trazabilidad o sistemas de control de temperatura.",
       "whyItMatters": "Las tecnologías de envasado están evolucionando más allá de la simple función de contención. Los envases activos e inteligentes pueden ayudar a reducir el deterioro de los productos y mejorar el intercambio de información."
     },
     "M.A4.5": {
@@ -2571,17 +2571,17 @@
     },
     "M.A5.1": {
       "title": "Enfoque «Cero desperdicio en el plato»",
-      "goal": "Anota al menos 7 acciones de «media ración ahorrada». Cómo hacerlo: Empieza siempre con una ración más pequeña y solo repítete si es necesario.",
+      "goal": "Registra al menos 7 comidas en las que te hayas servido una ración más pequeña. Cómo hacerlo: empieza siempre con una ración más pequeña y repite solo si es necesario.",
       "whyItMatters": "La prevención del desperdicio en el plato comienza antes de que la comida llegue al plato. Las raciones más pequeñas se asocian con un menor desperdicio en el plato."
     },
     "M.A5.2": {
       "title": "Experto en economía de las sobras",
-      "goal": "Registra al menos 7 acciones de «Plato lleno, comida guardada». Cómo hacerlo: Guarda y consume la comida que sobre en lugar de tirarla.",
+      "goal": "Registra al menos 7 raciones de sobras aprovechadas. Cómo hacerlo: guarda y consume la comida que sobre en lugar de tirarla.",
       "whyItMatters": "Reutilizar las sobras permite ahorrar comida, dinero y recursos."
     },
     "M.A5.3": {
       "title": "Experto en prevención de caducidades",
-      "goal": "Registra 4 acciones relacionadas con el consumo de productos caducados. Cómo hacerlo: Da prioridad a los alimentos que se acerquen a su fecha de consumo preferente a lo largo de la semana.",
+      "goal": "Evita que 4 productos se tiren sin necesidad: revísalos y úsalos antes de decidir tirarlos.\nDa prioridad a los alimentos que se acerquen a su fecha de consumo preferente. Si un producto ya la ha pasado, comprueba su estado y cómelo solo si sigue pareciendo seguro y apto para el consumo. Cuando lo hagas, regístralo como alimento aprovechado pasada su fecha de consumo preferente.",
       "whyItMatters": "La eliminación prematura sigue siendo una de las principales fuentes de residuos evitables."
     },
     "M.A5.4": {
@@ -2630,18 +2630,18 @@
       "whyItMatters": "Muchas personas no son conscientes de la frecuencia con la que la carne forma parte de su dieta."
     },
     "M.B1.3": {
-      "title": "Reducir una comida a base de carne",
+      "title": "Una comida con carne menos",
       "goal": "Come una comida con carne menos que la semana anterior.",
       "whyItMatters": "Los pequeños cambios suelen ser más fáciles de mantener que los cambios drásticos en la alimentación."
     },
     "M.B1.4": {
-      "title": "Primer intercambio sostenible",
+      "title": "Primer cambio sostenible",
       "goal": "Registra 2 cambios de proteínas. Utiliza cualquiera de los cambios disponibles: ternera → cerdo, ternera → pollo, ternera → legumbres, cerdo → pollo, cerdo → legumbres o pollo → legumbres.",
       "whyItMatters": "Unos pequeños cambios pueden reducir considerablemente el impacto medioambiental de las comidas sin que sea necesario introducir cambios importantes en la dieta."
     },
     "M.B1.5": {
-      "title": "Entrante de reducción de ternera",
-      "goal": "Anota 2 cambios de «Carne de vacuno» por «Pollo» o «Carne de vacuno» por «Legumbres». Cada vez que, normalmente, elegirías carne de vacuno, opta por pollo o legumbres en su lugar y anota el cambio.",
+      "title": "Empieza a reducir la ternera",
+      "goal": "Registra 2 cambios de ternera por pollo o de ternera por legumbres. Cuando normalmente elegirías ternera, opta por pollo o legumbres y anota el cambio.",
       "whyItMatters": "La carne de vacuno es uno de los alimentos de consumo habitual con mayor huella medioambiental."
     },
     "M.B2.1": {
@@ -2675,27 +2675,27 @@
       "whyItMatters": "Los consumidores suelen saber lo que comen, pero no cómo se ha producido."
     },
     "M.B3.2": {
-      "title": "NOVA Explorer",
+      "title": "Explorador NOVA",
       "goal": "Busca la clasificación NOVA de al menos tres productos alimenticios. Utiliza Open Food Facts o productos que muestren la información NOVA.",
       "whyItMatters": "La transformación de los alimentos abarca desde productos mínimamente procesados hasta formulaciones industriales altamente transformadas, y el grado de transformación influye en los resultados nutricionales, medioambientales y económicos."
     },
     "M.B3.3": {
-      "title": "Observatorio de la lista de ingredientes",
+      "title": "Observador de ingredientes",
       "goal": "Revisa la lista de ingredientes de al menos cinco productos alimenticios que hayas consumido esta semana y busca información relacionada con el grado de procesamiento del producto. Lee la lista de ingredientes directamente en el envase. Los alimentos ultraprocesados suelen elaborarse a partir de ingredientes refinados y aditivos, y a menudo se alejan mucho de sus materias primas originales.",
       "whyItMatters": "Las listas de ingredientes ofrecen pistas sobre el grado de transformación y la complejidad de los productos alimenticios."
     },
     "M.B3.4": {
-      "title": "Concienciación sobre el Green-Score",
-      "goal": "Calcula el «Green-Score» de al menos cinco alimentos que consumas, siempre que se disponga de esa información. Utiliza las etiquetas de los productos o Open Food Facts.",
+      "title": "Descubre el Green-Score",
+      "goal": "Consulta el Green-Score de al menos cinco alimentos que consumas, siempre que esa información esté disponible. Utiliza las etiquetas de los productos o Open Food Facts.",
       "whyItMatters": "La sostenibilidad medioambiental se ve influida por numerosas etapas de la producción y el procesamiento de los alimentos."
     },
     "M.B3.5": {
-      "title": "Intercambio de primer procesamiento",
+      "title": "Primer cambio de procesados",
       "goal": "Anota dos cambios relacionados con los alimentos procesados. Opciones válidas:\nBebida azucarada → Agua\nAperitivo azucarado → Fruta o frutos secos\nCereales azucarados → Avena o fruta\nComida precocinada → Comida casera\nCarne procesada → Legumbres",
       "whyItMatters": "Unas pequeñas modificaciones pueden reducir la dependencia de los alimentos altamente procesados, al tiempo que mejoran la calidad nutricional y reducen el impacto medioambiental."
     },
     "M.B4.1": {
-      "title": "Observatorio de Materiales de Embalaje",
+      "title": "Observador de envases",
       "goal": "Identifica el material de envase de al menos cinco productos alimenticios consumidos durante la semana. Entre los materiales más habituales se encuentran el plástico, el vidrio, el papel, el cartón, el aluminio y los materiales compuestos.",
       "whyItMatters": "Los distintos materiales de envasado presentan características medioambientales y vías de reciclaje diferentes."
     },
@@ -2720,28 +2720,28 @@
       "whyItMatters": "Los envases contienen información que los consumidores suelen pasar por alto."
     },
     "M.B5.1": {
-      "title": "Introducción al servicio inteligente",
-      "goal": "Registro 5: «Medio plato». Acciones guardadas. Cómo completarlo: Sírvete aproximadamente la mitad de lo que creas que vas a comer y solo repítete si sigues teniendo hambre.",
+      "title": "Sírvete con cabeza",
+      "goal": "Registra 5 comidas en las que te hayas servido una ración más pequeña. Cómo hacerlo: sírvete aproximadamente la mitad de lo que creas que vas a comer y repite solo si sigues teniendo hambre.",
       "whyItMatters": "A menudo, la gente sobreestima la cantidad de comida que necesita. Servir raciones iniciales más pequeñas puede reducir el desperdicio en el plato y ayudar a los consumidores a ajustar mejor las raciones a su apetito."
     },
     "M.B5.2": {
       "title": "El salvador de las sobras",
-      "goal": "Registro 3: Acciones de «Plato lleno» guardadas. Cómo completarlo: Guarda la comida cocinada que no te hayas terminado para una comida futura, en lugar de tirarla.",
+      "goal": "Registra 3 veces que hayas guardado sobras. Cómo hacerlo: guarda la comida cocinada que no te hayas terminado para otra comida, en lugar de tirarla.",
       "whyItMatters": "Las sobras son una de las principales fuentes de desperdicio alimentario evitable en los hogares. Las habilidades de gestión alimentaria, como el aprovechamiento de las sobras, son factores clave para reducir el desperdicio alimentario doméstico."
     },
     "M.B5.3": {
       "title": "Explorador de etiquetas de fecha",
-      "goal": "Registro 1: Acción «Consumo de productos caducados». Cómo llevarla a cabo: Consume de forma segura los alimentos que hayan superado su fecha de consumo preferente cuando sea adecuado.",
-      "whyItMatters": "Muchos alimentos aptos para el consumo se tiran porque los consumidores interpretan mal las etiquetas con las fechas. La confusión entre las fechas de «consumir preferentemente antes de» y las de «consumir antes de» contribuye de manera significativa al desperdicio evitable de alimentos."
+      "goal": "Aprovecha al menos 1 alimento pasada su fecha de consumo preferente y regístralo. Cómo hacerlo: comprueba que sigue en buen estado y cómelo solo si es seguro. No lo hagas con alimentos que hayan pasado su fecha de caducidad.",
+      "whyItMatters": "Muchos alimentos aptos para el consumo se tiran porque los consumidores interpretan mal las etiquetas con las fechas. La confusión entre las fechas de «consumir preferentemente antes de» y las de «fecha de caducidad» contribuye de manera significativa al desperdicio evitable de alimentos."
     },
     "M.B5.4": {
-      "title": "Almacenamiento más inteligente",
+      "title": "Conserva mejor",
       "goal": "Asegúrate de leer atentamente las instrucciones del envase sobre cómo conservar los alimentos una vez abierto el envase, al menos para cinco de los productos que hayas comprado.",
       "whyItMatters": "Un almacenamiento inadecuado provoca que los alimentos se echen a perder innecesariamente. El almacenamiento inadecuado es una de las principales causas del desperdicio de alimentos por parte de los consumidores."
     },
     "M.B5.5": {
-      "title": "Generador de coherencia",
-      "goal": "Anota al menos una acción para ahorrar comida en 4 días diferentes. Utiliza cualquiera de las tres acciones de seguimiento.",
+      "title": "Crea constancia",
+      "goal": "Registra al menos una acción para ahorrar comida en 4 días diferentes. Valen las tres: servirte una ración más pequeña, guardar o comer sobras, o aprovechar algo pasada su fecha de consumo preferente.",
       "whyItMatters": "Repetir pequeños gestos ayuda a crear hábitos a largo plazo. El desperdicio de alimentos está estrechamente relacionado con las rutinas diarias y los hábitos domésticos."
     },
     "M.B6.1": {
@@ -2755,8 +2755,8 @@
       "whyItMatters": "Las frutas y verduras aportan vitaminas, minerales, fibra y antioxidantes."
     },
     "M.B6.3": {
-      "title": "Mejora de la bebida",
-      "goal": "Registro 3: Sustitución de bebidas azucaradas por agua.",
+      "title": "Mejora tu bebida",
+      "goal": "Registra 3 cambios de bebida azucarada por agua.",
       "whyItMatters": "Las bebidas azucaradas son uno de los principales factores que contribuyen a la ingesta de azúcares libres."
     },
     "M.B6.4": {
@@ -2765,13 +2765,13 @@
       "whyItMatters": "Los cereales integrales aportan fibra y otros nutrientes que, a menudo, se eliminan durante el proceso de refinado."
     },
     "M.B6.5": {
-      "title": "Cambio inteligente de tentempiés",
-      "goal": "Registro 5: Aperitivos → Sustituciones por fruta o frutos secos.",
+      "title": "Picoteo inteligente",
+      "goal": "Registra 5 cambios de aperitivo por fruta o frutos secos.",
       "whyItMatters": "La fruta y los frutos secos suelen aportar más fibra, vitaminas y minerales que los aperitivos azucarados."
     },
     "M.I1.1": {
       "title": "Generador de intercambios sostenibles",
-      "goal": "Anota las 4 sustituciones de proteínas. Utiliza cualquiera de las sustituciones disponibles: ternera → cerdo, ternera → pollo, ternera → legumbres, cerdo → pollo, cerdo → legumbres o pollo → legumbres.",
+      "goal": "Registra 4 cambios de proteínas. Utiliza cualquiera de los cambios disponibles: ternera → cerdo, ternera → pollo, ternera → legumbres, cerdo → pollo, cerdo → legumbres o pollo → legumbres.",
       "whyItMatters": "La sustitución repetida contribuye a establecer opciones proteicas más sostenibles."
     },
     "M.I1.2": {
@@ -2800,7 +2800,7 @@
       "whyItMatters": "Comprender los patrones de abastecimiento ayuda a los consumidores a conocer mejor las cadenas de suministro alimentarias."
     },
     "M.I2.2": {
-      "title": "Planificador semanal de temporadas",
+      "title": "Semana de temporada",
       "goal": "Incluye ingredientes de temporada en al menos 8 comidas.",
       "whyItMatters": "La estacionalidad puede influir en los impactos medioambientales asociados al almacenamiento y al transporte."
     },
@@ -2810,7 +2810,7 @@
       "whyItMatters": "Las etiquetas de certificación pueden ayudar a identificar sistemas de producción alternativos."
     },
     "M.I2.4": {
-      "title": "Sistema de seguimiento de información de productos",
+      "title": "Rastreador de información de productos",
       "goal": "Anota al menos dos datos relacionados con la sostenibilidad de cinco productos que hayas consumido. Ejemplos: origen o certificación."
     },
     "M.I2.5": {
@@ -2820,7 +2820,7 @@
     },
     "M.I3.1": {
       "title": "Decisión basada en datos de producción",
-      "goal": "Utiliza la clasificación NOVA, el Green-Score o la información de la lista de ingredientes para orientar al menos cinco decisiones de compra. ¿Dónde puedo encontrar esta información? Consulta el envase, Open Food Facts o las aplicaciones de escaneo de alimentos.",
+      "goal": "Utiliza la clasificación NOVA, el Green-Score o la información de la lista de ingredientes para orientar al menos cinco decisiones de compra. Consulta el envase, Open Food Facts o las aplicaciones de escaneo de alimentos.",
       "whyItMatters": "La información relacionada con la producción cobra sentido cuando influye en las decisiones."
     },
     "M.I3.2": {
@@ -2829,7 +2829,7 @@
       "whyItMatters": "Los alimentos de una misma categoría pueden presentar diferencias sustanciales en cuanto a su grado de elaboración."
     },
     "M.I3.3": {
-      "title": "Semana de la acción para reducir el consumo de recursos",
+      "title": "Semana con menos procesados",
       "goal": "Anota 4 cambios relacionados con el procesamiento de los alimentos. Opciones válidas:\nBebida azucarada → Agua\nAperitivo azucarado → Fruta o frutos secos\nCereales azucarados → Avena/fruta\nComida precocinada → Comida casera\nCarne procesada → Legumbres",
       "whyItMatters": "La concienciación cobra sentido cuando se traduce en elecciones alimentarias concretas."
     },
@@ -2845,11 +2845,11 @@
     },
     "M.I4.1": {
       "title": "Decisiones basadas en la información del envase",
-      "goal": "Ten en cuenta las características del embalaje a la hora de tomar al menos tres decisiones de compra. Utiliza las etiquetas del embalaje, la información sobre reciclaje y los símbolos de identificación de materiales.",
+      "goal": "Ten en cuenta las características del envase a la hora de tomar al menos tres decisiones de compra. Utiliza las etiquetas del envase, la información sobre reciclaje y los símbolos de identificación de materiales.",
       "whyItMatters": "Las decisiones de los consumidores pueden contribuir a fomentar sistemas de envasado que utilicen los recursos de forma más eficiente. Reducir los envases innecesarios es la primera prioridad de la jerarquía europea de envases."
     },
     "M.I4.2": {
-      "title": "Herramienta de seguimiento de la reciclabilidad",
+      "title": "Rastreador de reciclabilidad",
       "goal": "Determina si, según la información facilitada, al menos diez envases de alimentos parecen fáciles o difíciles de reciclar.",
       "whyItMatters": "La reciclabilidad varía considerablemente según el tipo de envase. Los envases que no pueden reutilizarse ni reciclarse se convierten en un recurso perdido, en lugar de en un material valioso."
     },
@@ -2871,7 +2871,7 @@
     "M.I5.1": {
       "title": "El hábito de planificar las comidas",
       "goal": "Elabora un plan de comidas antes de hacer la compra principal.",
-      "whyItMatters": "La planificación reduce las compras excesivas y el caducamiento de los productos."
+      "whyItMatters": "La planificación reduce las compras excesivas y la caducidad de los productos."
     },
     "M.I5.2": {
       "title": "Primero, las sobras",
@@ -2880,22 +2880,22 @@
     },
     "M.I5.3": {
       "title": "Rutina de revisión de la nevera",
-      "goal": "Revisa la nevera o la despensa antes de ir a hacer la compra grande. Registra 1 acción «Revisión de nevera/despensa».",
+      "goal": "Revisa la nevera o la despensa antes de hacer la compra principal y regístralo.",
       "whyItMatters": "A menudo, los consumidores compran productos que ya tienen."
     },
     "M.I5.4": {
-      "title": "Portion Control Pro",
-      "goal": "Registra al menos 3 acciones de «Medio plato ahorrado». Cómo hacerlo: empieza cada comida con una ración más pequeña y sírvete más solo si es necesario. Si consigues ahorrar comida de esta forma, registra una acción de «Medio plato ahorrado».",
+      "title": "Experto en raciones",
+      "goal": "Registra al menos 3 comidas en las que te hayas servido una ración más pequeña. Cómo hacerlo: empieza cada comida con una ración más pequeña y sírvete más solo si es necesario. Si así consigues ahorrar comida, regístralo.",
       "whyItMatters": "Servir raciones excesivas es una causa habitual del desperdicio de comida en el plato. El tamaño de las raciones es un factor importante que influye en el desperdicio de alimentos."
     },
     "M.I5.5": {
       "title": "El campeón de las sobras",
-      "goal": "Registra al menos 3 acciones de «Plato lleno ahorrado». Cómo hacerlo: guarda las sobras de comida o los ingredientes para consumirlos más adelante, en lugar de tirarlos. Si consigues comerte una comida completa con las sobras, puedes registrar una acción de «Plato lleno ahorrado».",
+      "goal": "Registra al menos 3 raciones de sobras aprovechadas. Cómo hacerlo: guarda las sobras o los ingredientes para consumirlos más adelante, en lugar de tirarlos. Si consigues hacer una comida completa con sobras, también puedes registrarla.",
       "whyItMatters": "Muchos alimentos acaban convirtiéndose en residuos porque no se reutilizan. Aprovechar las sobras es una estrategia eficaz para reducir el desperdicio alimentario doméstico."
     },
     "M.I6.1": {
-      "title": "Sustituto de la carne procesada",
-      "goal": "Registro 2: Sustituciones de carne procesada por legumbres.",
+      "title": "Sustituye la carne procesada",
+      "goal": "Registra 2 cambios de carne procesada por legumbres.",
       "whyItMatters": "Las legumbres aportan proteínas y fibra, mientras que el consumo de carne procesada debe limitarse por motivos de salud."
     },
     "M.I6.2": {
@@ -2996,14 +2996,14 @@
       "whyItMatters": "Los consumidores se enfrentan cada vez más a múltiples indicadores y deben decidir cómo utilizarlos."
     },
     "CH.A4.1": {
-      "title": "El dilema del embalaje",
-      "task": "Busca un producto con un embalaje muy elaborado y analiza si ese embalaje adicional podría estar justificado.",
+      "title": "El dilema de los envases",
+      "task": "Busca un producto con un envase muy elaborado y analiza si ese envase adicional podría estar justificado.",
       "whyItMatters": "Los envases deben reducir al mínimo el uso de materiales sin comprometer la seguridad alimentaria ni aumentar el desperdicio de alimentos."
     },
     "CH.A4.2": {
       "title": "¿Cuál es más sostenible?",
       "task": "Compara dos materiales de envasado utilizados para el mismo tipo de alimento y reflexiona sobre si es posible determinar una única opción «óptima».",
-      "whyItMatters": "No existe ningún material de embalaje que sea, de forma general, la opción más sostenible en todas las situaciones."
+      "whyItMatters": "No existe ningún material de envase que sea, de forma general, la opción más sostenible en todas las situaciones."
     },
     "CH.A4.3": {
       "title": "Reflexión sobre la economía circular",
@@ -3061,7 +3061,7 @@
       "whyItMatters": "No todos los alimentos contribuyen por igual a la calidad nutricional."
     },
     "CH.A6.4": {
-      "title": "Auditoría Rainbow",
+      "title": "Auditoría arcoíris",
       "task": "Repasa las comidas de ayer y cuenta cuántos colores diferentes de frutas y verduras has consumido.",
       "whyItMatters": "La diversidad alimentaria favorece la ingesta de micronutrientes."
     },
@@ -3076,7 +3076,7 @@
       "whyItMatters": "Las distintas fuentes de proteínas tienen un impacto medioambiental muy diferente."
     },
     "CH.B1.2": {
-      "title": "Encuentra tres fuentes de proteínas que no sean de origen animal",
+      "title": "Encuentra tres proteínas sin carne",
       "task": "Abre la nevera, la despensa o el armario de la cocina e identifica tres alimentos que contengan proteínas pero que no sean carne.",
       "whyItMatters": "Las proteínas se encuentran en muchos alimentos, además de la carne."
     },
@@ -3101,7 +3101,7 @@
       "whyItMatters": "Las etiquetas de los alimentos contienen información valiosa que puede ayudar a los consumidores a comprender mejor los productos alimenticios y a tomar decisiones con conocimiento de causa. El origen de los alimentos puede aportar información útil sobre la trazabilidad y la sostenibilidad."
     },
     "CH.B2.2": {
-      "title": "Detective rural",
+      "title": "Detective del país de origen",
       "task": "Fíjate en tres productos alimenticios que tengas en la cocina e identifica dónde se han producido.",
       "whyItMatters": "Los alimentos suelen recorrer largas distancias antes de llegar a los consumidores. El transporte mundial de alimentos genera aproximadamente 3.000 millones de toneladas de emisiones equivalentes de CO₂ al año."
     },
@@ -3141,7 +3141,7 @@
       "whyItMatters": "La elaboración de alimentos suele implicar múltiples etapas de transformación que los consumidores nunca llegan a ver."
     },
     "CH.B3.5": {
-      "title": "Tres marcas, tres historias",
+      "title": "Tres etiquetas, tres historias",
       "task": "Busca un producto en el que figuren al menos dos de los siguientes indicadores: Nutri-Score, la clasificación NOVA o Green-Score. Entiende qué pretende medir cada indicador.",
       "whyItMatters": "Las distintas etiquetas transmiten distintos tipos de información."
     },
@@ -3153,7 +3153,7 @@
     "CH.B4.2": {
       "title": "Identifica la función del envase",
       "task": "Elige un envase alimentario e identifica la función principal que cumple. ¿Se trata principalmente de proteger el alimento, prolongar su vida útil, proporcionar información, facilitar su transporte o permitir su reutilización?",
-      "whyItMatters": "El embalaje suele cumplir varias funciones a la vez."
+      "whyItMatters": "El envase suele cumplir varias funciones a la vez."
     },
     "CH.B4.3": {
       "title": "¿Se puede reciclar?",
@@ -3161,7 +3161,7 @@
       "whyItMatters": "Los consumidores suelen malinterpretar las normas sobre la eliminación de envases. Una clasificación correcta mejora la eficiencia del reciclaje y la recuperación de materiales."
     },
     "CH.B4.4": {
-      "title": "Desmontando los mitos sobre el embalaje",
+      "title": "Desmontando los mitos sobre los envases",
       "task": "Pregúntate si un menor uso de envases es siempre más sostenible. Toma como ejemplo un producto alimenticio.",
       "whyItMatters": "La reducción de los envases no siempre es beneficiosa para el medio ambiente. Los envases que evitan que los alimentos se echen a perder pueden, en ocasiones, aportar mayores beneficios medioambientales que la eliminación total de los envases."
     },
@@ -3171,7 +3171,7 @@
       "whyItMatters": "La reutilización prolonga la vida útil de los materiales. Los sistemas de reutilización mantienen los materiales en circulación durante más tiempo y reducen la demanda de recursos vírgenes."
     },
     "CH.B5.1": {
-      "title": "¿«Consumir preferentemente antes de» o «Consumir antes de»?",
+      "title": "¿«Consumir preferentemente antes de» o «Fecha de caducidad»?",
       "task": "Elige cinco productos alimenticios de tu cocina e identifica si llevan una fecha de consumo preferente o una fecha límite de consumo. Comprende la diferencia entre ambas.",
       "whyItMatters": "Muchos consumidores confunden las etiquetas con la fecha de caducidad y tiran alimentos que aún se pueden comer sin necesidad."
     },
@@ -3221,7 +3221,7 @@
       "whyItMatters": "Las declaraciones nutricionales deben cumplir unos criterios específicos."
     },
     "CH.I1.1": {
-      "title": "Prueba un nuevo ritmo",
+      "title": "Prueba una nueva legumbre",
       "task": "Elige una legumbre que comas muy pocas veces o que nunca comas. Pruébala por primera vez o prepárala de una forma diferente.",
       "whyItMatters": "Las legumbres se encuentran entre los alimentos ricos en proteínas más sostenibles que existen."
     },
@@ -3246,7 +3246,7 @@
       "whyItMatters": "Las habilidades culinarias facilitan el cambio de hábitos alimenticios."
     },
     "CH.I2.1": {
-      "title": "Investigador de las «millas alimentarias»",
+      "title": "Investigador de los «kilómetros alimentarios»",
       "task": "Elige un producto alimenticio y calcula la distancia que ha recorrido antes de llegar a tu mesa, basándote en el país de origen que figura en el envase.",
       "whyItMatters": "El transporte contribuye a la huella medioambiental de los alimentos."
     },
@@ -3313,10 +3313,10 @@
     "CH.I4.4": {
       "title": "Explorador de envases inteligentes",
       "task": "Busca un envase que incluya un indicador de frescura, un indicador de temperatura o una función de trazabilidad, y averigua qué problema está pensado para resolver.",
-      "whyItMatters": "El embalaje se utiliza cada vez más para transmitir información y reducir los residuos. Los embalajes inteligentes pueden supervisar o transmitir información sobre la calidad y el estado de los alimentos."
+      "whyItMatters": "El envase se utiliza cada vez más para transmitir información y reducir los residuos. Los envases inteligentes pueden supervisar o transmitir información sobre la calidad y el estado de los alimentos."
     },
     "CH.I4.5": {
-      "title": "La característica más importante del embalaje",
+      "title": "La característica más importante del envase",
       "task": "Elige un producto alimenticio y decide qué función del envase es la más importante para ese producto: protección, información, comodidad, prolongación de la vida útil, reciclabilidad o reutilización.",
       "whyItMatters": "Los envases deben conciliar la seguridad alimentaria, la conservación y el respeto al medio ambiente."
     },
@@ -3327,7 +3327,7 @@
     },
     "CH.I5.2": {
       "title": "Comprobación de la trampa de promoción",
-      "task": "Piensa en alguna oferta reciente del tipo «compra uno y llévate otro gratis», un paquete múltiple o una compra al por mayor.",
+      "task": "Piensa en alguna oferta reciente del tipo «2x1», un paquete múltiple o una compra al por mayor.",
       "whyItMatters": "Las ofertas especiales pueden, en ocasiones, animar a los consumidores a comprar más de lo que necesitan."
     },
     "CH.I5.3": {
@@ -3346,7 +3346,7 @@
       "whyItMatters": "El desperdicio de alimentos suele ser evitable cuando se identifican las causas subyacentes."
     },
     "CH.I6.1": {
-      "title": "Sello de cereales integrales",
+      "title": "Comprobación de cereales integrales",
       "task": "Examina la lista de ingredientes de un producto etiquetado como «de grano integral» y comprueba si realmente se trata de un producto de grano integral. El grano integral debe ser el primer ingrediente de la lista.",
       "whyItMatters": "Las indicaciones que figuran en los envases pueden resultar engañosas."
     },
@@ -3356,7 +3356,7 @@
       "whyItMatters": "Las bebidas son una de las principales fuentes de azúcares libres."
     },
     "CH.I6.3": {
-      "title": "Fat Explorer",
+      "title": "Explorador de grasas",
       "task": "Busca en tu cocina un alimento que sea principalmente una fuente de grasas insaturadas y otro que sea principalmente una fuente de grasas saturadas.",
       "whyItMatters": "Las distintas grasas influyen de forma diferente en la salud."
     },
@@ -3574,32 +3574,32 @@
     },
     "QUEST.PACKAGING.BEGINNER.1": {
       "name": "Por qué importan los envases",
-      "title": "Embalaje - Nivel principiante",
+      "title": "Envases - Nivel principiante",
       "description": "Descubre cómo los envases protegen los alimentos y evitan que se estropeen. Un buen envase puede favorecer tanto la seguridad alimentaria como la sostenibilidad."
     },
     "QUEST.PACKAGING.BEGINNER.2": {
       "name": "Úsalo de nuevo",
-      "title": "Embalaje - Nivel principiante",
+      "title": "Envases - Nivel principiante",
       "description": "Descubre cómo los sistemas de envases reutilizables reducen los residuos. Pequeños gestos de reutilización pueden ayudar a conservar los recursos y a reducir el impacto medioambiental."
     },
     "QUEST.PACKAGING.INTERMEDIATE.1": {
       "name": "Envases con propósito",
-      "title": "Embalaje - Nivel intermedio",
+      "title": "Envases - Nivel intermedio",
       "description": "Descubre cómo influyen los distintos materiales de envasado en el desperdicio de alimentos, el uso de recursos y la reciclabilidad. Los envases sostenibles implican compensaciones que no siempre son evidentes."
     },
     "QUEST.PACKAGING.INTERMEDIATE.2": {
       "name": "Reutiliza para reducir",
-      "title": "Embalaje - Nivel intermedio",
+      "title": "Envases - Nivel intermedio",
       "description": "Descubre cómo funcionan en la práctica los sistemas de devolución, rellenado y reutilización. La participación de los consumidores es clave para que estos sistemas sean eficaces."
     },
     "QUEST.PACKAGING.ADVANCED.1": {
       "name": "Piensa en ciclos de vida",
-      "title": "Embalaje - Avanzado",
+      "title": "Envases - Nivel avanzado",
       "description": "Comprende los envases desde la perspectiva de su ciclo de vida. La opción más sostenible suele depender del producto, de su vida útil y de cómo se utilice el envase."
     },
     "QUEST.PACKAGING.ADVANCED.2": {
       "name": "Domina los envases circulares",
-      "title": "Embalaje - Avanzado",
+      "title": "Envases - Nivel avanzado",
       "description": "Explora cómo los envases reutilizables contribuyen a los objetivos de la economía circular. Comprender los sistemas de reutilización ayuda a fomentar hábitos de consumo más sostenibles."
     },
     "QUEST.FOOD_WASTE.BEGINNER.1": {
@@ -3796,24 +3796,24 @@
       "description": "Personaliza a Foody con un accesorio."
     },
     "CURIOUS_FOODIE": {
-      "name": "Foodie curioso",
+      "name": "Amante de la comida curiosa",
       "description": "Consulta 5 datos alimentarios."
     },
     "BRAINY": {
       "name": "Cerebrito",
-      "description": "Responde correctamente a 10 cuestionarios."
+      "description": "Responde correctamente a 10 quizzes."
     },
     "MISSIONARY": {
-      "name": "Maestro de misiones",
+      "name": "Iniciado en misiones",
       "description": "Completa 3 misiones."
     },
     "ADVENTURER": {
       "name": "Aventurero",
-      "description": "Completa 1 aventura."
+      "description": "Completa 1 misión principal."
     },
     "LEGENDARY_ADVENTURER": {
       "name": "Aventurero legendario",
-      "description": "Completa 5 aventuras."
+      "description": "Completa 5 misiones principales."
     },
     "SURVEY_BEGINNER": {
       "name": "Principiante en encuestas",
