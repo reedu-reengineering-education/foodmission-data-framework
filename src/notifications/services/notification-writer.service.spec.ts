@@ -12,9 +12,15 @@ import { NotificationWriterService } from './notification-writer.service';
 describe('NotificationWriterService', () => {
   const createMany = jest.fn();
   const findUnique = jest.fn();
+  const questFindUnique = jest.fn();
+  const missionFindUnique = jest.fn();
+  const rewardFindFirst = jest.fn();
   const prisma = {
     notification: { createMany },
     userEvent: { findUnique },
+    quest: { findUnique: questFindUnique },
+    mission: { findUnique: missionFindUnique },
+    reward: { findFirst: rewardFindFirst },
   } as unknown as PrismaService;
   let queue: AfterCommitQueue;
   let schedule: jest.SpyInstance;
@@ -38,6 +44,9 @@ describe('NotificationWriterService', () => {
   beforeEach(() => {
     createMany.mockReset().mockResolvedValue({ count: 1 });
     findUnique.mockReset().mockResolvedValue({ id: 'evt-1' });
+    questFindUnique.mockReset().mockResolvedValue({ reward: null });
+    missionFindUnique.mockReset().mockResolvedValue(null);
+    rewardFindFirst.mockReset().mockResolvedValue(null);
     queue = new AfterCommitQueue();
     // Captured, not run: the queue's own backoff is covered by its spec.
     schedule = jest.spyOn(queue, 'schedule').mockImplementation(() => {});
@@ -58,6 +67,62 @@ describe('NotificationWriterService', () => {
         ],
         skipDuplicates: true,
       });
+    });
+
+    function writtenData(): Record<string, unknown> {
+      const [{ data }] = createMany.mock.calls[0] as [
+        { data: { data: Record<string, unknown> }[] },
+      ];
+      return data[0].data;
+    }
+
+    it('adds the catalog reward of a completed item', async () => {
+      questFindUnique.mockResolvedValue({ reward: { xp: 50, points: null } });
+      await writer.createForEvent(event);
+      expect(questFindUnique).toHaveBeenCalledWith({
+        where: { id: 'q1' },
+        select: { reward: { select: { xp: true, points: true } } },
+      });
+      expect(writtenData()).toEqual({
+        questId: 'q1',
+        questCode: 'Q1',
+        reward: { xp: 50, points: 0 },
+      });
+    });
+
+    it('leaves reward out when the item pays nothing', async () => {
+      questFindUnique.mockResolvedValue({ reward: { xp: 0, points: null } });
+      await writer.createForEvent(event);
+      expect(writtenData()).not.toHaveProperty('reward');
+    });
+
+    it('reads a badge reward the way the badge was paid', async () => {
+      rewardFindFirst.mockResolvedValue({ xp: 20, points: 5 });
+      await writer.createForEvent({
+        ...event,
+        eventType: EventType.BADGE_EARNED,
+        metadata: { badgeId: 'b1', badgeCode: 'B1' },
+      });
+      expect(rewardFindFirst).toHaveBeenCalledWith({
+        where: { badgeId: 'b1' },
+        select: { xp: true, points: true },
+        orderBy: { createdAt: 'asc' },
+      });
+      expect(writtenData()).toEqual({
+        badgeId: 'b1',
+        badgeCode: 'B1',
+        reward: { xp: 20, points: 5 },
+      });
+    });
+
+    it('looks up no reward for a failure', async () => {
+      await writer.createForEvent({
+        ...event,
+        eventType: EventType.MISSION_FAILED,
+        metadata: { missionId: 'm1', missionCode: 'M1' },
+      });
+      expect(missionFindUnique).not.toHaveBeenCalled();
+      expect(writtenData()).toEqual({ missionId: 'm1', missionCode: 'M1' });
     });
 
     it('reports false when the row already existed', async () => {

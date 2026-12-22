@@ -2,11 +2,14 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Prisma, UserEvent } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { AfterCommitQueue } from '../../common/after-commit/after-commit.queue';
+import { EventType } from '../../events/event-types';
 import { userEventEvaluationFailuresTotal } from '../../events/user-event.metrics';
 import {
   buildNotificationData,
   NOTIFIABLE_EVENT_TYPES,
 } from '../notification-types';
+
+type RewardAmounts = { xp: number | null; points: number | null };
 
 type NotifiableEvent = Pick<
   UserEvent,
@@ -58,18 +61,95 @@ export class NotificationWriterService {
     if (!NOTIFIABLE_EVENT_TYPES.has(event.eventType)) {
       return false;
     }
+    const data = buildNotificationData(event.metadata);
+    const reward = await this.loadReward(event.eventType, data);
+    if (reward) {
+      data.reward = reward;
+    }
     const { count } = await this.prisma.notification.createMany({
       data: [
         {
           userId: event.userId,
           type: event.eventType,
-          data: buildNotificationData(event.metadata),
+          data,
           eventId: event.id,
         },
       ],
       skipDuplicates: true,
     });
     return count > 0;
+  }
+
+  /**
+   * The catalog reward of a completed or earned item, so the client can
+   * animate the amounts without digging through wallet events. Read from the
+   * catalog, the same source the payment reads, because a mission, challenge
+   * or quest is paid after its commit and may not be paid yet here. Null for
+   * types that pay nothing and for items without xp or points.
+   */
+  private async loadReward(
+    eventType: string,
+    data: Prisma.JsonObject,
+  ): Promise<{ xp: number; points: number } | null> {
+    const id = (key: string): string | null =>
+      typeof data[key] === 'string' ? data[key] : null;
+    const select = { reward: { select: { xp: true, points: true } } };
+
+    let reward: RewardAmounts | null | undefined = null;
+    switch (eventType) {
+      case EventType.MISSION_COMPLETED: {
+        const missionId = id('missionId');
+        reward = missionId
+          ? (
+              await this.prisma.mission.findUnique({
+                where: { id: missionId },
+                select,
+              })
+            )?.reward
+          : null;
+        break;
+      }
+      case EventType.CHALLENGE_COMPLETED: {
+        const challengeId = id('challengeId');
+        reward = challengeId
+          ? (
+              await this.prisma.challenge.findUnique({
+                where: { id: challengeId },
+                select,
+              })
+            )?.reward
+          : null;
+        break;
+      }
+      case EventType.QUEST_COMPLETED: {
+        const questId = id('questId');
+        reward = questId
+          ? (
+              await this.prisma.quest.findUnique({
+                where: { id: questId },
+                select,
+              })
+            )?.reward
+          : null;
+        break;
+      }
+      case EventType.BADGE_EARNED: {
+        // Same pick as BadgeRulesService.loadReward, which paid it.
+        const badgeId = id('badgeId');
+        reward = badgeId
+          ? await this.prisma.reward.findFirst({
+              where: { badgeId },
+              select: { xp: true, points: true },
+              orderBy: { createdAt: 'asc' },
+            })
+          : null;
+        break;
+      }
+    }
+
+    const xp = reward?.xp ?? 0;
+    const points = reward?.points ?? 0;
+    return xp || points ? { xp, points } : null;
   }
 
   private async createSafely(event: NotifiableEvent): Promise<void> {
