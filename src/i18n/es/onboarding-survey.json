@@ -1,6 +1,7 @@
 {
   "meta": {
-    "locale": "es"
+    "locale": "es",
+    "lastImportedAt": "2026-12-22T11:41:53.718Z"
   },
   "questions": {
     "weeklyMeatConsumption": {
@@ -72,13 +73,13 @@
       }
     },
     "sustainabilityLabelFamiliarity": {
-      "text": "¿En qué medida estás familiarizado/a con las etiquetas y declaraciones relacionadas con la sostenibilidad?",
+      "text": "¿En qué medida estás familiarizado con las etiquetas y declaraciones relacionadas con la sostenibilidad?",
       "options": {
-        "NOT_FAMILIAR": "Nada familiarizado/a",
-        "SLIGHTLY_FAMILIAR": "Poco familiarizado/a",
-        "MODERATELY_FAMILIAR": "Moderadamente familiarizado/a",
-        "FAMILIAR": "Familiarizado/a",
-        "VERY_FAMILIAR": "Muy familiarizado/a"
+        "NOT_FAMILIAR": "Nada familiarizado",
+        "SLIGHTLY_FAMILIAR": "Poco familiarizado",
+        "MODERATELY_FAMILIAR": "Moderadamente familiarizado",
+        "FAMILIAR": "Familiarizado",
+        "VERY_FAMILIAR": "Muy familiarizado"
       }
     },
     "productionMethodsInfluence": {
