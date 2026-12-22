@@ -466,4 +466,17 @@ describe('UserProfilesService updateProfile gamification', () => {
       expect(setLevelsOrder).toBeGreaterThan(onboardingOrder);
     });
   });
+
+  describe('deleteUserByKeycloakId', () => {
+    it('succeeds without deleting anything when the user is already gone', async () => {
+      // e.g. deleteUserById removed the local row before deleting in Keycloak,
+      // which then sends the delete webhook back.
+      (userRepository.findByKeycloakId as jest.Mock).mockResolvedValue(null);
+
+      await expect(
+        service.deleteUserByKeycloakId('kc-gone'),
+      ).resolves.toBeUndefined();
+      expect(userRepository.remove).not.toHaveBeenCalled();
+    });
+  });
 });
