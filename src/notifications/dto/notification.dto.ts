@@ -23,8 +23,12 @@ export class NotificationDto {
 
   @ApiProperty({
     description:
-      'Ids and codes to render from; no prose, the client translates. Keys by type: missionId/missionCode, challengeId/challengeCode, questId/questCode, badgeId/badgeCode, dimensionCode/from/to.',
-    example: { questId: 'b2c1…', questCode: 'QUEST_PLANT_POWER' },
+      'Ids and codes to render from; no prose, the client translates. Keys by type: missionId/missionCode, challengeId/challengeCode, questId/questCode, badgeId/badgeCode, dimensionCode/from/to. MISSION_COMPLETED, CHALLENGE_COMPLETED, QUEST_COMPLETED and BADGE_EARNED also carry reward: { xp, points } when the item pays any (missing amounts are 0); without a reward the key is absent.',
+    example: {
+      questId: 'b2c1…',
+      questCode: 'QUEST_PLANT_POWER',
+      reward: { xp: 50, points: 10 },
+    },
     type: 'object',
     additionalProperties: true,
   })
