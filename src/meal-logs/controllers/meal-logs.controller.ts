@@ -50,10 +50,12 @@ export class MealLogsController {
       'reporting diet, nutrition and food waste facts (flags) and substitutions (swaps) without one. ' +
       'Flags and swaps are given as the event types they record (e.g. MEAL_VEGAN, ' +
       'NUTRITION_WHOLEGRAIN_CHOSEN, FOOD_WASTE_FULL_PLATE_SAVED, SWAP_BEEF_TO_LEGUMES). Records MEAL_LOGGED plus one event per reported flag ' +
-      'and swap — MEAL_VEGAN also records MEAL_MEAT_FREE. With a mealId, flags are ' +
+      'and swap — MEAL_VEGAN also records MEAL_MEAT_FREE, MEAL_LEGUME_CONSUMED also ' +
+      'records MEAL_PLANT_PROTEIN_CONSUMED. With a mealId, flags are ' +
       'also derived from the meal items (NEVO foods and OpenFoodFacts products): ' +
       'MEAL_MEAT_CONSUMED, MEAL_MEAT_FREE, MEAL_VEGAN, MEAL_LEGUME_CONSUMED, ' +
-      'MEAL_ANCIENT_GRAIN and MEAL_CERTIFIED_PRODUCT. A derived flag that ' +
+      'MEAL_PLANT_PROTEIN_CONSUMED, MEAL_ANCIENT_GRAIN and MEAL_CERTIFIED_PRODUCT. ' +
+      'A derived flag that ' +
       'contradicts a reported one is dropped. With draft: true the log is ' +
       'staged instead: it is stored as DRAFT with the derived flags (also in ' +
       'derivedFlags) and records nothing until POST /meal-logs/:id/confirm.',

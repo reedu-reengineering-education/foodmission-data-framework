@@ -8,7 +8,10 @@
  * - meat counts meat, poultry, fish and seafood, not derivatives (gelatin,
  *   stock) — those only make a product non-vegetarian;
  * - legumes are pulses, peas, green and broad beans, peanuts (incl. peanut
- *   butter) and soy/pulse foods (tofu, tempeh, hummus), not soy drinks or sauce.
+ *   butter) and soy/pulse foods (tofu, tempeh, hummus), not soy drinks or sauce;
+ * - plant proteins are legumes plus vegan seitan and mycoprotein (Quorn);
+ *   nuts, seeds, eggs and dairy don't count. The vegan check needs the diet
+ *   tags, so it is made in `itemFacts`; here only the category is read.
  */
 
 /** Parents OFF puts every meat, fish or seafood product (and meal) under. */
@@ -68,6 +71,14 @@ const NOT_LEGUME_CATEGORIES: ReadonlySet<string> = new Set([
   'en:soy-yogurts',
 ]);
 
+/** Plant proteins that aren't legumes. Legumes count as plant protein too. */
+const OTHER_PLANT_PROTEIN_CATEGORIES: ReadonlySet<string> = new Set([
+  'en:seitan',
+  'en:seitan-patties',
+  'en:plant-based-sausage-with-wheat-or-seitan',
+  'en:meat-analogues-from-mycoproteins',
+]);
+
 const ANCIENT_GRAIN_CATEGORIES: ReadonlySet<string> = new Set([
   'en:quinoa',
   'en:quinoas',
@@ -86,6 +97,8 @@ const ANCIENT_GRAIN_CATEGORIES: ReadonlySet<string> = new Set([
 export interface OffCategoryFacts {
   meat: boolean;
   legume: boolean;
+  /** Seitan or mycoprotein category; plant protein only if also vegan. */
+  otherPlantProtein: boolean;
   ancientGrain: boolean;
 }
 
@@ -97,6 +110,7 @@ export function offCategoryFacts(
   return {
     meat: has(MEAT_CATEGORIES),
     legume: has(LEGUME_CATEGORIES) && !has(NOT_LEGUME_CATEGORIES),
+    otherPlantProtein: has(OTHER_PLANT_PROTEIN_CATEGORIES),
     ancientGrain: has(ANCIENT_GRAIN_CATEGORIES),
   };
 }

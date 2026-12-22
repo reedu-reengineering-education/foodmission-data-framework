@@ -28,6 +28,19 @@ export const ANCIENT_GRAIN_NEVO_CODES: ReadonlySet<number> = new Set([
   5576, 5577, 5582,
 ]);
 
+/**
+ * NEVO foods that count as plant protein without being legumes: seitan and
+ * mycoprotein (Quorn), when the food is vegan (NEVO's mycoprotein foods
+ * contain egg, so today only seitan counts). Legumes count as plant protein
+ * too. NEVO has no field for it, so the codes are listed by hand.
+ */
+export const OTHER_PLANT_PROTEIN_NEVO_CODES: ReadonlySet<number> = new Set([
+  // Seitan seasoned
+  1458,
+  // Minced meat, pieces/chunks vegetarian based on mycoprotein
+  2030, 2031,
+]);
+
 /** The parts of a meal item (with its food relation) the derivation reads. */
 export interface DerivableMealItem {
   genericFood: Pick<
@@ -51,6 +64,7 @@ export interface ItemFacts {
   vegetarian: boolean | null;
   vegan: boolean | null;
   legume: boolean;
+  plantProtein: boolean;
   ancientGrain: boolean;
   certified: boolean;
 }
@@ -60,6 +74,7 @@ const UNKNOWN_ITEM: ItemFacts = {
   vegetarian: null,
   vegan: null,
   legume: false,
+  plantProtein: false,
   ancientGrain: false,
   certified: false,
 };
@@ -80,6 +95,9 @@ export function itemFacts(
       vegetarian: food.vegetarian,
       vegan: food.vegan,
       legume: food.legume,
+      plantProtein:
+        food.legume ||
+        (food.vegan && OTHER_PLANT_PROTEIN_NEVO_CODES.has(food.nevoCode)),
       ancientGrain: ANCIENT_GRAIN_NEVO_CODES.has(food.nevoCode),
       certified: false,
     };
@@ -100,7 +118,8 @@ export function itemFacts(
   // that kept the flags but not the tags).
   const isVegan = diet.isVegan ?? product.isVegan;
   const isVegetarian = diet.isVegetarian ?? product.isVegetarian;
-  const { meat, legume, ancientGrain } = offCategoryFacts(categories);
+  const { meat, legume, otherPlantProtein, ancientGrain } =
+    offCategoryFacts(categories);
 
   return {
     meat,
@@ -108,14 +127,16 @@ export function itemFacts(
     vegetarian: meat ? false : isVegetarian,
     vegan: meat ? false : isVegan,
     legume,
+    // Seitan and mycoprotein count only when vegan (some Quorn has egg).
+    plantProtein: legume || (otherPlantProtein && !meat && isVegan === true),
     ancientGrain,
     certified: labels.some(isCertifiedLabel),
   };
 }
 
 /**
- * Meal flags implied by a meal's items. "Any" flags (meat, legume, ancient
- * grain, certified) need one item; meat-free and vegan need every item to be
+ * Meal flags implied by a meal's items. "Any" flags (meat, legume, plant
+ * protein, ancient grain, certified) need one item; meat-free and vegan need every item to be
  * known vegetarian / vegan, so one unknown item blocks them. No items, no flags.
  */
 export function deriveMealFlags(
@@ -145,7 +166,14 @@ export function deriveMealFlags(
   if (!meat && facts.every((f) => f.vegan === true)) {
     derived.add(EventType.MEAL_VEGAN);
   }
-  if (any((f) => f.legume)) derived.add(EventType.MEAL_LEGUME_CONSUMED);
+  const legume = any((f) => f.legume);
+  if (legume) derived.add(EventType.MEAL_LEGUME_CONSUMED);
+  // MEAL_LEGUME_CONSUMED already records MEAL_PLANT_PROTEIN_CONSUMED, so the
+  // flag is only proposed for plant proteins that aren't legumes (seitan,
+  // mycoprotein); a draft doesn't show the same fact twice.
+  if (!legume && any((f) => f.plantProtein)) {
+    derived.add(EventType.MEAL_PLANT_PROTEIN_CONSUMED);
+  }
   if (any((f) => f.ancientGrain)) derived.add(EventType.MEAL_ANCIENT_GRAIN);
   if (any((f) => f.certified)) derived.add(EventType.MEAL_CERTIFIED_PRODUCT);
 

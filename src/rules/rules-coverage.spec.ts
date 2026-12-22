@@ -227,6 +227,81 @@ describe('grouped mission rules', () => {
     const outcome = evaluateRule(rule('M.I2.4'), events, day(2), startedAt);
     expect(outcome).toMatchObject({ completed: false, progress: 80 });
   });
+
+  describe('meal-log rules count logs, not saved meals', () => {
+    const log = (eventType: string, mealLogId: string, mealId?: string) => ({
+      eventType,
+      createdAt: day(1),
+      metadata: { mealLogId, ...(mealId ? { mealId } : {}) },
+    });
+
+    it('M.A1.2 counts plant protein and legume events, once per meal log', () => {
+      const events = [
+        // A tofu log records both events; it counts once.
+        log('MEAL_LEGUME_CONSUMED', 'ml-1'),
+        log('MEAL_PLANT_PROTEIN_CONSUMED', 'ml-1'),
+        // Seitan: plant protein only.
+        log('MEAL_PLANT_PROTEIN_CONSUMED', 'ml-2'),
+        // A legume event from before the plant-protein flag existed.
+        log('MEAL_LEGUME_CONSUMED', 'ml-3'),
+        log('MEAL_MEAT_CONSUMED', 'ml-4'),
+        log('MEAL_MEAT_CONSUMED', 'ml-5'),
+      ];
+      const outcome = evaluateRule(
+        rule('M.A1.2'),
+        events,
+        afterWeek,
+        startedAt,
+      );
+      expect(outcome.counters).toEqual({ plantProteinMeals: 3, meatMeals: 2 });
+      expect(outcome.completed).toBe(true);
+    });
+
+    it.each([
+      ['M.A1.3', 'MEAL_LEGUME_CONSUMED', 5],
+      ['M.A1.4', 'MEAL_ALTERNATIVE_STAPLE', 5],
+      ['M.A1.5', 'MEAL_SUSTAINABLE_PLATE', 10],
+      ['M.I1.4', 'MEAL_LEGUME_CONSUMED', 4],
+    ])(
+      '%s counts the same saved meal logged %i times',
+      (code, eventType, target) => {
+        const events = [...Array(target).keys()].map((i) =>
+          log(eventType, `ml-${i}`, 'same-saved-meal'),
+        );
+        expect(
+          evaluateRule(rule(code), events, afterWeek, startedAt).completed,
+        ).toBe(true);
+      },
+    );
+  });
+
+  describe('M.I5.3 (fridge check routine)', () => {
+    it('completes with one fridge or pantry check', () => {
+      const events = [
+        {
+          eventType: 'FOOD_WASTE_FRIDGE_PANTRY_CHECKED',
+          createdAt: day(1),
+          metadata: {},
+        },
+      ];
+      expect(
+        evaluateRule(rule('M.I5.3'), events, day(1), startedAt),
+      ).toMatchObject({ completed: true, progress: 100 });
+    });
+
+    it('does not complete without a check', () => {
+      const events = [
+        {
+          eventType: 'FOOD_WASTE_FULL_PLATE_SAVED',
+          createdAt: day(1),
+          metadata: {},
+        },
+      ];
+      expect(
+        evaluateRule(rule('M.I5.3'), events, day(1), startedAt),
+      ).toMatchObject({ completed: false, progress: 0 });
+    });
+  });
 });
 
 describe('M.A4.3 (packaging trade-offs for 5 products)', () => {
